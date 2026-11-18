@@ -14,6 +14,10 @@ namespace StarterAssets
 #endif
     public class ThirdPersonController : MonoBehaviour
     {
+        // for pig game!
+        [Header("Pig Game Additions")]
+        public PigSprint pigsprint;
+
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
         public float MoveSpeed = 2.0f;
@@ -130,6 +134,8 @@ namespace StarterAssets
             {
                 _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             }
+
+            pigsprint = GetComponent<PigSprint>();
         }
 
         private void Start()
@@ -213,6 +219,13 @@ namespace StarterAssets
 
         private void Move()
         {
+            // additions for pig game:
+            bool isSprinting = _input.sprint && _input.move != Vector2.zero;
+
+            if (isSprinting){
+                pigsprint.Sprint();
+            }
+
             // set target speed based on move speed, sprint speed and if sprint is pressed
             float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
