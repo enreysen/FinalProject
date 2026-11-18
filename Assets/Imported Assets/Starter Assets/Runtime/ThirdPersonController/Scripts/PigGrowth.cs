@@ -16,6 +16,15 @@ public class PigGrowth : MonoBehaviour
     // 0 is smallest, 1 is biggest (for UI and speed stuff)
     public float Normalized => Mathf.InverseLerp(minSize, maxSize, Size);
 
+    // for pig walking animation
+    Animator animator;
+
+    void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();
+
+    }
+
     public void ChangeSize(float amount)
     {
         targetSize = Mathf.Clamp(targetSize + amount, minSize, maxSize);
@@ -27,5 +36,10 @@ public class PigGrowth : MonoBehaviour
         // increase size smoothly instead of all at once
         Size = Mathf.Lerp(Size, targetSize, growSmoothing * Time.deltaTime);
         transform.localScale = Vector3.one * Size;
+
+        if (animator)
+        {
+            animator.SetFloat("AnimSpeed", SpeedMultiplier);
+        }
     }
 }

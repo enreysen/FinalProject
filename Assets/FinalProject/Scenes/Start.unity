@@ -248,6 +248,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 920684922}
+    - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 920684928}
   m_SourcePrefab: {fileID: 100100000, guid: 212907312655a4443a025a304442c17c, type: 3}
 --- !u!4 &309097961 stripped
 Transform:
@@ -604,6 +607,30 @@ MonoBehaviour:
   minSize: 0.6
   maxSize: 2.5
   growSmoothing: 5
+  speedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.2
+      inSlope: 0
+      outSlope: -0.6
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.6
+      inSlope: -0.6
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &920684921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -629,6 +656,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.StarterAssets::PigSprint
   burnRate: 0.15
+--- !u!95 &920684928
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920684913}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 966755f72e257ec4c85d13a0abb22498, type: 3}
+  m_Controller: {fileID: 9100000, guid: b2a69ccd16894ad40a7cbc9c558dd738, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &922693756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -637,6 +686,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 920684914}
     m_Modifications:
+    - target: {fileID: 1547902889590891545, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: b2a69ccd16894ad40a7cbc9c558dd738, type: 2}
     - target: {fileID: 4871608018667601507, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.024307907
@@ -684,7 +737,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5246901382292710617, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1223048179}
   m_SourcePrefab: {fileID: 100100000, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
 --- !u!4 &922693757 stripped
 Transform:
@@ -783,6 +839,33 @@ Transform:
   - {fileID: 1573554128}
   m_Father: {fileID: 1504066274}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1223048178 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5246901382292710617, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
+  m_PrefabInstance: {fileID: 922693756}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1223048179
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223048178}
+  m_Enabled: 0
+  m_Avatar: {fileID: 9000000, guid: 966755f72e257ec4c85d13a0abb22498, type: 3}
+  m_Controller: {fileID: 9100000, guid: b2a69ccd16894ad40a7cbc9c558dd738, type: 2}
+  m_CullingMode: 1
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 1
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &1273287396 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6100831560413564767, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
