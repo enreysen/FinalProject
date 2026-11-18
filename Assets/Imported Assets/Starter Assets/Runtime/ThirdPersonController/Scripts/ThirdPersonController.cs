@@ -16,7 +16,8 @@ namespace StarterAssets
     {
         // for pig game!
         [Header("Pig Game Additions")]
-        public PigSprint pigsprint;
+        private PigSprint _pigsprint;
+        private PigGrowth _growth;
 
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
@@ -135,7 +136,8 @@ namespace StarterAssets
                 _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
             }
 
-            pigsprint = GetComponent<PigSprint>();
+            _pigsprint = GetComponent<PigSprint>();
+            _growth = GetComponent<PigGrowth>();
         }
 
         private void Start()
@@ -223,11 +225,12 @@ namespace StarterAssets
             bool isSprinting = _input.sprint && _input.move != Vector2.zero;
 
             if (isSprinting){
-                pigsprint.Sprint();
+                _pigsprint.Sprint();
             }
 
             // set target speed based on move speed, sprint speed and if sprint is pressed
             float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+            targetSpeed *= _growth.SpeedMultiplier;
 
             // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 

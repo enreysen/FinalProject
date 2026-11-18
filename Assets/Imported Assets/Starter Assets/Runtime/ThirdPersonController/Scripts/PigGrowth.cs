@@ -9,6 +9,13 @@ public class PigGrowth : MonoBehaviour
     public float Size {get; private set;} = 1f;
     float targetSize = 1f;
 
+    public AnimationCurve speedCurve = AnimationCurve.Linear(0f, 1.2f, 1f, 0.6f);
+    public float TargetSize => targetSize;
+    public float SpeedMultiplier => speedCurve.Evaluate(Normalized);
+
+    // 0 is smallest, 1 is biggest (for UI and speed stuff)
+    public float Normalized => Mathf.InverseLerp(minSize, maxSize, Size);
+
     public void ChangeSize(float amount)
     {
         targetSize = Mathf.Clamp(targetSize + amount, minSize, maxSize);
