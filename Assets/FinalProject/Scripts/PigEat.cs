@@ -15,6 +15,7 @@ public class PigEat : MonoBehaviour
         {
             growth.ChangeSize(food.growAmount);
             // TODO: add sound here later
+            Debug.Log("Food consumed!");
             Destroy(food.gameObject);
         }
     }

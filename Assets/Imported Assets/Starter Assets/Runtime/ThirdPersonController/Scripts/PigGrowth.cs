@@ -22,13 +22,13 @@ public class PigGrowth : MonoBehaviour
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+        Debug.Log("Start Growth: " + Normalized);
 
     }
 
     public void ChangeSize(float amount)
     {
         targetSize = Mathf.Clamp(targetSize + amount, minSize, maxSize);
-        Debug.Log("Food eaten! Current Size: " + targetSize);
     }
 
     void Update()
@@ -41,5 +41,7 @@ public class PigGrowth : MonoBehaviour
         {
             animator.SetFloat("AnimSpeed", SpeedMultiplier);
         }
+
+        Debug.Log("Current Size: " + Normalized);
     }
 }

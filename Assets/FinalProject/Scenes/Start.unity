@@ -191,17 +191,21 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4807976689976324954, guid: 212907312655a4443a025a304442c17c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4807976689976324955, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2027863
+      value: 1.0433209
       objectReference: {fileID: 0}
     - target: {fileID: 4807976689976324955, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.7923914
+      value: 0.6873362
       objectReference: {fileID: 0}
     - target: {fileID: 4807976689976324955, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.7868549
+      value: 0.6825337
       objectReference: {fileID: 0}
     - target: {fileID: 4807976689976324955, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -227,6 +231,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6341998657737914591, guid: 212907312655a4443a025a304442c17c, type: 3}
+      propertyPath: m_Height
+      value: 1.8
+      objectReference: {fileID: 0}
     - target: {fileID: 8047161636021232021, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_Name
       value: NestedParentCapsule_Unpack
@@ -239,6 +247,9 @@ PrefabInstance:
       insertIndex: 0
       addedObject: {fileID: 922693757}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3203261902030645159, guid: 212907312655a4443a025a304442c17c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1512666834}
     - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 920684920}
@@ -251,6 +262,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 920684928}
+    - targetCorrespondingSourceObject: {fileID: 4807976689976324956, guid: 212907312655a4443a025a304442c17c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1365008634}
   m_SourcePrefab: {fileID: 100100000, guid: 212907312655a4443a025a304442c17c, type: 3}
 --- !u!4 &309097961 stripped
 Transform:
@@ -734,6 +748,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pig W Root
       objectReference: {fileID: 0}
+    - target: {fileID: 5246901382292710617, guid: ae5bc7adf926e12499fa95496079d191, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -758,6 +776,10 @@ PrefabInstance:
     - target: {fileID: 5008284192000239855, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
       propertyPath: m_Name
       value: Food (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5652202946999087706, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
+      propertyPath: growAmount
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 6100831560413564767, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
       propertyPath: m_LocalPosition.x
@@ -928,6 +950,32 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
+--- !u!1 &1365008629 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4807976689976324956, guid: 212907312655a4443a025a304442c17c, type: 3}
+  m_PrefabInstance: {fileID: 285366969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1365008634
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1365008629}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: -0.00000011920929, z: 0}
 --- !u!4 &1435725334 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6100831560413564767, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
@@ -966,6 +1014,27 @@ Transform:
   - {fileID: 1214848903}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1512666829 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3203261902030645159, guid: 212907312655a4443a025a304442c17c, type: 3}
+  m_PrefabInstance: {fileID: 285366969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1512666834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512666829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cec22cb4847f6a340b9e1c4a88468381, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraSizeZoom
+  growth: {fileID: 920684920}
+  minDistance: 3
+  maxDistance: 10
+  smoothing: 3
 --- !u!4 &1573554128 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6100831560413564767, guid: 8145739ddb5569347aa7b782a69675af, type: 3}

@@ -14,6 +14,6 @@ public class PigSprint : MonoBehaviour
     public void Sprint()
     {
         growth.ChangeSize(-burnRate * Time.deltaTime);
-        Debug.Log("Sprinting! Size: " + growth.Size);
+        Debug.Log("Sprinting!");
     }
 }
