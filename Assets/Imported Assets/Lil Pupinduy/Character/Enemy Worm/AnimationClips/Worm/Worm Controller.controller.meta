@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 52abb85ca052e4d4d9adc4658e2dabe9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 350670
+  packageName: Enemy Worm
+  packageVersion: 1.0
+  assetPath: Assets/Lil Pupinduy/Character/Enemy Worm/AnimationClips/Worm/Worm Controller.controller
+  uploadId: 835970
