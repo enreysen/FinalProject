@@ -1,10 +1,6 @@
 // Source:  Simple Enemy AI in Unity (Patrol, Chase, Attack) by PitilT (https://www.youtube.com/watch?v=l8ADGZTwhmk)
 
 using System.Collections;
-using Mono.Cecil;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
-using Unity.VisualScripting;
-using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -24,12 +20,12 @@ public class WormController : MonoBehaviour
     [Header("Worm Settings")]
     [SerializeField] private float patrolWaitTime = 2f;
     [SerializeField] private float stopAtDistance = 0.5f;
-    [SerializeField] private float detectionRange = 3f;
+    [SerializeField] private float detectionRange = 5f;
     [SerializeField] private float viewAngle = 90f;
-    [SerializeField] private float losePlayertime = 3f;
-    [SerializeField] private float agentSpeed = 2f;
+    [SerializeField] private float losePlayertime = 1f;
+    [SerializeField] private float agentSpeed = 1.5f;
     [SerializeField] private float losePlayerDistance = 8f;
-    [SerializeField] private float attackRange = 2f;
+    [SerializeField] private float attackRange = 2.5f;
     [SerializeField] private float attackCooldown = 3f;
 
     private bool attackCooldownOver;
@@ -43,7 +39,6 @@ public class WormController : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log(losePlayertime);
         GoToNextPatrolPoint();
         _agent.speed = agentSpeed;
 
@@ -107,7 +102,7 @@ public class WormController : MonoBehaviour
                     _state = EnemyState.Following;
                     _agent.isStopped = false;
                 }
-                Debug.Log(_isAttacking);
+                //Debug.Log(_isAttacking);
 
                 break;
         }

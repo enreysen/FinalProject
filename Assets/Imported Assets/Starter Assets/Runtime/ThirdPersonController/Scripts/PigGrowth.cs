@@ -6,8 +6,10 @@ public class PigGrowth : MonoBehaviour
     public float maxSize = 2.5f;
     public float growSmoothing = 5;
 
-    public float Size { get; private set; } = 1f;
-    float targetSize = 1f;
+    [Range(0f, 1f)] public float startNormalized = 0.4f;
+
+    public float Size { get; private set; }
+    float targetSize;
 
     public AnimationCurve speedCurve = AnimationCurve.Linear(0f, 1.2f, 1f, 0.6f);
     public float TargetSize => targetSize;
@@ -22,8 +24,13 @@ public class PigGrowth : MonoBehaviour
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
-        Debug.Log("Start Growth: " + Normalized);
 
+        float start = Mathf.Lerp(minSize, maxSize, startNormalized);
+        Size = start;
+        targetSize = start;
+        transform.localScale = Vector3.one * Size;
+
+        Debug.Log("Start Growth: " + Normalized);
     }
 
     public void ChangeSize(float amount)
@@ -41,7 +48,5 @@ public class PigGrowth : MonoBehaviour
         {
             animator.SetFloat("AnimSpeed", SpeedMultiplier);
         }
-
-        //Debug.Log("Current Size: " + Normalized);
     }
 }
