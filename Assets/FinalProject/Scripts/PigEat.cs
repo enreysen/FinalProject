@@ -4,7 +4,7 @@ public class PigEat : MonoBehaviour
 {
     PigGrowth growth;
 
-    void Awake() 
+    void Awake()
     {
         growth = GetComponent<PigGrowth>();
     }

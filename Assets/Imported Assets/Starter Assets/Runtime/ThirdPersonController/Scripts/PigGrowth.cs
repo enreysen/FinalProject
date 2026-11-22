@@ -6,7 +6,7 @@ public class PigGrowth : MonoBehaviour
     public float maxSize = 2.5f;
     public float growSmoothing = 5;
 
-    public float Size {get; private set;} = 1f;
+    public float Size { get; private set; } = 1f;
     float targetSize = 1f;
 
     public AnimationCurve speedCurve = AnimationCurve.Linear(0f, 1.2f, 1f, 0.6f);
@@ -42,6 +42,6 @@ public class PigGrowth : MonoBehaviour
             animator.SetFloat("AnimSpeed", SpeedMultiplier);
         }
 
-        Debug.Log("Current Size: " + Normalized);
+        //Debug.Log("Current Size: " + Normalized);
     }
 }
