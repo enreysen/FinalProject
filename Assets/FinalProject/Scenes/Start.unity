@@ -1090,6 +1090,8 @@ MonoBehaviour:
   onNoHealth:
     m_PersistentCalls:
       m_Calls: []
+  regenDelay: 10
+  regenRate: 0.1
 --- !u!114 &920684935
 MonoBehaviour:
   m_ObjectHideFlags: 0
