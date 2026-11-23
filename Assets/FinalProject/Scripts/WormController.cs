@@ -28,6 +28,12 @@ public class WormController : MonoBehaviour
     [SerializeField] private float attackRange = 2.5f;
     [SerializeField] private float attackCooldown = 3f;
     [SerializeField] private float damage = 1f;
+    [SerializeField] private float maxHealth = 5f;
+    [SerializeField] private GameObject foodPrefab;
+    [SerializeField] private float foodGrowAmount = 0.3f;
+    [SerializeField] private float deathDelay = 1.5f;
+    [SerializeField] private GameObject deathParticlesPrefab;
+    private float currentHealth;
     private bool attackCooldownOver;
     private NavMeshAgent _agent;
     private Animator _animator;
@@ -36,6 +42,7 @@ public class WormController : MonoBehaviour
     private bool _isWaiting;
     private float _timeSinceLostPlayer;
     private bool _isAttacking;
+    private bool _isDead;
 
     private void Start()
     {
@@ -49,10 +56,13 @@ public class WormController : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _animator = GetComponent<Animator>();
+        currentHealth = maxHealth;
+
     }
 
     private void Update()
     {
+        if (_isDead) return;
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
         {
@@ -66,6 +76,7 @@ public class WormController : MonoBehaviour
                 break;
 
             case EnemyState.Following:
+                if (_isDead) return;
                 FollowPlayer();
                 if (distanceToPlayer <= attackRange)
                 {
@@ -90,6 +101,7 @@ public class WormController : MonoBehaviour
                 break;
 
             case EnemyState.Attacking:
+                if (_isDead) return;
                 if (IsFacingPlayer()) Attack();
 
                 if (!_isAttacking && attackCooldownOver && distanceToPlayer <= attackRange)
@@ -110,8 +122,62 @@ public class WormController : MonoBehaviour
         UpdateAnimations();
     }
 
+    public void TakeDamage(float amount)
+    {
+        if (_isAttacking) return;
+        Debug.Log("Worm take damage");
+        currentHealth -= amount;
+        _animator.SetTrigger("Damage");
+        if (currentHealth <= 0f)
+        {
+            Debug.Log("health less than 0");
+            _isDead = true;
+            Death();
+        }
+    }
+
+    private void Death()
+    {
+        if (deathParticlesPrefab != null)
+        {
+            Debug.Log("particles!");
+            Instantiate(deathParticlesPrefab, transform.position + Vector3.up * 0.3f, Quaternion.identity);
+        }
+
+        // stop worm behavior
+        StopAllCoroutines();
+        _isAttacking = false;
+        _agent.isStopped = true;
+        _agent.enabled = false;
+
+        // Stop it from blocking or hurting the pig
+        foreach (var col in GetComponentsInChildren<Collider>())
+            col.enabled = false;
+
+        _animator.SetBool("IsWalking", false);
+        _animator.SetTrigger("Die");
+
+        // drop food and remove after the animation
+        StartCoroutine(DeathRoutine());
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+        yield return new WaitForSeconds(deathDelay);
+
+        if (foodPrefab != null)
+        {
+            var food = Instantiate(foodPrefab, transform.position + Vector3.up * 0.2f, Quaternion.identity);
+            if (food.TryGetComponent<FoodItem>(out var item))
+                item.growAmount = foodGrowAmount;
+        }
+
+        Destroy(gameObject);
+    }
+
     public void DealDamage() // used in animation clip
     {
+        if (_isDead) return;
         if (Vector3.Distance(player.position, transform.position) > attackRange * 1.2f) return;
 
         var health = player.GetComponentInParent<PigHealth>();
@@ -122,15 +188,19 @@ public class WormController : MonoBehaviour
 
     private void OnAnimationEnd() // used in animation clip
     {
+        if (_isDead) return;
         _isAttacking = false;
         _state = EnemyState.Following;
         _agent.isStopped = false;
 
-        //Debug.Log("Stopped Attacking");
+        Debug.Log("Stopped Attacking " + _isAttacking);
     }
+
     private void Attack()
     {
         _agent.isStopped = true;
+        if (_isAttacking) return; // commit to direction of attack instead of changing it
+
         var direction = (player.position - transform.position).normalized;
         direction.y = 0f;
         if (direction != Vector3.zero)
@@ -233,6 +303,7 @@ public class WormController : MonoBehaviour
 
         return false;
     }
+
     private bool IsFacingPlayer()
     {
         var dirToPlayer = (player.position - transform.position).normalized;

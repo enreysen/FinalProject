@@ -12,7 +12,6 @@ public class HealthHUD : MonoBehaviour
     void Start()
     {
         fullWidth = maskRect.rect.width;
-        Debug.Log("Health bar full width: " + fullWidth);
     }
 
     void Update()
