@@ -27,7 +27,7 @@ public class WormController : MonoBehaviour
     [SerializeField] private float losePlayerDistance = 8f;
     [SerializeField] private float attackRange = 2.5f;
     [SerializeField] private float attackCooldown = 3f;
-
+    [SerializeField] private float damage = 1f;
     private bool attackCooldownOver;
     private NavMeshAgent _agent;
     private Animator _animator;
@@ -110,7 +110,17 @@ public class WormController : MonoBehaviour
         UpdateAnimations();
     }
 
-    private void OnAnimationEnd()
+    public void DealDamage() // used in animation clip
+    {
+        if (Vector3.Distance(player.position, transform.position) > attackRange * 1.2f) return;
+
+        var health = player.GetComponentInParent<PigHealth>();
+        if (health != null) health.TakeDamage(damage);
+
+        Debug.Log("Worm bite!");
+    }
+
+    private void OnAnimationEnd() // used in animation clip
     {
         _isAttacking = false;
         _state = EnemyState.Following;
