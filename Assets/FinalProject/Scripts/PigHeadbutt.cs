@@ -38,7 +38,7 @@ public class PigHeadbutt : MonoBehaviour
 
     private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextAttackTime)
+        if (Mouse.current.rightButton.wasPressedThisFrame && Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + cooldown;
             Attack();
