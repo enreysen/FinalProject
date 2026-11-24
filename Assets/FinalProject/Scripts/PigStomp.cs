@@ -1,0 +1,119 @@
+using UnityEngine;
+using System.Collections;
+using UnityEngine.InputSystem;
+using UnityEditor.ProjectWindowCallback;
+using Unity.Cinemachine;
+
+public class PigStomp : MonoBehaviour
+{
+    public bool unlocked;
+    public Transform visual;
+    public LayerMask enemyLayer;
+    public float staminaCost = 70f;
+
+    [Header("Stomp Effect")]
+    public float radius = 3f; // scales with size
+    public float baseDamage = 2f;
+    public float stunTime = 2;
+
+    [Header("Visual")]
+    public float jumpHeight = 1.2f; // scales with size
+    public float riseTime = 0.25f;
+    public float hangTime = 0.08f;
+    public float slamTime = 0.07f;
+    public float recoverTime = 0.15f;
+
+    //TODO: Add particle effect here later
+    public bool IsStomping { get; private set; }
+
+    PigGrowth growth;
+    PigStamina stamina;
+    StarterAssets.ThirdPersonController controller;
+    Vector3 startPos;
+
+    private void Awake()
+    {
+        growth = GetComponent<PigGrowth>();
+        stamina = GetComponent<PigStamina>();
+        controller = GetComponent<StarterAssets.ThirdPersonController>();
+    }
+
+    public void Unlock() => unlocked = true;
+
+    private void Update()
+    {
+        if (!unlocked || IsStomping) return;
+        if (Keyboard.current.qKey.wasPressedThisFrame && stamina.TrySpend(staminaCost))
+            StartCoroutine(StompRoutine());
+    }
+
+    private IEnumerator StompRoutine()
+    {
+        IsStomping = true;
+        controller.MovementLocked = true;
+        startPos = visual.localPosition;
+        Vector3 top = startPos + Vector3.up * jumpHeight;
+
+        // rise visual
+        for (float t = 0f; t < 1f; t += Time.deltaTime / riseTime)
+        {
+            visual.localPosition = Vector3.Lerp(startPos, top, 1f - (1f - t) * (1f - t));
+            yield return null;
+        }
+        visual.localPosition = top;
+
+        // hang in air
+        yield return new WaitForSeconds(hangTime);
+
+        // slam visual
+        for (float t = 0f; t < 1f; t += Time.deltaTime / slamTime)
+        {
+            visual.localPosition = Vector3.Lerp(top, startPos, t * t);
+            yield return null;
+        }
+
+        visual.localPosition = startPos;
+
+        DealStomp();
+        yield return new WaitForSeconds(recoverTime);
+        End();
+    }
+
+    private void DealStomp()
+    {
+        float r = radius * growth.Size;
+        float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized);
+
+        // TODO: add slam effect here later
+
+        foreach (var hit in Physics.OverlapSphere(transform.position, r, enemyLayer))
+        {
+            Debug.Log("worm stomped on");
+            var worm = hit.GetComponentInParent<WormController>();
+            if (worm == null) continue;
+
+            worm.TakeDamage(damage);
+            worm.Stun(stunTime);
+        }
+    }
+
+    private void End()
+    {
+        controller.MovementLocked = false;
+        IsStomping = false;
+    }
+
+    private void OnDisable()
+    {
+        if (!IsStomping) return;
+        visual.localPosition = startPos;
+        End();
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        float s = growth ? growth.Size : 1f;
+        Gizmos.DrawWireSphere(transform.position, radius * s);
+    }
+
+}

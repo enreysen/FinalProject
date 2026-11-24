@@ -20,7 +20,7 @@ public class PigStamina : MonoBehaviour
         if (Time.time < lastSpendTime + regenDelay) return;
 
         Current = Mathf.Min(maxStamina, Current + regenRate * Time.deltaTime);
-        Debug.Log("Stamina: " + Current);
+        //Debug.Log("Stamina: " + Current);
     }
 
     public bool CanAfford(float cost) => Current >= cost;

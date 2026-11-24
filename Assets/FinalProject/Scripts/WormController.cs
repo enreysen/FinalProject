@@ -43,6 +43,8 @@ public class WormController : MonoBehaviour
     private float _timeSinceLostPlayer;
     private bool _isAttacking;
     private bool _isDead;
+    private float _stunUntil;
+    private bool _wasStunned;
 
     private void Start()
     {
@@ -63,6 +65,10 @@ public class WormController : MonoBehaviour
     private void Update()
     {
         if (_isDead) return;
+
+        if (Time.time < _stunUntil) { _wasStunned = true; return; }
+        if (_wasStunned) { _wasStunned = false; _agent.isStopped = false; }
+
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
         {
@@ -120,6 +126,20 @@ public class WormController : MonoBehaviour
         }
 
         UpdateAnimations();
+    }
+
+    public void Stun(float duration)
+    {
+        if (_isDead) return;
+
+        _stunUntil = Time.time + duration;
+        _isAttacking = false;
+        _state = EnemyState.Following;
+        _agent.isStopped = true;
+
+        _animator.Play("Hit");
+        UpdateAnimations();
+        _animator.ResetTrigger("Attack");
     }
 
     public void TakeDamage(float amount)
