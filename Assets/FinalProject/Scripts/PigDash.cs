@@ -7,7 +7,10 @@ public class PigDash : MonoBehaviour
     public bool unlocked;
     public float dashDistance = 2f;
     public float dashtime = 0.15f;
-    public float cooldown = 1f;
+    public float cooldown = 0.25f;
+    public float staminaCost = 30f;
+
+    PigStamina stamina;
 
     private CharacterController cc;
     private StarterAssets.StarterAssetsInputs input;
@@ -20,6 +23,8 @@ public class PigDash : MonoBehaviour
         cc = GetComponent<CharacterController>();
         input = GetComponent<StarterAssets.StarterAssetsInputs>();
         controller = GetComponent<StarterAssets.ThirdPersonController>();
+
+        stamina = GetComponent<PigStamina>();
     }
 
     public void Unlock() => unlocked = true;
@@ -27,7 +32,7 @@ public class PigDash : MonoBehaviour
     private void Update()
     {
         if (!unlocked || dashing || Time.time < nextDash) return;
-        if (Keyboard.current.leftCtrlKey.wasPressedThisFrame) StartCoroutine(DashRoutine());
+        if (Keyboard.current.leftCtrlKey.wasPressedThisFrame && stamina.TrySpend(staminaCost)) StartCoroutine(DashRoutine());
     }
 
     private IEnumerator DashRoutine()
