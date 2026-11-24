@@ -18,6 +18,7 @@ namespace StarterAssets
         [Header("Pig Game Additions")]
         private PigSprint _pigsprint;
         private PigGrowth _growth;
+        public bool MovementLocked;
 
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
@@ -142,8 +143,9 @@ namespace StarterAssets
 
         private void Start()
         {
+            MovementLocked = false;
             _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
-            
+
             _hasAnimator = TryGetComponent(out _animator);
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
@@ -222,9 +224,10 @@ namespace StarterAssets
         private void Move()
         {
             // additions for pig game:
-            bool isSprinting = _input.sprint && _input.move != Vector2.zero;
+            bool isSprinting = _input.sprint && _input.move != Vector2.zero && !MovementLocked;
 
-            if (isSprinting){
+            if (isSprinting)
+            {
                 _pigsprint.Sprint();
             }
 
@@ -236,7 +239,7 @@ namespace StarterAssets
 
             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is no input, set the target speed to 0
-            if (_input.move == Vector2.zero) targetSpeed = 0.0f;
+            if (_input.move == Vector2.zero || MovementLocked) targetSpeed = 0.0f;
 
             // a reference to the players current horizontal velocity
             float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
@@ -269,7 +272,7 @@ namespace StarterAssets
 
             // note: Vector2's != operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is a move input rotate player when the player is moving
-            if (_input.move != Vector2.zero)
+            if (_input.move != Vector2.zero && !MovementLocked)
             {
                 _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
                                   _mainCamera.transform.eulerAngles.y;

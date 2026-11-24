@@ -1,0 +1,125 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEditor.PackageManager.Requests;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Video;
+
+public class PigHeadbutt : MonoBehaviour
+{
+    public Transform attackPoint; // empty child at the snout
+    public float attackRadius = 0.8f; // radius at size 1
+    public LayerMask enemyLayer;
+    public float baseDamage = 1f;
+    public float cooldown = 1f;
+
+    [Header("Headbutt")]
+    public Transform visual;
+    public float windUpTime = 0.15f;
+    public float strikeTime = 0.08f;
+    public float recoverTime = 0.2f;
+    public float windUpDistance = 0.25f;
+    public float strikeDistance = 0.5f;
+    public float windUpTilt = 10f;
+    public Vector3 forwardAxis = Vector3.forward;
+    public StarterAssets.ThirdPersonController controller;
+
+    private bool isAttacking;
+    private Vector3 startPos;
+    private Quaternion startRot;
+    private PigGrowth growth;
+    private float nextAttackTime;
+
+    private void Awake()
+    {
+        growth = GetComponent<PigGrowth>();
+        controller = GetComponent<StarterAssets.ThirdPersonController>();
+    }
+
+    private void Update()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextAttackTime)
+        {
+            nextAttackTime = Time.time + cooldown;
+            Attack();
+        }
+    }
+
+    private void Attack()
+    {
+        if (isAttacking) return;
+        StartCoroutine(HeadbuttRoutine());
+    }
+
+    private void DealDamage()
+    {
+        float r = attackRadius * growth.Size; // snout area (grows based on size)
+        float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized); // damage changes based on size
+
+        foreach (var hit in Physics.OverlapSphere(attackPoint.position, r, enemyLayer))
+        {
+            var worm = hit.GetComponentInParent<WormController>();
+            if (worm != null) worm.TakeDamage(damage);
+        }
+    }
+
+    IEnumerator HeadbuttRoutine()
+    {
+        isAttacking = true;
+        controller.MovementLocked = true;
+        startPos = visual.localPosition;
+        startRot = visual.localRotation;
+        Vector3 facing = startRot * forwardAxis;
+
+        Vector3 back = startPos - facing * windUpDistance;
+        Vector3 front = startPos + facing * strikeDistance;
+        Quaternion tilted = startRot * Quaternion.Euler(-windUpTilt, 0f, 0f);
+
+        // wind up visual
+        for (float t = 0f; t < 1f; t += Time.deltaTime / windUpTime)
+        {
+            float e = Mathf.SmoothStep(0f, 1f, t);
+            visual.localPosition = Vector3.Lerp(startPos, back, e);
+            visual.localRotation = Quaternion.Slerp(startRot, tilted, e);
+            yield return null;
+        }
+
+        DealDamage();
+        // strike visual
+        for (float t = 0f; t < 1f; t += Time.deltaTime / strikeTime)
+        {
+            visual.localPosition = Vector3.Lerp(back, front, t * t);
+            visual.localRotation = Quaternion.Slerp(tilted, startRot, t);
+            yield return null;
+        }
+
+        // recover visual
+        for (float t = 0f; t < 1f; t += Time.deltaTime / recoverTime)
+        {
+            visual.localPosition = Vector3.Lerp(front, startPos, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+
+        ResetVisual(); // reset after headbutt
+    }
+
+    private void ResetVisual()
+    {
+        visual.localPosition = startPos;
+        visual.localRotation = startRot;
+        isAttacking = false;
+        controller.MovementLocked = false;
+    }
+
+    private void OnDisable()
+    {
+        if (visual != null) ResetVisual();
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (attackPoint == null) return;
+        float s = growth ? growth.Size : 1f;
+        Gizmos.DrawWireSphere(attackPoint.position, attackRadius * s);
+    }
+}
