@@ -408,6 +408,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.849
       objectReference: {fileID: 0}
+    - target: {fileID: 3203261902030644824, guid: 212907312655a4443a025a304442c17c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.9900007
+      objectReference: {fileID: 0}
     - target: {fileID: 4807976689976324953, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -442,11 +446,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5542111180780342647, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4
+      value: -7.9900007
       objectReference: {fileID: 0}
     - target: {fileID: 6001220780674294383, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.526
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001220780674294383, guid: 212907312655a4443a025a304442c17c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.99
       objectReference: {fileID: 0}
     - target: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
       propertyPath: m_IsActive
@@ -504,6 +512,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 920684949}
+    - targetCorrespondingSourceObject: {fileID: 6341998657737914581, guid: 212907312655a4443a025a304442c17c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 920684950}
     - targetCorrespondingSourceObject: {fileID: 4807976689976324956, guid: 212907312655a4443a025a304442c17c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1365008634}
@@ -1387,12 +1398,38 @@ MonoBehaviour:
   staminaCost: 70
   radius: 3
   baseDamage: 2
-  stunTime: 1.5
+  stunTime: 2
   jumpHeight: 1.2
   riseTime: 0.25
   hangTime: 0.08
   slamTime: 0.07
   recoverTime: 0.15
+--- !u!114 &920684950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920684913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1a776468fd6f641b6a42e8f8f0c032, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PigFoodShoot
+  unlocked: 1
+  attackPoint: {fileID: 1228549188}
+  projectilePrefab: {fileID: 834942540085473020, guid: d9eaa1c9fae935a4b8ca4c169285ca3d, type: 3}
+  staminaCost: 15
+  sizeCost: 0.1
+  safeMinMargin: 0.05
+  fireGap: 0.3
+  baseDamage: 1
+  aimIndicator: {fileID: 3234828820000565016, guid: 19a2fee4845808e46a77a6aad9a2f83b, type: 3}
+  aimTurnSpeed: 15
+  aimRange: 50
+  aimMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1001 &922693756
 PrefabInstance:
   m_ObjectHideFlags: 0
