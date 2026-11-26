@@ -19,6 +19,7 @@ namespace StarterAssets
         private PigSprint _pigsprint;
         private PigGrowth _growth;
         public bool MovementLocked;
+        public bool StrafeMode;
 
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
@@ -280,7 +281,7 @@ namespace StarterAssets
                     RotationSmoothTime);
 
                 // rotate to face input direction relative to camera position
-                transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+                if (!StrafeMode) transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
             }
 
 

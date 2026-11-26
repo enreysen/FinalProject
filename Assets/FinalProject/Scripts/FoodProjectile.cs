@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class FoodProjectile : MonoBehaviour
@@ -6,32 +5,46 @@ public class FoodProjectile : MonoBehaviour
     public float speed = 12f;
     public float lifetime = 2f;
     public float stunTime = 0.5f;
+    public float gravity = 4f;
     public GameObject foodPrefab;
     // TODO: add hit effect later
+    private float fallSpeed;
+    Vector3 dir;
+
 
     [HideInInspector] public float damage;
     [HideInInspector] public float refundAmount;
 
-    void Start() => Destroy(gameObject, lifetime);
+    void Start()
+    {
+        dir = transform.forward;
+        Destroy(gameObject, lifetime);
+    }
 
-    void Update() => transform.position += transform.forward * speed * Time.deltaTime;
+    void Update()
+    {
+        fallSpeed += gravity * Time.deltaTime;
+        transform.position += (dir * speed + Vector3.down * fallSpeed) * Time.deltaTime;
+    }
 
     void OnTriggerEnter(Collider other)
     {
         if (other.isTrigger) return;
         if (other.GetComponentInParent<PigGrowth>() != null) return;
 
+
         var worm = other.GetComponentInParent<WormController>();
         if (worm != null)
         {
-            Debug.Log("Worm hit!");
             worm.TakeDamage(damage);
             worm.Stun(stunTime);
             Destroy(gameObject);
+            return; // enemy hit so no logic for left behind food
         }
 
         // TODO: add hit effect here later
 
+        // if it doesn't hit an enemy, half can be picked up again
         if (foodPrefab && refundAmount > 0f)
         {
             var food = Instantiate(foodPrefab, transform.position, Quaternion.identity);

@@ -1430,6 +1430,9 @@ MonoBehaviour:
   aimMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  followCamera: {fileID: 1512666838}
+  aimFOV: 25
+  zoomSpeed: 10
 --- !u!1001 &922693756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2077,6 +2080,17 @@ MonoBehaviour:
   minDistance: 3
   maxDistance: 10
   smoothing: 3
+--- !u!114 &1512666838 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4344851055059470164, guid: 212907312655a4443a025a304442c17c, type: 3}
+  m_PrefabInstance: {fileID: 285366969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512666829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!4 &1573554128 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6100831560413564767, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
