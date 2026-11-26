@@ -33,6 +33,7 @@ public class WormController : MonoBehaviour
     [SerializeField] private float foodGrowAmount = 0.3f;
     [SerializeField] private float deathDelay = 1.5f;
     [SerializeField] private GameObject deathParticlesPrefab;
+    [SerializeField] private float alertDuration = 5f;
     private float currentHealth;
     private bool attackCooldownOver;
     private NavMeshAgent _agent;
@@ -45,6 +46,7 @@ public class WormController : MonoBehaviour
     private bool _isDead;
     private float _stunUntil;
     private bool _wasStunned;
+    private float _alertUntil;
 
     private void Start()
     {
@@ -68,6 +70,7 @@ public class WormController : MonoBehaviour
 
         if (Time.time < _stunUntil) { _wasStunned = true; return; }
         if (_wasStunned) { _wasStunned = false; _agent.isStopped = false; }
+        bool aware = Time.time < _alertUntil;
 
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
@@ -83,12 +86,12 @@ public class WormController : MonoBehaviour
 
             case EnemyState.Following:
                 if (_isDead) return;
+
                 FollowPlayer();
-                if (distanceToPlayer <= attackRange)
-                {
-                    _state = EnemyState.Attacking;
-                }
-                if (!CanSeePlayer() || distanceToPlayer >= losePlayerDistance)
+
+                if (distanceToPlayer <= attackRange) _state = EnemyState.Attacking;
+
+                if (!aware && (!CanSeePlayer() || distanceToPlayer >= losePlayerDistance))
                 {
                     _timeSinceLostPlayer += Time.deltaTime;
                     if (_timeSinceLostPlayer >= losePlayertime)
@@ -98,12 +101,8 @@ public class WormController : MonoBehaviour
                         //Debug.Log("Lost player...");
                     }
                 }
-                else
-                {
-                    _timeSinceLostPlayer = 0f;
-                    //Debug.Log("Following player!");
+                else _timeSinceLostPlayer = 0f;
 
-                }
                 break;
 
             case EnemyState.Attacking:
@@ -142,18 +141,38 @@ public class WormController : MonoBehaviour
         _animator.ResetTrigger("Attack");
     }
 
+    public void Alert()
+    {
+        if (_isDead) return;
+        _alertUntil = Time.time + alertDuration;
+
+        if (_state == EnemyState.Patrolling)
+        {
+            _state = EnemyState.Following;
+            _isWaiting = false;
+            StopCoroutine(nameof(WaitAtPatrolPoint));
+            _agent.isStopped = false;
+        }
+        _timeSinceLostPlayer = 0f;
+    }
+
     public void TakeDamage(float amount)
     {
         if (_isAttacking) return;
+
         Debug.Log("Worm take damage");
         currentHealth -= amount;
         _animator.SetTrigger("Damage");
+
         if (currentHealth <= 0f)
         {
             Debug.Log("health less than 0");
             _isDead = true;
             Death();
+            return;
         }
+
+        Alert(); // worm follows player after being damaged
     }
 
     private void Death()
