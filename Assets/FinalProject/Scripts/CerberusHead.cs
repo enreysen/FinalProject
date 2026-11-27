@@ -1,5 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum HeadState
@@ -24,6 +24,13 @@ public class CerberusHead : MonoBehaviour
     public bool aimDown = true;
     public Transform knockbackPoint;
 
+    [Header("Director Settings")]
+    public bool useDirector = true;
+    public bool busy;
+    private Coroutine current;
+    private int lastAttackIndex = -1;
+    public bool CanAttack => !busy && (State == HeadState.Idle);
+
     [Header("Health & Shield")]
     public float maxShield = 10f;
     public float maxHealth = 10f;
@@ -45,7 +52,6 @@ public class CerberusHead : MonoBehaviour
     public HeadState State { get; private set; } = HeadState.Idle;
     Vector3 lockedTarget;
     private bool windUpDone;
-    private bool impactDone;
 
     [Header("Grab")]
     public Transform grabPoint;
@@ -66,12 +72,10 @@ public class CerberusHead : MonoBehaviour
     public int firePatchCount = 6;
     public float pukeRecover = 2f;
     public LayerMask groundMask;
-    bool lastWasSlam;
 
     [Header("Stun")]
     public float slamClipLength = 2.25f;
     public float unStunTime = 10f;
-
 
     private void Awake()
     {
@@ -82,26 +86,38 @@ public class CerberusHead : MonoBehaviour
     private void Start()
     {
         if (slamIndicator) slamIndicator.SetActive(false);
-        StartCoroutine(Loop());
+        FacePlayer();
     }
 
-    private IEnumerator Loop()
+    private void Update()
     {
-        while (true)
-        {
-            State = HeadState.Idle;
-            float wait = Random.Range(idleTimeRange.x, idleTimeRange.y);
-            for (float t = 0f; t < wait; t += Time.deltaTime)
-            {
-                FacePlayer();
-                yield return null;
-            }
+        if (State == HeadState.Idle) FacePlayer();
+    }
 
-            bool useGrab = lastWasSlam ? Random.value < 0.7f : false;
-            lastWasSlam = !useGrab;
-            yield return useGrab ? Slam() : Slam();
+    public IEnumerator PerformAttack()
+    {
+        busy = true;
 
-        }
+        // never repeat the same attack twice and attack weight determined by distance
+        float dist = Vector3.Distance(player.position, body.position);
+        var options = new List<int> { 0, 1, 2 }; // 0 slam, 1 grab, 2 puke
+        options.Remove(lastAttackIndex);
+        int pick = options[Random.Range(0, options.Count)];
+        if (dist < 6f && options.Contains(1) && Random.value < 0.5f) pick = 1;   // closer: favor grab
+        if (dist > 10f && options.Contains(2) && Random.value < 0.5f) pick = 0;  // farther: favor slams
+        lastAttackIndex = pick;
+
+        current = StartCoroutine(RunAttack(pick));
+        yield return current;
+        busy = false;
+    }
+
+    IEnumerator RunAttack(int pick)
+    {
+        if (pick == 0) yield return Slam();
+        else if (pick == 1) yield return Grab();
+        else yield return LavaPuke();
+        if (State != HeadState.Stunned && State != HeadState.Dead) State = HeadState.Idle;
     }
 
     public void TakeShieldDamage(float amount)
@@ -133,7 +149,7 @@ public class CerberusHead : MonoBehaviour
 
     private void BreakShield()
     {
-        StopAllCoroutines();
+        busy = false;
 
         if (lavaSpray) lavaSpray.Stop();
 
@@ -156,7 +172,6 @@ public class CerberusHead : MonoBehaviour
         yield return new WaitForSeconds(unStun);
         if (State == HeadState.Stunned) animator.speed = 1f;
         Shield = Health;
-        StartCoroutine(Loop());
     }
 
     private void Die()
@@ -191,7 +206,6 @@ public class CerberusHead : MonoBehaviour
         }
 
         // slam down
-        impactDone = false;
         //Debug.Log("SLAM DOWN");
         State = HeadState.Attacking;
         if (animator) animator.SetTrigger("Slam");
