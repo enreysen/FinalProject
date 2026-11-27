@@ -497,6 +497,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 232181996}
     m_Modifications:
+    - target: {fileID: 809804905260420129, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.117
+      objectReference: {fileID: 0}
+    - target: {fileID: 809804905260420129, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.001
+      objectReference: {fileID: 0}
+    - target: {fileID: 809804905260420129, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 1234759383070519324, guid: 173a8365f1511ab40997a1300f699358, type: 3}
       propertyPath: m_Name
       value: GameObject
@@ -573,6 +585,66 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7738777393344304523, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_Name
+      value: Head_M
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: lengthInSec
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.data[1].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.data[0].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.data[0].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: startDelay.maxCurve.m_Curve.Array.data[1].outWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908715, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.6352
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908715, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.6352
+      objectReference: {fileID: 0}
+    - target: {fileID: 8198602067753908715, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.6352
+      objectReference: {fileID: 0}
+    - target: {fileID: 8897124221341873616, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -613,7 +685,7 @@ GameObject:
   - component: {fileID: 639333451}
   - component: {fileID: 639333450}
   - component: {fileID: 639333449}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1149,6 +1221,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1967832764}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!198 &1984271453 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8198602067753908692, guid: 173a8365f1511ab40997a1300f699358, type: 3}
+  m_PrefabInstance: {fileID: 616112989}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1986278227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1228,8 +1305,6 @@ MonoBehaviour:
   aimDown: 1
   slamRadius: 4
   slamDamge: 1
-  slamWindUp: 0.8
-  impactDelay: 0.3
   recoverTime: 1.5
   slamHitWindow: 2
   slamStartDelay: 0.8
@@ -1237,11 +1312,21 @@ MonoBehaviour:
   grabPoint: {fileID: 1986278228}
   grabRadius: 2.5
   grabWindUp: 0.45
-  grabReachDelay: 1.8
   grabDamage: 1
-  grabRecover: 1
-  grabAimAngle: 35
   grabHitWindow: 3
+  mouthPoint: {fileID: 1986278228}
+  lavaSpray: {fileID: 1984271453}
+  firePatchPrefab: {fileID: 4382794696805739410, guid: f69a1677cad0db9479e734fc61251a5b, type: 3}
+  pukeWindUp: 1.5
+  pukeDuration: 6
+  pukeRange: 8
+  pukeAngle: 20
+  pukeDamage: 1
+  firePatchCount: 6
+  pukeRecover: 2
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &2099139388
 GameObject:
   m_ObjectHideFlags: 0

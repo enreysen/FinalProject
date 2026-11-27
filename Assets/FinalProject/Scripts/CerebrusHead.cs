@@ -24,8 +24,6 @@ public class CerebrusHead : MonoBehaviour
     [Header("Slam")]
     public float slamRadius = 3f;
     public float slamDamge = 1f;
-    public float slamWindUp = 0.8f;
-    public float impactDelay = 0.3f;
     public float recoverTime = 1.5f;
     public float slamHitWindow = 0.25f;
     public float slamStartDelay = 0.1f;
@@ -40,13 +38,24 @@ public class CerebrusHead : MonoBehaviour
     public Transform grabPoint;
     public float grabRadius = 1.2f;
     public float grabWindUp = 0.45f;
-    public float grabReachDelay = 0.15f;
     public float grabDamage = 1f;
-    public float grabRecover = 1f;
-    public float grabAimAngle = 35f;
     public float grabHitWindow = 5f;
 
+    [Header("Lava Puke")]
+    [Header("Lava Puke")]
+    public Transform mouthPoint;
+    public ParticleSystem lavaSpray;
+    public GameObject firePatchPrefab;
+    public float pukeWindUp = 1f;
+    public float pukeDuration = 1.2f;
+    public float pukeRange = 8f;
+    public float pukeAngle = 40f;
+    public float pukeDamage = 1f;
+    public int firePatchCount = 6;
+    public float pukeRecover = 2f;
+    public LayerMask groundMask;
     bool lastWasSlam;
+
 
 
     private void Start()
@@ -54,8 +63,6 @@ public class CerebrusHead : MonoBehaviour
         if (slamIndicator) slamIndicator.SetActive(false);
         StartCoroutine(Loop());
     }
-
-    public void OnWindUpDone() => windUpDone = true;
 
     private IEnumerator Loop()
     {
@@ -71,7 +78,7 @@ public class CerebrusHead : MonoBehaviour
 
             bool useGrab = lastWasSlam ? Random.value < 0.7f : false;
             lastWasSlam = !useGrab;
-            yield return useGrab ? Grab() : Slam();
+            yield return useGrab ? Grab() : LavaPuke();
 
         }
     }
@@ -121,7 +128,7 @@ public class CerebrusHead : MonoBehaviour
         yield return new WaitForSeconds(recoverTime);
     }
 
-    bool TrySlamHit()
+    private bool TrySlamHit()
     {
         Vector3 center = new Vector3(lockedTarget.x, lockedTarget.y + 0.5f, lockedTarget.z);
         foreach (var hit in Physics.OverlapSphere(center, slamRadius, ~0, QueryTriggerInteraction.Ignore))
@@ -173,6 +180,75 @@ public class CerebrusHead : MonoBehaviour
         return false;
     }
 
+    private IEnumerator LavaPuke()
+    {
+
+        State = HeadState.Attacking;
+        if (animator) animator.SetTrigger("LavaPuke");
+
+        Debug.Log("LAVA PUKE WINDUP");
+        State = HeadState.WindUp;
+        for (float t = 0f; t < pukeWindUp; t += Time.deltaTime)
+        {
+            FacePlayer();
+            yield return null;
+        }
+        Debug.Log("LAVA PUKE ATTACK");
+
+        if (lavaSpray) lavaSpray.Play();
+
+        float nextPatch = 0f;
+        int spawned = 0;
+        float interval = pukeDuration / Mathf.Max(1, firePatchCount);
+
+        for (float t = 0f; t < pukeDuration; t += Time.deltaTime)
+        {
+            TryLavaHit();
+
+            if (spawned < firePatchCount && t >= nextPatch)
+            {
+                SpawnFirePatch();
+                Debug.Log("Spawned Firepatch");
+                spawned++;
+                nextPatch += interval;
+            }
+            yield return null;
+        }
+
+        Debug.Log("LAVA PUKE RECOVER");
+
+        if (lavaSpray) lavaSpray.Stop();
+        State = HeadState.Recover;
+        yield return new WaitForSeconds(pukeRecover);
+    }
+
+    private bool TryLavaHit()
+    {
+        Vector3 to = player.position - mouthPoint.position;
+        to.y = 0f;
+        if (to.magnitude > pukeRange) return false;
+        if (Vector3.Angle(body.forward, to) > pukeAngle) return false;
+
+        var health = player.GetComponentInParent<PigHealth>();
+        if (!health) return false;
+        health.TakeDamage(pukeDamage);
+        return true;
+    }
+
+    void SpawnFirePatch()
+    {
+        float angle = Random.Range(-pukeAngle, pukeAngle);
+        float dist = Random.Range(pukeRange * 0.3f, pukeRange);
+
+        Vector3 dir = Quaternion.Euler(0f, angle, 0f) * body.forward;
+        Vector3 pos = mouthPoint.position + dir * dist;
+
+        Vector3 origin = new Vector3(pos.x, mouthPoint.position.y + 5f, pos.z);
+        if (!Physics.Raycast(origin, Vector3.down, out var hit, 40f, groundMask, QueryTriggerInteraction.Ignore))
+            return;
+
+        Instantiate(firePatchPrefab, hit.point + Vector3.up * 0.05f, Quaternion.identity);
+    }
     private void FacePlayer()
     {
         Vector3 d = player.position - body.position;
@@ -198,6 +274,13 @@ public class CerebrusHead : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(Application.isPlaying ? lockedTarget : transform.position, slamRadius);
         Gizmos.DrawWireSphere(grabPoint.position, grabRadius);
+
+        if (mouthPoint)
+        {
+            Gizmos.color = new Color(1f, 0.4f, 0f);
+            Gizmos.DrawRay(mouthPoint.position, Quaternion.Euler(0, pukeAngle, 0) * body.forward * pukeRange);
+            Gizmos.DrawRay(mouthPoint.position, Quaternion.Euler(0, -pukeAngle, 0) * body.forward * pukeRange);
+        }
 
     }
 }
