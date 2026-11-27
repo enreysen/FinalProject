@@ -8,6 +8,6 @@ public class CerberusBody : MonoBehaviour, IBossDamageable
     public void Hit(float shieldDamage, float healthDamage)
     {
         if (head == null) return;
-        head.Hit(shieldDamage * bodyDamageMultiplier, healthDamage * bodyDamageMultiplier);
+        head.Hit(shieldDamage * bodyDamageMultiplier, 0); // only damage worm if attacking head
     }
 }

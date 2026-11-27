@@ -54,7 +54,6 @@ public class CerberusHead : MonoBehaviour
     public float grabHitWindow = 5f;
 
     [Header("Lava Puke")]
-    [Header("Lava Puke")]
     public Transform mouthPoint;
     public ParticleSystem lavaSpray;
     public GameObject firePatchPrefab;
@@ -67,6 +66,10 @@ public class CerberusHead : MonoBehaviour
     public float pukeRecover = 2f;
     public LayerMask groundMask;
     bool lastWasSlam;
+
+    [Header("Stun")]
+    public float slamClipLength = 2.25f;
+    public float unStunTime = 10f;
 
 
     private void Awake()
@@ -130,14 +133,35 @@ public class CerberusHead : MonoBehaviour
     private void BreakShield()
     {
         StopAllCoroutines();
+
         if (lavaSpray) lavaSpray.Stop();
 
         State = HeadState.Stunned;
-        if (animator) animator.SetTrigger("Stunned");
+        if (animator)
+        {
+            body.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+            animator.ResetTrigger("SlamWindUp");
+            animator.SetTrigger("Slam");
+            StartCoroutine(FreezeOnGround(slamClipLength, unStunTime));
+        }
+    }
+
+    IEnumerator FreezeOnGround(float delay, float unStun)
+    {
+
+        yield return new WaitForSeconds(delay);
+        if (State == HeadState.Stunned) animator.speed = 0f;
+        yield return new WaitForSeconds(unStun);
+        if (State == HeadState.Stunned) animator.speed = 1f;
+        Shield = Health;
+        StartCoroutine(Loop());
     }
 
     private void Die()
     {
+        animator.speed = 1f;
+        Debug.Log("Death");
         StopAllCoroutines();
         State = HeadState.Dead;
         if (animator) animator.SetTrigger("Die");

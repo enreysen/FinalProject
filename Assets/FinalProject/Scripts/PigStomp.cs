@@ -1,8 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
-using UnityEditor.ProjectWindowCallback;
-using Unity.Cinemachine;
+using System.Collections.Generic;
+
 
 public class PigStomp : MonoBehaviour
 {
@@ -83,20 +83,26 @@ public class PigStomp : MonoBehaviour
     {
         float r = radius * growth.Size;
         float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized);
+        var hitBosses = new HashSet<CerberusHead>();
+
 
         // TODO: add slam effect here later
 
         foreach (var hit in Physics.OverlapSphere(transform.position, r, enemyLayer))
         {
-            Debug.Log("worm stomped on");
             var worm = hit.GetComponentInParent<WormController>();
-            if (worm == null) continue;
+            if (worm != null)
+            {
+                worm.TakeDamage(damage);
+                worm.Stun(stunTime);
+                continue;
+            }
 
             var boss = hit.GetComponentInParent<IBossDamageable>();
             if (boss == null) continue;
 
             var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
-            if (head != null) continue;
+            if (head != null && !hitBosses.Add(head)) continue;
 
             boss.Hit(damage * 2f, damage * 0.5f);
         }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -53,6 +54,8 @@ public class PigHeadbutt : MonoBehaviour
         float r = attackRadius * growth.Size; // snout area (grows based on size)
         float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized); // damage changes based on size
 
+        var hitBosses = new HashSet<CerberusHead>();
+
         foreach (var hit in Physics.OverlapSphere(attackPoint.position, r, enemyLayer))
         {
             var worm = hit.GetComponentInParent<WormController>();
@@ -62,7 +65,8 @@ public class PigHeadbutt : MonoBehaviour
             if (boss == null) continue;
 
             var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
-            if (head != null) continue;
+            if (head != null && !hitBosses.Add(head)) continue;
+            Debug.Log(head);
 
             boss.Hit(damage * 0.5f, damage * 0.25f);
         }

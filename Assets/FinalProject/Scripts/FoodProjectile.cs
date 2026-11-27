@@ -1,5 +1,6 @@
 using UnityEngine;
 
+
 public class FoodProjectile : MonoBehaviour
 {
     public float speed = 12f;
@@ -44,10 +45,10 @@ public class FoodProjectile : MonoBehaviour
 
         // TODO: add hit effect here later
 
-        var boss = other.GetComponentInParent<IBossDamageable>();
+        var boss = other.GetComponentInParent<CerberusHead>(); // cannot damage body
         if (boss != null)
         {
-            boss.Hit(0f, damage);
+            boss.Hit(0f, damage * 3.5f); // only damage health, not shield
             Destroy(gameObject);
             return;
         }
