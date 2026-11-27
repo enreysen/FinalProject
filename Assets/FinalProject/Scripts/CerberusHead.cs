@@ -77,6 +77,12 @@ public class CerberusHead : MonoBehaviour
     public float slamClipLength = 2.25f;
     public float unStunTime = 10f;
 
+    [Header("Pressure")] // to keep track of if player is attacking a certain body
+    public float pressureDecay = 0.1f;
+    public float pressureThreshold = 3f; // other heads will directly attack player with slam past this point
+    public float pressure;
+    public bool UnderPressure => pressure >= pressureThreshold;
+
     private void Awake()
     {
         Shield = maxShield;
@@ -91,20 +97,27 @@ public class CerberusHead : MonoBehaviour
 
     private void Update()
     {
+        pressure = Mathf.Max(0f, pressure - pressureDecay * Time.deltaTime);
+        Debug.Log(UnderPressure);
         if (State == HeadState.Idle) FacePlayer();
     }
 
-    public IEnumerator PerformAttack()
+    public IEnumerator PerformAttack(bool isOnlySlam = false)
     {
         busy = true;
+        int pick = 0;
 
+        if (!isOnlySlam) // only slam when player is close to one of the heads
+        {
+            float dist = Vector3.Distance(player.position, body.position);
+            var options = new List<int> { 0, 1, 2 }; // 0 slam, 1 grab, 2 puke
+            options.Remove(lastAttackIndex);
+            pick = options[Random.Range(0, options.Count)];
+            if (dist < 6f && options.Contains(1) && Random.value < 0.5f) pick = 1;   // closer: favor grab
+            if (dist > 10f && options.Contains(2) && Random.value < 0.5f) pick = 0;  // farther: favor slams
+        }
         // never repeat the same attack twice and attack weight determined by distance
-        float dist = Vector3.Distance(player.position, body.position);
-        var options = new List<int> { 0, 1, 2 }; // 0 slam, 1 grab, 2 puke
-        options.Remove(lastAttackIndex);
-        int pick = options[Random.Range(0, options.Count)];
-        if (dist < 6f && options.Contains(1) && Random.value < 0.5f) pick = 1;   // closer: favor grab
-        if (dist > 10f && options.Contains(2) && Random.value < 0.5f) pick = 0;  // farther: favor slams
+
         lastAttackIndex = pick;
 
         current = StartCoroutine(RunAttack(pick));
@@ -123,7 +136,7 @@ public class CerberusHead : MonoBehaviour
     public void TakeShieldDamage(float amount)
     {
         if (IsDead || ShieldBroken) return;
-        Debug.Log("Taking Shield damage");
+        //Debug.Log("Taking Shield damage");
 
         Shield = Mathf.Max(0f, Shield - amount);
 
@@ -134,7 +147,7 @@ public class CerberusHead : MonoBehaviour
     {
         if (IsDead || !ShieldBroken) return;
 
-        Debug.Log("Taking health damage");
+        // Debug.Log("Taking health damage");
 
         Health = Mathf.Max(0f, Health - amount);
 
@@ -143,9 +156,12 @@ public class CerberusHead : MonoBehaviour
 
     public void Hit(float shieldDamage, float healthDamage)
     {
+        pressure += 1f;
         if (ShieldBroken) TakeHealthDamage(healthDamage);
         else TakeShieldDamage(shieldDamage);
     }
+
+    public void ClearPressure() => pressure = 0f;
 
     private void BreakShield()
     {

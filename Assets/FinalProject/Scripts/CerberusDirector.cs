@@ -26,16 +26,16 @@ public class CerberusDirector : MonoBehaviour
     private IEnumerator Run()
     {
         yield return new WaitForSeconds(startDelay);
+        CerberusHead pressured = null;
 
         while (fightActive)
         {
             var candidates = new List<CerberusHead>();
             foreach (var h in heads)
             {
-                if (h.CanAttack && h != lastAttacker) candidates.Add(h);
+                if (!h.IsDead && h.UnderPressure) { pressured = h; break; }
+                if (h.CanAttack && h != lastAttacker && h != pressured) candidates.Add(h); // available heads are ones that can attack, did not attack last, and are not currently pressured by player
             }
-
-            foreach (var h in heads) Debug.Log($"  {h.name} state={h.State} canAttack={h.CanAttack}");
 
             // if only the last attacker is available --> go again
             if (candidates.Count == 0)
@@ -51,8 +51,20 @@ public class CerberusDirector : MonoBehaviour
             var next = candidates[Random.Range(0, candidates.Count)];
             lastAttacker = next;
 
-            yield return next.PerformAttack();
-            yield return new WaitForSeconds(Random.Range(gapRange.x, gapRange.y));
+            if (pressured != null) // head is under pressure, have other head perform a slam
+            {
+                Debug.Log("HEAD PRESSURED");
+                pressured.ClearPressure();
+                yield return next.PerformAttack(true);
+                yield return new WaitForSeconds(gapRange.x);
+                continue;
+            }
+            else // no heads under pressure
+            {
+                yield return next.PerformAttack();
+                yield return new WaitForSeconds(Random.Range(gapRange.x, gapRange.y));
+            }
+
         }
     }
 
