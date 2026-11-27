@@ -22,6 +22,7 @@ public class CerberusHead : MonoBehaviour
     public float pitchOffset = 0f;
     public float maxPitch = 30f;
     public bool aimDown = true;
+    public Transform knockbackPoint;
 
     [Header("Health & Shield")]
     public float maxShield = 10f;
@@ -98,7 +99,7 @@ public class CerberusHead : MonoBehaviour
 
             bool useGrab = lastWasSlam ? Random.value < 0.7f : false;
             lastWasSlam = !useGrab;
-            yield return useGrab ? Grab() : Slam();
+            yield return useGrab ? Slam() : Slam();
 
         }
     }
@@ -221,6 +222,11 @@ public class CerberusHead : MonoBehaviour
             if (health)
             {
                 health.TakeDamage(slamDamge);
+
+                // pig knockback
+                Vector3 side = Vector3.Cross(Vector3.up, body.forward);
+                Vector3 away = (player.position - lockedTarget).normalized;
+                health.Knockback((side + away * 0.5f).normalized);
                 //Debug.Log("SLAM HIT");
                 return true;
             }

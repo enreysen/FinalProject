@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 
 public class PigHealth : MonoBehaviour
 {
@@ -18,6 +19,10 @@ public class PigHealth : MonoBehaviour
     public float regenRate = 0.1f;
     private float lastHitTime = -999f;
 
+    [Header("Knockback")]
+    public float knockbackDistance = 2f;
+    public float knockbackTime = 0.15f;
+
     private void Awake()
     {
         Current = maxHealth;
@@ -30,6 +35,27 @@ public class PigHealth : MonoBehaviour
         if (Time.time < lastHitTime + regenDelay) return;
 
         Current = Mathf.Min(maxHealth, Current + regenRate * Time.deltaTime);
+    }
+
+    public void Knockback(Vector3 direction)
+    {
+        Debug.Log("Knockback");
+        StartCoroutine(KnockbackRoutine(direction.normalized));
+    }
+
+    IEnumerator KnockbackRoutine(Vector3 direction)
+    {
+        var cc = GetComponent<CharacterController>();
+        Vector3 dir = transform.position - direction;
+
+        dir.y = 0f;
+        dir = dir.sqrMagnitude > 0.01f ? dir.normalized : -transform.forward;
+
+        for (float t = 0f; t < knockbackTime; t += Time.deltaTime)
+        {
+            cc.Move(dir * (knockbackDistance / knockbackTime) * Time.deltaTime);
+            yield return null;
+        }
     }
     public void TakeDamage(float amount)
     {
