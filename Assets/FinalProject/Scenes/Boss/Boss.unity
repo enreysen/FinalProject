@@ -263,14 +263,14 @@ RectTransform:
   m_GameObject: {fileID: 179073132}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 5.3144}
-  m_LocalScale: {x: 4.1625404, y: 0.6081589, z: 1}
+  m_LocalScale: {x: 4.1625404, y: 0.60815895, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 403085716}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -157.54, y: -20.87178}
+  m_AnchoredPosition: {x: -157.53992, y: -20.871841}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &179073134
@@ -555,17 +555,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 403085715}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1.4586}
   m_LocalScale: {x: 8.360625, y: 0.27504, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 179073133}
-  m_Father: {fileID: 2008693252}
+  m_Father: {fileID: 2140123571}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -422.54, y: 42}
+  m_AnchoredPosition: {x: -422.54, y: -135.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &403085718
@@ -640,6 +640,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Worm_Head_R
       objectReference: {fileID: 0}
+    - target: {fileID: 4914363696701886455, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_Name
+      value: Boss Health Bar
+      objectReference: {fileID: 0}
     - target: {fileID: 5229688606498771307, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.16
@@ -690,7 +694,7 @@ PrefabInstance:
       objectReference: {fileID: 21859374}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: slamRadius
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
@@ -698,7 +702,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -918,14 +922,14 @@ RectTransform:
   m_GameObject: {fileID: 828655285}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 5.3021}
-  m_LocalScale: {x: 4.16254, y: 0.6081589, z: 1}
+  m_LocalScale: {x: 4.1625395, y: 0.60815895, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1693918617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -157.17, y: -20.87178}
+  m_AnchoredPosition: {x: -157.16992, y: -20.871841}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &828655287
@@ -1528,7 +1532,7 @@ PrefabInstance:
       objectReference: {fileID: 21859374}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: slamRadius
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
@@ -1536,7 +1540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1573,17 +1577,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1693918616}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1.456}
   m_LocalScale: {x: 8.317056, y: 0.27504, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 828655286}
-  m_Father: {fileID: 2008693252}
+  m_Father: {fileID: 2140123571}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -422.69, y: 42}
+  m_AnchoredPosition: {x: -422.69, y: -135.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &1693918619
@@ -1758,8 +1762,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1693918617}
-  - {fileID: 403085716}
+  - {fileID: 2140123571}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1965,6 +1968,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2099139388}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2140123570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2140123571}
+  m_Layer: 5
+  m_Name: Head L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2140123571
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140123570}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1693918617}
+  - {fileID: 403085716}
+  m_Father: {fileID: 2008693252}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &8313078444872077727
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2023,7 +2063,7 @@ PrefabInstance:
       objectReference: {fileID: 21859374}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: slamRadius
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
@@ -2031,7 +2071,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

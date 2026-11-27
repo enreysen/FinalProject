@@ -98,7 +98,6 @@ public class CerberusHead : MonoBehaviour
     private void Update()
     {
         pressure = Mathf.Max(0f, pressure - pressureDecay * Time.deltaTime);
-        Debug.Log(UnderPressure);
         if (State == HeadState.Idle) FacePlayer();
     }
 
