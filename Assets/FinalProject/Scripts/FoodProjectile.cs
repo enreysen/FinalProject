@@ -44,6 +44,14 @@ public class FoodProjectile : MonoBehaviour
 
         // TODO: add hit effect here later
 
+        var boss = other.GetComponentInParent<IBossDamageable>();
+        if (boss != null)
+        {
+            boss.Hit(0f, damage);
+            Destroy(gameObject);
+            return;
+        }
+
         // if it doesn't hit an enemy, half can be picked up again
         if (foodPrefab && refundAmount > 0f)
         {

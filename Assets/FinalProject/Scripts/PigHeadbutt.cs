@@ -1,9 +1,6 @@
 using System.Collections;
-using NUnit.Framework;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Video;
 
 public class PigHeadbutt : MonoBehaviour
 {
@@ -60,7 +57,16 @@ public class PigHeadbutt : MonoBehaviour
         {
             var worm = hit.GetComponentInParent<WormController>();
             if (worm != null) worm.TakeDamage(damage);
+
+            var boss = hit.GetComponentInParent<IBossDamageable>();
+            if (boss == null) continue;
+
+            var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
+            if (head != null) continue;
+
+            boss.Hit(damage * 0.5f, damage * 0.25f);
         }
+
     }
 
     IEnumerator HeadbuttRoutine()

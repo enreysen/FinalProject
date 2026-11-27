@@ -1,8 +1,6 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
-using StarterAssets;
 
 public class PigFoodShoot : MonoBehaviour
 {

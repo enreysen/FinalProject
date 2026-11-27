@@ -7,10 +7,12 @@ public enum HeadState
     Idle,
     WindUp,
     Attacking,
-    Recover
+    Recover,
+    Stunned,
+    Dead,
 }
 
-public class CerebrusHead : MonoBehaviour
+public class CerberusHead : MonoBehaviour
 {
     public Transform player;
     public Animator animator;
@@ -20,6 +22,16 @@ public class CerebrusHead : MonoBehaviour
     public float pitchOffset = 0f;
     public float maxPitch = 30f;
     public bool aimDown = true;
+
+    [Header("Health & Shield")]
+    public float maxShield = 10f;
+    public float maxHealth = 10f;
+    public float Shield { get; private set; }
+    public float Health { get; private set; }
+    public bool ShieldBroken => Shield <= 0f;
+    public bool IsDead => State == HeadState.Dead;
+    public float ShieldNormalized => Shield / maxShield;
+    public float HealthNormalized => Health / maxHealth;
 
     [Header("Slam")]
     public float slamRadius = 3f;
@@ -57,6 +69,11 @@ public class CerebrusHead : MonoBehaviour
     bool lastWasSlam;
 
 
+    private void Awake()
+    {
+        Shield = maxShield;
+        Health = maxHealth;
+    }
 
     private void Start()
     {
@@ -78,16 +95,59 @@ public class CerebrusHead : MonoBehaviour
 
             bool useGrab = lastWasSlam ? Random.value < 0.7f : false;
             lastWasSlam = !useGrab;
-            yield return useGrab ? Grab() : LavaPuke();
+            yield return useGrab ? Grab() : Slam();
 
         }
+    }
+
+    public void TakeShieldDamage(float amount)
+    {
+        if (IsDead || ShieldBroken) return;
+        Debug.Log("Taking Shield damage");
+
+        Shield = Mathf.Max(0f, Shield - amount);
+
+        if (Shield <= 0f) BreakShield();
+    }
+
+    public void TakeHealthDamage(float amount)
+    {
+        if (IsDead || !ShieldBroken) return;
+
+        Debug.Log("Taking health damage");
+
+        Health = Mathf.Max(0f, Health - amount);
+
+        if (Health <= 0f) Die();
+    }
+
+    public void Hit(float shieldDamage, float healthDamage)
+    {
+        if (ShieldBroken) TakeHealthDamage(healthDamage);
+        else TakeShieldDamage(shieldDamage);
+    }
+
+    private void BreakShield()
+    {
+        StopAllCoroutines();
+        if (lavaSpray) lavaSpray.Stop();
+
+        State = HeadState.Stunned;
+        if (animator) animator.SetTrigger("Stunned");
+    }
+
+    private void Die()
+    {
+        StopAllCoroutines();
+        State = HeadState.Dead;
+        if (animator) animator.SetTrigger("Die");
     }
 
     private IEnumerator Slam()
     {
         // wind up so player can dodge
         windUpDone = false;
-        Debug.Log("WIND UP");
+        //Debug.Log("SLAM WIND UP");
         State = HeadState.WindUp;
         lockedTarget = player.position;
         if (animator) animator.SetTrigger("SlamWindUp");
@@ -107,7 +167,7 @@ public class CerebrusHead : MonoBehaviour
 
         // slam down
         impactDone = false;
-        Debug.Log("SLAM DOWN");
+        //Debug.Log("SLAM DOWN");
         State = HeadState.Attacking;
         if (animator) animator.SetTrigger("Slam");
 
@@ -117,12 +177,12 @@ public class CerebrusHead : MonoBehaviour
         while (Time.time < end)
         {
             if (TrySlamHit()) break;
-            Debug.Log("try slam");
+            //Debug.Log("try slam");
             yield return null;
         }
 
         // recover
-        Debug.Log("Recover");
+        //Debug.Log("Recover");
         State = HeadState.Recover;
         if (slamIndicator) slamIndicator.SetActive(false);
         yield return new WaitForSeconds(recoverTime);
@@ -137,7 +197,7 @@ public class CerebrusHead : MonoBehaviour
             if (health)
             {
                 health.TakeDamage(slamDamge);
-                Debug.Log("SLAM HIT");
+                //Debug.Log("SLAM HIT");
                 return true;
             }
         }
@@ -186,14 +246,14 @@ public class CerebrusHead : MonoBehaviour
         State = HeadState.Attacking;
         if (animator) animator.SetTrigger("LavaPuke");
 
-        Debug.Log("LAVA PUKE WINDUP");
+        //Debug.Log("LAVA PUKE WINDUP");
         State = HeadState.WindUp;
         for (float t = 0f; t < pukeWindUp; t += Time.deltaTime)
         {
             FacePlayer();
             yield return null;
         }
-        Debug.Log("LAVA PUKE ATTACK");
+        //Debug.Log("LAVA PUKE ATTACK");
 
         if (lavaSpray) lavaSpray.Play();
 
@@ -208,14 +268,14 @@ public class CerebrusHead : MonoBehaviour
             if (spawned < firePatchCount && t >= nextPatch)
             {
                 SpawnFirePatch();
-                Debug.Log("Spawned Firepatch");
+                //Debug.Log("Spawned Firepatch");
                 spawned++;
                 nextPatch += interval;
             }
             yield return null;
         }
 
-        Debug.Log("LAVA PUKE RECOVER");
+        //Debug.Log("LAVA PUKE RECOVER");
 
         if (lavaSpray) lavaSpray.Stop();
         State = HeadState.Recover;

@@ -92,8 +92,13 @@ public class PigStomp : MonoBehaviour
             var worm = hit.GetComponentInParent<WormController>();
             if (worm == null) continue;
 
-            worm.TakeDamage(damage);
-            worm.Stun(stunTime);
+            var boss = hit.GetComponentInParent<IBossDamageable>();
+            if (boss == null) continue;
+
+            var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
+            if (head != null) continue;
+
+            boss.Hit(damage * 2f, damage * 0.5f);
         }
     }
 
