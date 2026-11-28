@@ -20,7 +20,7 @@ public class WormController : MonoBehaviour
     [Header("Worm Settings")]
     [SerializeField] private float patrolWaitTime = 2f;
     [SerializeField] private float stopAtDistance = 0.5f;
-    [SerializeField] private float detectionRange = 5f;
+    [SerializeField] public float detectionRange = 5f;
     [SerializeField] private float viewAngle = 90f;
     [SerializeField] private float losePlayertime = 1f;
     [SerializeField] private float agentSpeed = 1.5f;
@@ -47,12 +47,27 @@ public class WormController : MonoBehaviour
     private float _stunUntil;
     private bool _wasStunned;
     private float _alertUntil;
+    public System.Action onDeath;
+    public bool ignoreDetectionRange;
+
+    public void SetPlayer(Transform p)
+    {
+        Debug.Log($"{name} player set to {(p ? p.name : "NULL")} at {(p ? p.position.ToString() : "-")}");
+        player = p;
+    }
 
     private void Start()
     {
-        GoToNextPatrolPoint();
-        _agent.speed = agentSpeed;
+        if (!ignoreDetectionRange)
+        {
+            GoToNextPatrolPoint();
+        }
+        else
+        {
+            FollowPlayer();
+        }
 
+        _agent.speed = agentSpeed;
         attackCooldownOver = true;
 
     }
@@ -67,11 +82,11 @@ public class WormController : MonoBehaviour
     private void Update()
     {
         if (_isDead) return;
-
         if (Time.time < _stunUntil) { _wasStunned = true; return; }
         if (_wasStunned) { _wasStunned = false; _agent.isStopped = false; }
         bool aware = Time.time < _alertUntil;
 
+        if (ignoreDetectionRange) _state = EnemyState.Following;
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
         {
@@ -91,7 +106,7 @@ public class WormController : MonoBehaviour
 
                 if (distanceToPlayer <= attackRange) _state = EnemyState.Attacking;
 
-                if (!aware && (!CanSeePlayer() || distanceToPlayer >= losePlayerDistance))
+                if (!ignoreDetectionRange && (!aware && (!CanSeePlayer()) || distanceToPlayer >= losePlayerDistance))
                 {
                     _timeSinceLostPlayer += Time.deltaTime;
                     if (_timeSinceLostPlayer >= losePlayertime)
@@ -177,6 +192,8 @@ public class WormController : MonoBehaviour
 
     private void Death()
     {
+        onDeath?.Invoke();
+
         if (deathParticlesPrefab != null)
         {
             Debug.Log("particles!");

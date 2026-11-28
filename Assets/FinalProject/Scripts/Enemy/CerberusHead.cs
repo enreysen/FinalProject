@@ -99,6 +99,7 @@ public class CerberusHead : MonoBehaviour
     {
         pressure = Mathf.Max(0f, pressure - pressureDecay * Time.deltaTime);
         if (State == HeadState.Idle) FacePlayer();
+        //Debug.Log(pressure);
     }
 
     public IEnumerator PerformAttack(bool isOnlySlam = false)

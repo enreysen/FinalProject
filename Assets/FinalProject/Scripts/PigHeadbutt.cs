@@ -66,7 +66,6 @@ public class PigHeadbutt : MonoBehaviour
 
             var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
             if (head != null && !hitBosses.Add(head)) continue;
-            Debug.Log(head);
 
             boss.Hit(damage * 0.5f, damage * 0.25f);
         }

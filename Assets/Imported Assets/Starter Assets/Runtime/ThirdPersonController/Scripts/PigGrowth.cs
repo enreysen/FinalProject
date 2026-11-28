@@ -30,7 +30,7 @@ public class PigGrowth : MonoBehaviour
         targetSize = start;
         transform.localScale = Vector3.one * Size;
 
-        Debug.Log("Start Growth: " + Normalized);
+        //Debug.Log("Start Growth: " + Normalized);
     }
 
     public void ChangeSize(float amount)
