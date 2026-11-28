@@ -182,7 +182,6 @@ public class WormController : MonoBehaviour
         if (currentHealth <= 0f)
         {
             Debug.Log("health less than 0");
-            _isDead = true;
             Death();
             return;
         }
@@ -190,8 +189,12 @@ public class WormController : MonoBehaviour
         Alert(); // worm follows player after being damaged
     }
 
-    private void Death()
+    public void Death()
     {
+        _isDead = true;
+        // stop worm behavior
+        StopAllCoroutines();
+
         onDeath?.Invoke();
 
         if (deathParticlesPrefab != null)
@@ -200,8 +203,6 @@ public class WormController : MonoBehaviour
             Instantiate(deathParticlesPrefab, transform.position + Vector3.up * 0.3f, Quaternion.identity);
         }
 
-        // stop worm behavior
-        StopAllCoroutines();
         _isAttacking = false;
         _agent.isStopped = true;
         _agent.enabled = false;
@@ -284,6 +285,7 @@ public class WormController : MonoBehaviour
 
     private void FollowPlayer()
     {
+        if (_isDead) return;
         _agent.speed = agentSpeed * 2;
         _agent.SetDestination(player.position);
     }
@@ -300,7 +302,7 @@ public class WormController : MonoBehaviour
 
     private void GoToClosestPatrolPoint()
     {
-        if (patrolPoints.Length == 0) return;
+        if (patrolPoints.Length == 0 || _isDead) return;
 
         var closestIndex = 0;
         var closestDistance = float.MaxValue;
@@ -333,7 +335,7 @@ public class WormController : MonoBehaviour
 
     private void GoToNextPatrolPoint()
     {
-        if (patrolPoints.Length == 0) return;
+        if (patrolPoints.Length == 0 || _isDead) return;
 
         _agent.SetDestination(patrolPoints[_currentPatrolIndex].position);
         _currentPatrolIndex = (_currentPatrolIndex + 1) % patrolPoints.Length;

@@ -246,6 +246,14 @@ public class CerberusHead : MonoBehaviour
     private bool TrySlamHit()
     {
         Vector3 center = new Vector3(lockedTarget.x, lockedTarget.y + 0.5f, lockedTarget.z);
+
+        // kill worms on impact
+        foreach (var hit in Physics.OverlapSphere(center, slamRadius, ~0, QueryTriggerInteraction.Ignore))
+        {
+            var worm = hit.GetComponentInParent<WormController>();
+            if (worm != null) worm.Death();
+        }
+
         foreach (var hit in Physics.OverlapSphere(center, slamRadius, ~0, QueryTriggerInteraction.Ignore))
         {
             var health = hit.GetComponentInParent<PigHealth>();
@@ -288,6 +296,13 @@ public class CerberusHead : MonoBehaviour
 
     bool TryGrabHit()
     {
+        // kill worms on impact
+        foreach (var hit in Physics.OverlapSphere(grabPoint.position, slamRadius, ~0, QueryTriggerInteraction.Ignore))
+        {
+            var worm = hit.GetComponentInParent<WormController>();
+            if (worm != null) worm.Death();
+        }
+
         foreach (var hit in Physics.OverlapSphere(grabPoint.position, grabRadius, ~0, QueryTriggerInteraction.Ignore))
         {
             var health = hit.GetComponentInParent<PigHealth>();
@@ -393,6 +408,7 @@ public class CerberusHead : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(Application.isPlaying ? lockedTarget : transform.position, slamRadius);
+        Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(grabPoint.position, grabRadius);
 
         if (mouthPoint)

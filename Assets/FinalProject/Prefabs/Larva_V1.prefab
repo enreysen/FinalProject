@@ -224,7 +224,7 @@ MonoBehaviour:
   attackRange: 2.5
   attackCooldown: 3
   damage: 1
-  maxHealth: 5
+  maxHealth: 3
   foodPrefab: {fileID: 5008284192000239855, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
   foodGrowAmount: 0.3
   deathDelay: 1.5
