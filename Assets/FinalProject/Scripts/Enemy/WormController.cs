@@ -87,6 +87,7 @@ public class WormController : MonoBehaviour
         bool aware = Time.time < _alertUntil;
 
         if (ignoreDetectionRange) _state = EnemyState.Following;
+
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
         {
@@ -96,7 +97,6 @@ public class WormController : MonoBehaviour
                 {
                     _state = EnemyState.Following;
                 }
-                //Debug.Log("Patrolling...");
                 break;
 
             case EnemyState.Following:
@@ -347,7 +347,6 @@ public class WormController : MonoBehaviour
 
     private bool CanSeePlayer()
     {
-        //if (IsFacingPlayer() && HasClearPathToPlayer()) Debug.Log("can see player");
         return (IsFacingPlayer() || IsNearPlayer()) && HasClearPathToPlayer();
 
     }
@@ -369,12 +368,14 @@ public class WormController : MonoBehaviour
 
     private bool HasClearPathToPlayer()
     {
-        var dirToPlayer = player.position - transform.position;
-        if (Physics.Raycast(transform.position, dirToPlayer.normalized, out RaycastHit hit, dirToPlayer.magnitude))
-        {
-            return hit.transform == player;
-        }
+        Vector3 origin = transform.position + Vector3.up * 0.5f;
+        Vector3 target = player.position + Vector3.up * 0.5f;
+        Vector3 dir = target - origin;
 
+        if (Physics.Raycast(origin, dir.normalized, out RaycastHit hit, dir.magnitude, ~0, QueryTriggerInteraction.Ignore))
+        {
+            return hit.transform == player || hit.transform.IsChildOf(player);
+        }
         return true;
     }
 }

@@ -230,6 +230,7 @@ MonoBehaviour:
   deathDelay: 1.5
   deathParticlesPrefab: {fileID: 6195639131380173679}
   alertDuration: 5
+  ignoreDetectionRange: 0
 --- !u!1 &1904058141114089217
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,8 +427,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2915802847029216039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.0004813038, y: -0.70710665, z: -0.00050593173, w: 0.70710665}
+  m_LocalPosition: {x: 0.004, y: 0.237, z: 0.068}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -436,7 +437,7 @@ Transform:
   - {fileID: 960563244867342055}
   - {fileID: 1865014252742127236}
   m_Father: {fileID: 1323352443563448704}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -0.002, y: -90, z: -0.08}
 --- !u!1 &3651583480492528108
 GameObject:
   m_ObjectHideFlags: 0
