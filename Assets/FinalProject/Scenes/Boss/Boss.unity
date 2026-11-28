@@ -871,6 +871,14 @@ PrefabInstance:
       value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamHitWindow
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamStartDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold
       value: 1
       objectReference: {fileID: 0}
@@ -2253,6 +2261,14 @@ PrefabInstance:
       value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamHitWindow
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamStartDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold
       value: 1
       objectReference: {fileID: 0}
@@ -3094,6 +3110,14 @@ PrefabInstance:
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamHitWindow
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: slamStartDelay
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureThreshold

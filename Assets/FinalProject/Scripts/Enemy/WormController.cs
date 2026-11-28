@@ -86,7 +86,7 @@ public class WormController : MonoBehaviour
         if (_wasStunned) { _wasStunned = false; _agent.isStopped = false; }
         bool aware = Time.time < _alertUntil;
 
-        if (ignoreDetectionRange) _state = EnemyState.Following;
+        if (ignoreDetectionRange && _state == EnemyState.Patrolling) _state = EnemyState.Following;
 
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
         switch (_state)
