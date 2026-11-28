@@ -438,6 +438,7 @@ MonoBehaviour:
   gapRange: {x: 1, y: 2}
   startDelay: 2
   fightActive: 1
+  punishCooldown: 3
 --- !u!1 &236199177
 GameObject:
   m_ObjectHideFlags: 0
@@ -2099,6 +2100,10 @@ PrefabInstance:
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: maxHealth
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: regenDelay
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: knockbackDistance

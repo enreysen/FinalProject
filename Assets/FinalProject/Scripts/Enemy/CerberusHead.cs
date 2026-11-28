@@ -32,6 +32,7 @@ public class CerberusHead : MonoBehaviour
     public bool CanAttack => !busy && (State == HeadState.Idle);
 
     [Header("Health & Shield")]
+    public System.Action<CerberusHead> onDied;
     public float maxShield = 10f;
     public float maxHealth = 10f;
     public float Shield { get; private set; }
@@ -76,12 +77,14 @@ public class CerberusHead : MonoBehaviour
     [Header("Stun")]
     public float slamClipLength = 2.25f;
     public float unStunTime = 10f;
+    public System.Action<CerberusHead> onRecovered;
 
     [Header("Pressure")] // to keep track of if player is attacking a certain body
     public float pressureDecay = 0.1f;
     public float pressureThreshold = 3f; // other heads will directly attack player with slam past this point
     public float pressure;
     public bool UnderPressure => pressure >= pressureThreshold;
+
 
     private void Awake()
     {
@@ -105,9 +108,9 @@ public class CerberusHead : MonoBehaviour
     public IEnumerator PerformAttack(bool isOnlySlam = false)
     {
         busy = true;
-        int pick = 0;
+        int pick = 0; // slam
 
-        if (!isOnlySlam) // only slam when player is close to one of the heads
+        if (!isOnlySlam) // never repeat the same attack twice and attack weight determined by distance
         {
             float dist = Vector3.Distance(player.position, body.position);
             var options = new List<int> { 0, 1, 2 }; // 0 slam, 1 grab, 2 puke
@@ -116,9 +119,8 @@ public class CerberusHead : MonoBehaviour
             if (dist < 6f && options.Contains(1) && Random.value < 0.5f) pick = 1;   // closer: favor grab
             if (dist > 10f && options.Contains(2) && Random.value < 0.5f) pick = 0;  // farther: favor slams
         }
-        // never repeat the same attack twice and attack weight determined by distance
 
-        lastAttackIndex = pick;
+        lastAttackIndex = pick; // only slam when player is pressuring a head
 
         current = StartCoroutine(RunAttack(pick));
         yield return current;
@@ -165,6 +167,7 @@ public class CerberusHead : MonoBehaviour
 
     private void BreakShield()
     {
+        if (State == HeadState.Stunned) return;
         busy = false;
 
         if (lavaSpray) lavaSpray.Stop();
@@ -186,8 +189,12 @@ public class CerberusHead : MonoBehaviour
         yield return new WaitForSeconds(delay);
         if (State == HeadState.Stunned) animator.speed = 0f;
         yield return new WaitForSeconds(unStun);
-        if (State == HeadState.Stunned) animator.speed = 1f;
+
+        animator.speed = 1f;
         Shield = Health;
+        State = HeadState.Idle;
+        busy = false;
+        onRecovered?.Invoke(this);
     }
 
     private void Die()
@@ -197,6 +204,7 @@ public class CerberusHead : MonoBehaviour
         StopAllCoroutines();
         State = HeadState.Dead;
         if (animator) animator.SetTrigger("Die");
+        onDied?.Invoke(this);
     }
 
     private IEnumerator Slam()

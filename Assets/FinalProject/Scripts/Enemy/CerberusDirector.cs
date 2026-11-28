@@ -8,33 +8,73 @@ public class CerberusDirector : MonoBehaviour
     public Vector2 gapRange = new Vector2(1f, 2f); // pause between attacks
     public float startDelay = 2f;
     public bool fightActive = true;
+    private WormSpawner spawner;
 
     CerberusHead lastAttacker;
     int deadCount;
 
+    // 
+    public float punishCooldown = 3f;
+    float nextPunish;
+
     private void Start()
     {
+        foreach (var h in heads) h.onDied += OnHeadDied;
         StartCoroutine(Run());
+    }
+
+    // if a particular head is pressured, the other heads will punish player
+    private void Update()
+    {
+        if (!fightActive || Time.time < nextPunish) return;
+
+        CerberusHead pressured = null;
+        foreach (var h in heads)
+        {
+            if (!h.IsDead && h.State != HeadState.Stunned && h.pressure > h.pressureThreshold)
+            {
+                pressured = h;
+                break;
+            }
+        }
+        if (pressured == null) return;
+
+        Debug.Log("PRESSURED");
+
+        var options = new List<CerberusHead>();
+        foreach (var h in heads) if (h != pressured && h.CanAttack) options.Add(h);
+        if (options.Count == 0) return;
+
+        pressured.ClearPressure();
+        nextPunish = Time.time + punishCooldown;
+
+        StartCoroutine(options[Random.Range(0, options.Count)].PerformAttack(isOnlySlam: true));
     }
 
     private void OnHeadDied(CerberusHead h)
     {
         deadCount++;
-        if (deadCount >= heads.Length) fightActive = false;
+        if (deadCount >= heads.Length)
+        {
+            fightActive = false;
+            spawner.StopSpawning();
+        }
+
     }
 
     private IEnumerator Run()
     {
         yield return new WaitForSeconds(startDelay);
-        CerberusHead pressured = null;
 
         while (fightActive)
         {
             var candidates = new List<CerberusHead>();
             foreach (var h in heads)
             {
-                if (!h.IsDead && h.UnderPressure) { pressured = h; break; }
-                if (h.CanAttack && h != lastAttacker && h != pressured) candidates.Add(h); // available heads are ones that can attack, did not attack last, and are not currently pressured by player
+                if (!h.IsDead && h.UnderPressure) break;
+                h.onRecovered += x => { if (lastAttacker == x) lastAttacker = null; }; // reset lastatatcker to null after head recovers
+
+                if (h.CanAttack && h != lastAttacker) candidates.Add(h); // available heads are ones that can attack, did not attack last, and are not currently pressured by player
             }
 
             // if only the last attacker is available --> go again
@@ -50,27 +90,10 @@ public class CerberusDirector : MonoBehaviour
 
             var next = candidates[Random.Range(0, candidates.Count)];
             lastAttacker = next;
-
-            if (pressured != null) // head is under pressure, have other head perform a slam
-            {
-                Debug.Log("HEAD PRESSURED");
-                pressured.ClearPressure();
-                yield return next.PerformAttack(true);
-                yield return new WaitForSeconds(gapRange.x);
-                continue;
-            }
-            else // no heads under pressure
-            {
-                yield return next.PerformAttack();
-                yield return new WaitForSeconds(Random.Range(gapRange.x, gapRange.y));
-            }
-
+            yield return next.PerformAttack();
+            yield return new WaitForSeconds(Random.Range(gapRange.x, gapRange.y));
         }
     }
 
-    // Update is called once per frame
-    private void Update()
-    {
 
-    }
 }
