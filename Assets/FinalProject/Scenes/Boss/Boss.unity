@@ -703,6 +703,11 @@ Transform:
   - {fileID: 1967832765}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &299694919 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3223349762916531300, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+  m_PrefabInstance: {fileID: 463537798}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &403085715
 GameObject:
   m_ObjectHideFlags: 0
@@ -861,6 +866,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head_M
       objectReference: {fileID: 0}
+    - target: {fileID: 8266897117164145612, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: body
+      value: 
+      objectReference: {fileID: 299694919}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: player
       value: 
@@ -869,6 +882,10 @@ PrefabInstance:
       propertyPath: slamRadius
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: bodyCollision
+      value: 
+      objectReference: {fileID: 629756698}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
       value: 0.05
@@ -1036,6 +1053,11 @@ CanvasRenderer:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5229688606498771307, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
   m_PrefabInstance: {fileID: 8313078444872077727}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &629756698 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8266897117164145612, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+  m_PrefabInstance: {fileID: 463537798}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &639333447
 GameObject:
@@ -2268,6 +2290,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: bodyCollision
+      value: 
+      objectReference: {fileID: 2050913053}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
       value: 0.05
       objectReference: {fileID: 0}
@@ -2800,6 +2826,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eecb1dac5dc957446b151505dfedd1d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CerebrusHead
+--- !u!1 &2050913053 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6756254416202867038, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+  m_PrefabInstance: {fileID: 1661566751}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2072282956 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
@@ -2960,6 +2991,11 @@ RectTransform:
   m_AnchoredPosition: {x: -271, y: 218}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &2140664095 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6756254416202867038, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+  m_PrefabInstance: {fileID: 8313078444872077727}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2144119056
 GameObject:
   m_ObjectHideFlags: 0
@@ -3118,6 +3154,10 @@ PrefabInstance:
       propertyPath: slamRadius
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: bodyCollision
+      value: 
+      objectReference: {fileID: 2140664095}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
       value: 0.5

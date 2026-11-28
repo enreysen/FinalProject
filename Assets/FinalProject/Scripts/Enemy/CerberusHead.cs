@@ -203,6 +203,9 @@ public class CerberusHead : MonoBehaviour
 
     private void Die()
     {
+        foreach (var col in body.GetComponentsInChildren<Collider>())
+            col.enabled = false;
+
         animator.speed = 1f;
         Debug.Log("Death");
         StopAllCoroutines();
