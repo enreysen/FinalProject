@@ -2099,7 +2099,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: maxHealth
-      value: 5
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: regenDelay

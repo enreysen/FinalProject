@@ -168,6 +168,7 @@ public class CerberusHead : MonoBehaviour
     private void BreakShield()
     {
         if (State == HeadState.Stunned) return;
+        StopAllCoroutines(); // stop running attack
         busy = false;
 
         if (lavaSpray) lavaSpray.Stop();
@@ -175,9 +176,12 @@ public class CerberusHead : MonoBehaviour
         State = HeadState.Stunned;
         if (animator)
         {
-            body.rotation = Quaternion.Euler(0f, 180f, 0f);
+            animator.speed = 1f;
+            // reset trigger of whatever animation is playing
+            foreach (var t in new[] { "SlamWindUp", "Slam", "GrabWindUp", "Grab", "LavaPuke" }) animator.ResetTrigger(t);
 
-            animator.ResetTrigger("SlamWindUp");
+            animator.Play("Idle", 0, 0f); // clear pose of attack
+            body.rotation = Quaternion.Euler(0f, 180f, 0f);
             animator.SetTrigger("Slam");
             StartCoroutine(FreezeOnGround(slamClipLength, unStunTime));
         }

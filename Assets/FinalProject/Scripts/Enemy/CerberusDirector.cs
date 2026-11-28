@@ -8,7 +8,7 @@ public class CerberusDirector : MonoBehaviour
     public Vector2 gapRange = new Vector2(1f, 2f); // pause between attacks
     public float startDelay = 2f;
     public bool fightActive = true;
-    private WormSpawner spawner;
+    public WormSpawner spawner;
 
     CerberusHead lastAttacker;
     int deadCount;
@@ -28,6 +28,8 @@ public class CerberusDirector : MonoBehaviour
     {
         if (!fightActive || Time.time < nextPunish) return;
 
+        foreach (var h in heads) Debug.Log($"{h.name} state={h.State} busy={h.busy} canAttack={h.CanAttack} last attacker = {h == lastAttacker}");
+
         CerberusHead pressured = null;
         foreach (var h in heads)
         {
@@ -37,6 +39,7 @@ public class CerberusDirector : MonoBehaviour
                 break;
             }
         }
+
         if (pressured == null) return;
 
         Debug.Log("PRESSURED");
@@ -54,6 +57,7 @@ public class CerberusDirector : MonoBehaviour
     private void OnHeadDied(CerberusHead h)
     {
         deadCount++;
+        StartCoroutine(Run());
         if (deadCount >= heads.Length)
         {
             fightActive = false;
