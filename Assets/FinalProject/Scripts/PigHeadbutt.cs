@@ -27,16 +27,19 @@ public class PigHeadbutt : MonoBehaviour
     private Quaternion startRot;
     private PigGrowth growth;
     private float nextAttackTime;
+    private PigFoodShoot shoot;
 
     private void Awake()
     {
         growth = GetComponent<PigGrowth>();
         controller = GetComponent<StarterAssets.ThirdPersonController>();
+        shoot = GetComponent<PigFoodShoot>();
+
     }
 
     private void Update()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame && Time.time >= nextAttackTime)
+        if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextAttackTime && !shoot.aiming)
         {
             nextAttackTime = Time.time + cooldown;
             Attack();

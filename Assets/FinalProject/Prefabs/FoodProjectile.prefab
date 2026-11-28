@@ -126,11 +126,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 037d73e0e3420fb4b82b0d5e2dd628c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodProjectile
-  speed: 12
-  lifetime: 2
+  speed: 60
+  lifetime: 20
   stunTime: 0.5
   gravity: 1
   foodPrefab: {fileID: 5008284192000239855, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
+  dropDelay: 0.2
+  laterGravity: 20
   damage: 0
   refundAmount: 0
 --- !u!54 &-691725557375598899

@@ -10,6 +10,9 @@ public class FoodProjectile : MonoBehaviour
     public GameObject foodPrefab;
     // TODO: add hit effect later
     private float fallSpeed;
+    public float dropDelay = 0.3f;
+    public float laterGravity = 20f;
+    private float age;
     Vector3 dir;
 
 
@@ -24,7 +27,9 @@ public class FoodProjectile : MonoBehaviour
 
     void Update()
     {
-        fallSpeed += gravity * Time.deltaTime;
+        age += Time.deltaTime;
+        float g = age > dropDelay ? laterGravity : gravity; // falls out of sky faster after delay
+        fallSpeed += g * Time.deltaTime;
         transform.position += (dir * speed + Vector3.down * fallSpeed) * Time.deltaTime;
     }
 

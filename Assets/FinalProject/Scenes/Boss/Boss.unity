@@ -438,6 +438,7 @@ MonoBehaviour:
   gapRange: {x: 1, y: 2}
   startDelay: 2
   fightActive: 1
+  spawner: {fileID: 195030640}
   punishCooldown: 3
 --- !u!1 &236199177
 GameObject:
@@ -2011,7 +2012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3450279189152637150, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.2000008
+      value: 0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: 3450279189152637150, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2023,7 +2024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3890176833895053137, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.2000008
+      value: 0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: 3890176833895053137, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2099,7 +2100,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: maxHealth
-      value: 1000
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: regenDelay

@@ -28,7 +28,7 @@ public class CerberusDirector : MonoBehaviour
     {
         if (!fightActive || Time.time < nextPunish) return;
 
-        foreach (var h in heads) Debug.Log($"{h.name} state={h.State} busy={h.busy} canAttack={h.CanAttack} last attacker = {h == lastAttacker}");
+        //foreach (var h in heads) Debug.Log($"{h.name} state={h.State} busy={h.busy} canAttack={h.CanAttack} last attacker = {h == lastAttacker}");
 
         CerberusHead pressured = null;
         foreach (var h in heads)
