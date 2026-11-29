@@ -13,6 +13,7 @@ public class PigHealth : MonoBehaviour
     private float lastDamaged;
     public UnityEvent onDamaged;
     public UnityEvent onNoHealth;
+    public PigDash pigDash;
 
     [Header("Health Regen")]
     public float regenDelay = 10f;
@@ -26,6 +27,7 @@ public class PigHealth : MonoBehaviour
     private void Awake()
     {
         Current = maxHealth;
+        pigDash = GetComponent<PigDash>();
     }
 
     private void Update()
@@ -59,7 +61,7 @@ public class PigHealth : MonoBehaviour
     }
     public void TakeDamage(float amount)
     {
-        if (noHealth) return;
+        if (noHealth || pigDash.dashing) { Debug.Log("Cannot be harmed: no health/dashing"); return; }
         if (Time.time < lastHitTime + invulnerableTime) return;
 
         lastHitTime = Time.time;

@@ -16,7 +16,7 @@ public class PigDash : MonoBehaviour
     private StarterAssets.StarterAssetsInputs input;
     private StarterAssets.ThirdPersonController controller;
     private float nextDash;
-    private bool dashing;
+    public bool dashing;
 
     private void Awake()
     {
@@ -32,7 +32,7 @@ public class PigDash : MonoBehaviour
     private void Update()
     {
         if (!unlocked || dashing || Time.time < nextDash) return;
-        if (Keyboard.current.leftCtrlKey.wasPressedThisFrame && stamina.TrySpend(staminaCost)) StartCoroutine(DashRoutine());
+        if (Keyboard.current.fKey.wasPressedThisFrame && stamina.TrySpend(staminaCost)) StartCoroutine(DashRoutine());
     }
 
     private IEnumerator DashRoutine()
