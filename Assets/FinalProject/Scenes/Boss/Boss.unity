@@ -1368,6 +1368,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 232181996}
     m_Modifications:
+    - target: {fileID: 557218732171538888, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343692746090538034, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4888735154936482769, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_Name
       value: Worm_Head_R
@@ -1410,6 +1418,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5229688606498771307, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5888989958859765651, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559387411734150384, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
@@ -2231,6 +2247,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 232181996}
     m_Modifications:
+    - target: {fileID: 557218732171538888, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343692746090538034, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4888735154936482769, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_Name
       value: Worm_Head_L
@@ -2277,6 +2301,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5229688606498771307, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5888989958859765651, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559387411734150384, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
@@ -3097,6 +3129,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 232181996}
     m_Modifications:
+    - target: {fileID: 557218732171538888, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343692746090538034, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4888735154936482769, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_Name
       value: Worm_Head_M
@@ -3139,6 +3179,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5229688606498771307, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5888989958859765651, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6559387411734150384, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: m_UpdateWhenOffscreen
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
