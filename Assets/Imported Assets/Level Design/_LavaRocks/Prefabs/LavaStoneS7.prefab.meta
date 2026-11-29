@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3a7aec99f2518144b8e46fd1fb09ae3f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 142261
+  packageName: Lava rocks
+  packageVersion: 1.0
+  assetPath: Assets/_LavaRocks/Prefabs/LavaStoneS7.prefab
+  uploadId: 300638

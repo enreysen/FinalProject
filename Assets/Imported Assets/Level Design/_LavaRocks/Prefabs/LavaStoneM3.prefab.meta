@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 124a5165f63876b4b8a25321873edacf
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 142261
+  packageName: Lava rocks
+  packageVersion: 1.0
+  assetPath: Assets/_LavaRocks/Prefabs/LavaStoneM3.prefab
+  uploadId: 300638
