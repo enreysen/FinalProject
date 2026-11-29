@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
-
 public class PigStomp : MonoBehaviour
 {
     public bool unlocked;
@@ -104,7 +103,8 @@ public class PigStomp : MonoBehaviour
             var head = (boss as CerberusHead) ?? (boss as CerberusBody)?.head;
             if (head != null && !hitBosses.Add(head)) continue;
 
-            boss.Hit(damage * 2f, damage * 0.5f);
+            damage = damage * 2f / hitBosses.Count; // divide damage equally among heads
+            boss.Hit(damage, 0f);
         }
     }
 
