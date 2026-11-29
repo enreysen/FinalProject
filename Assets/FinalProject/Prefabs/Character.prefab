@@ -532,7 +532,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb2222c71185ac04e95782a53da86f45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PigHealth
-  maxHealth: 5
+  maxHealth: 7
   invulnerableTime: 2
   onDamaged:
     m_PersistentCalls:
@@ -540,7 +540,7 @@ MonoBehaviour:
   onNoHealth:
     m_PersistentCalls:
       m_Calls: []
-  regenDelay: 10
+  regenDelay: 5
   regenRate: 0.1
   knockbackDistance: 2
   knockbackTime: 0.15
@@ -3112,6 +3112,14 @@ PrefabInstance:
     - target: {fileID: 409498916511026328, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 494726199845333095, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
+      propertyPath: maxHealth
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 494726199845333095, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
+      propertyPath: regenDelay
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3368086441988557707, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: m_LocalPosition.x
