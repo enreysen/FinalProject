@@ -43,7 +43,9 @@ public class CerberusHead : MonoBehaviour
     public float HealthNormalized => Health / maxHealth;
 
     [Header("Slam")]
-    public float slamRadius = 3f;
+    public float slamWidth = 3f;
+    public float slamHeight = 5f;
+    public float slamLength = 50f;
     public float slamDamge = 1f;
     public float recoverTime = 1.5f;
     public float slamHitWindow = 0.25f;
@@ -222,12 +224,12 @@ public class CerberusHead : MonoBehaviour
         State = HeadState.WindUp;
         lockedTarget = player.position;
         if (animator) animator.SetTrigger("SlamWindUp");
-        if (slamIndicator)
-        {
-            slamIndicator.transform.position = new Vector3(lockedTarget.x, lockedTarget.y + 0.05f, lockedTarget.z);
-            slamIndicator.transform.localScale = new Vector3(slamRadius * 2f, 0.02f, slamRadius * 2f);
-            slamIndicator.SetActive(true);
-        }
+        // if (slamIndicator) TODO: add indicator later
+        // {
+        //     slamIndicator.transform.position = new Vector3(lockedTarget.x, lockedTarget.y + 0.05f, lockedTarget.z);
+        //     slamIndicator.transform.localScale = new Vector3(slamRadius * 2f, 0.02f, slamRadius * 2f);
+        //     slamIndicator.SetActive(true);
+        // }
 
         float timeout = Time.time + 3f;
         while (!windUpDone && Time.time < timeout)
@@ -263,13 +265,13 @@ public class CerberusHead : MonoBehaviour
         Vector3 center = new Vector3(lockedTarget.x, lockedTarget.y + 0.5f, lockedTarget.z);
 
         // kill worms on impact
-        foreach (var hit in Physics.OverlapSphere(center, slamRadius, ~0, QueryTriggerInteraction.Ignore))
+        foreach (var hit in Physics.OverlapBox(center, new Vector3(slamWidth, slamHeight, slamLength), body.rotation))
         {
             var worm = hit.GetComponentInParent<WormController>();
             if (worm != null) worm.Death();
         }
 
-        foreach (var hit in Physics.OverlapSphere(center, slamRadius, ~0, QueryTriggerInteraction.Ignore))
+        foreach (var hit in Physics.OverlapBox(center, new Vector3(slamWidth, slamHeight, slamLength), body.rotation))
         {
             var health = hit.GetComponentInParent<PigHealth>();
             if (health)
@@ -312,7 +314,7 @@ public class CerberusHead : MonoBehaviour
     bool TryGrabHit()
     {
         // kill worms on impact
-        foreach (var hit in Physics.OverlapSphere(grabPoint.position, slamRadius, ~0, QueryTriggerInteraction.Ignore))
+        foreach (var hit in Physics.OverlapSphere(grabPoint.position, grabRadius, ~0, QueryTriggerInteraction.Ignore))
         {
             var worm = hit.GetComponentInParent<WormController>();
             if (worm != null) worm.Death();
@@ -422,9 +424,11 @@ public class CerberusHead : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(Application.isPlaying ? lockedTarget : transform.position, slamRadius);
+        //Gizmos.DrawWireSphere(Application.isPlaying ? lockedTarget : transform.position, slamRadius);
+        Gizmos.DrawWireCube(Application.isPlaying ? lockedTarget : transform.position, new Vector3(slamWidth, slamHeight, slamLength));
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(grabPoint.position, grabRadius);
+
 
         if (mouthPoint)
         {
