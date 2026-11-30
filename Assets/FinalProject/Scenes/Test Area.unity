@@ -561,6 +561,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 920684914}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
+      propertyPath: detectionRange
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
+      propertyPath: patrolPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: 'patrolPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 2071342176}
@@ -900,7 +908,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1508920571
 Transform:
   m_ObjectHideFlags: 0
@@ -1387,6 +1395,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5647818044566070063, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: baseDamage
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6026275191493830247, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: growth
       value: 
@@ -1470,6 +1482,14 @@ PrefabInstance:
     - target: {fileID: 8040349180374026799, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8299034131203554057, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: baseDamage
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8299034131203554057, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: strikeDistance
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6026275191493830247, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}

@@ -56,7 +56,6 @@ public class PigHeadbutt : MonoBehaviour
     {
         float r = attackRadius * growth.Size; // snout area (grows based on size)
         float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized); // damage changes based on size
-
         var hitBosses = new HashSet<CerberusHead>();
 
         foreach (var hit in Physics.OverlapSphere(attackPoint.position, r, enemyLayer))
@@ -96,7 +95,6 @@ public class PigHeadbutt : MonoBehaviour
             yield return null;
         }
 
-        DealDamage();
         // strike visual
         for (float t = 0f; t < 1f; t += Time.deltaTime / strikeTime)
         {
@@ -104,7 +102,7 @@ public class PigHeadbutt : MonoBehaviour
             visual.localRotation = Quaternion.Slerp(tilted, startRot, t);
             yield return null;
         }
-
+        DealDamage();
         // recover visual
         for (float t = 0f; t < 1f; t += Time.deltaTime / recoverTime)
         {

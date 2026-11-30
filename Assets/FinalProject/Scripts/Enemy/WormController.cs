@@ -173,8 +173,6 @@ public class WormController : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        if (_isAttacking) return;
-
         //Debug.Log("Worm take damage");
         currentHealth -= amount;
         _animator.SetTrigger("Damage");

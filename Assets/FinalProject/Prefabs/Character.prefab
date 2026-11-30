@@ -540,6 +540,7 @@ MonoBehaviour:
   onNoHealth:
     m_PersistentCalls:
       m_Calls: []
+  pigDash: {fileID: 0}
   regenDelay: 5
   regenRate: 0.1
   knockbackDistance: 2
@@ -582,7 +583,7 @@ MonoBehaviour:
   strikeTime: 0.1
   recoverTime: 0.3
   windUpDistance: 0.25
-  strikeDistance: 0.5
+  strikeDistance: 1
   windUpTilt: 10
   forwardAxis: {x: 0, y: 0, z: 1}
   controller: {fileID: 0}
@@ -603,6 +604,7 @@ MonoBehaviour:
   dashtime: 0.15
   cooldown: 1
   staminaCost: 30
+  dashing: 0
 --- !u!114 &4111323671010872707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3136,6 +3138,10 @@ PrefabInstance:
     - target: {fileID: 4498154960857059059, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: ShoulderOffset.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6222767044336496660, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
+      propertyPath: strikeDistance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8746162459022933782, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: m_LocalPosition.y

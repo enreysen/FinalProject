@@ -125,4 +125,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce5c5231115dfc141bf531c45d816e3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodItem
-  growAmount: 0.1
+  growAmount: 0.2
+  healthAmount: 0.25
