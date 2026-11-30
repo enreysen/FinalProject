@@ -490,7 +490,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1081134833}
   m_SourcePrefab: {fileID: 100100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
 --- !u!4 &137867566 stripped
 Transform:
@@ -706,6 +709,11 @@ Transform:
   - {fileID: 649922606}
   m_Father: {fileID: 1614982084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &463654551 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+  m_PrefabInstance: {fileID: 571256638}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &571256638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -781,7 +789,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 988783619}
   m_SourcePrefab: {fileID: 100100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
 --- !u!1001 &586835491
 PrefabInstance:
@@ -1146,6 +1157,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
   m_PrefabInstance: {fileID: 571256638}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &988783619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463654551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 150fa1ba596a83843a2703b0f8512d3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  sceneName: Boss
+  unlocked: 0
+  player: {fileID: 1199371403}
+  interactRange: 3
 --- !u!1001 &1018048258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1277,6 +1304,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1081134830 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+  m_PrefabInstance: {fileID: 137867565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1081134833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081134830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 150fa1ba596a83843a2703b0f8512d3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  sceneName: Puzzle_3
+  unlocked: 1
+  player: {fileID: 1199371403}
+  interactRange: 3
 --- !u!4 &1115036600 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8040349180374026799, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}

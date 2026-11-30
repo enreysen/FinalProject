@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/FinalProject/Scenes/MainHub.unity
     guid: 981ae4ab28ec5d44cbe8d2d0f4ac0db5
+  - enabled: 1
+    path: Assets/FinalProject/Scenes/Puzzle_3.unity
+    guid: 4bd5ae127fc52c54f8e910ce829cf71a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
