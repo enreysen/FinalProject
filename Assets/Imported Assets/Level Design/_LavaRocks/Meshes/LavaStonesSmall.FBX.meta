@@ -129,5 +129,5 @@ AssetOrigin:
   productId: 142261
   packageName: Lava rocks
   packageVersion: 1.0
-  assetPath: Assets/_LavaRocks/Meshes/LavaStonesSmall.FBX
+  assetPath: Assets/Imported Assets/Level Design/_LavaRocks/Meshes/LavaStonesSmall.FBX
   uploadId: 300638

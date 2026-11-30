@@ -13,5 +13,5 @@ AssetOrigin:
   productId: 142261
   packageName: Lava rocks
   packageVersion: 1.0
-  assetPath: Assets/_LavaRocks/__CubemapsShaders/ASE_StandartTransparentAdditive.shader
+  assetPath: Assets/Imported Assets/Level Design/_LavaRocks/__CubemapsShaders/ASE_StandartTransparentAdditive.shader
   uploadId: 300638
