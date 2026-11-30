@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/FinalProject/Scenes/TestArea/Test Area.unity
+    path: Assets/FinalProject/Scenes/Test Area.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/FinalProject/Scenes/Puzzle_2.unity
@@ -17,5 +17,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/FinalProject/Scenes/Puzzle_3.unity
     guid: 4bd5ae127fc52c54f8e910ce829cf71a
+  - enabled: 1
+    path: Assets/FinalProject/Scenes/Boss.unity
+    guid: bbfa38d7adcc6fa4e891ad43e892a3ae
+  - enabled: 1
+    path: Assets/FinalProject/Scenes/Tutorial_Puzzle_1.unity
+    guid: 8a752f6d936a9d740ba608571e69787b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
