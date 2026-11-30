@@ -8,6 +8,7 @@ public class FoodProjectile : MonoBehaviour
     public float stunTime = 0.5f;
     public float gravity = 4f;
     public GameObject foodPrefab;
+    public LayerMask groundMask;
     // TODO: add hit effect later
     private float fallSpeed;
     public float dropDelay = 0.3f;
@@ -59,12 +60,12 @@ public class FoodProjectile : MonoBehaviour
         }
 
         // if it doesn't hit an enemy, half can be picked up again
-        if (foodPrefab && refundAmount > 0f)
+        bool hitGround = (groundMask.value & (1 << other.gameObject.layer)) != 0;
+        if (hitGround && foodPrefab && refundAmount > 0f)
         {
             var food = Instantiate(foodPrefab, transform.position, Quaternion.identity);
             if (food.TryGetComponent<FoodItem>(out var item)) item.growAmount = refundAmount;
         }
-
         Destroy(gameObject);
     }
 }

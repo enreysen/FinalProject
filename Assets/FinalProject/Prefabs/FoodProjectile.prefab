@@ -131,6 +131,9 @@ MonoBehaviour:
   stunTime: 0.5
   gravity: 1
   foodPrefab: {fileID: 5008284192000239855, guid: 8145739ddb5569347aa7b782a69675af, type: 3}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 128
   dropDelay: 0.2
   laterGravity: 20
   damage: 0

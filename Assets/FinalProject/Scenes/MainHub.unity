@@ -318,7 +318,7 @@ GameObject:
   - component: {fileID: 106401300}
   - component: {fileID: 106401299}
   - component: {fileID: 106401298}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
