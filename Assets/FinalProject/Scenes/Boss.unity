@@ -4065,7 +4065,7 @@ PrefabInstance:
       objectReference: {fileID: 2050913053}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: pressureDecay
-      value: 0.05
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: slamHitWindow

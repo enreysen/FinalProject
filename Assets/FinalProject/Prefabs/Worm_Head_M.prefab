@@ -1193,13 +1193,15 @@ MonoBehaviour:
   knockbackPoint: {fileID: 1503607821877993461}
   useDirector: 1
   busy: 0
-  maxShield: 10
-  maxHealth: 10
-  slamRadius: 4
+  maxShield: 15
+  maxHealth: 15
+  slamWidth: 3
+  slamHeight: 5
+  slamLength: 50
   slamDamge: 1
   recoverTime: 1.5
-  slamHitWindow: 2
-  slamStartDelay: 0.8
+  slamHitWindow: 0.5
+  slamStartDelay: 1
   idleTimeRange: {x: 2, y: 3}
   grabPoint: {fileID: 1437305561186276485}
   grabRadius: 2.5
@@ -1220,7 +1222,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   slamClipLength: 2.25
-  unStunTime: 10
+  unStunTime: 15
+  pressureDecay: 0.5
+  pressureThreshold: 1
+  pressure: 0
 --- !u!1 &6756254416202867038 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7864930981460404258, guid: a2ab72d18e72cab46b80d784d9427f25, type: 3}
