@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using JetBrains.Annotations;
 
 public class WormSpawner : MonoBehaviour
 {
@@ -11,19 +10,29 @@ public class WormSpawner : MonoBehaviour
     public int maxAlive = 3;
     public float minDistanceFromPlayer = 4f;
     public bool spawning = true;
+    public bool stopAfterTotal = false;
+    public bool killedStopAmount = false;
+    public int stopAmount;
     int alive;
+    int killed;
     public bool ignoreDetectionRange;
 
     void Start() => StartCoroutine(SpawnLoop());
+
+    void Update()
+    {
+        if (!stopAfterTotal) return;
+        if (killed == stopAmount) { killedStopAmount = true; StopSpawning(); }
+    }
 
     private IEnumerator SpawnLoop()
     {
         while (true)
         {
-            Debug.Log("'here'");
+            //Debug.Log("in spawn loop");
             yield return new WaitForSeconds(Random.Range(spawnInterval.x, spawnInterval.y));
             if (!spawning || alive > maxAlive) continue;
-            Debug.Log("random spawn");
+            //Debug.Log("random spawn");
             Spawn();
         }
     }
@@ -53,6 +62,7 @@ public class WormSpawner : MonoBehaviour
         {
             worm.SetPlayer(player);
             worm.onDeath += () => alive--;
+            worm.onDeath += () => killed++;
         }
         else
         {

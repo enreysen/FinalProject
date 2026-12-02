@@ -25,7 +25,6 @@ public class CerberusHead : MonoBehaviour
     public Transform knockbackPoint;
 
     [Header("Director Settings")]
-    public bool useDirector = true;
     public bool busy;
     private Coroutine current;
     private int lastAttackIndex = -1;
@@ -51,7 +50,6 @@ public class CerberusHead : MonoBehaviour
     public float slamHitWindow = 0.25f;
     public float slamStartDelay = 0.1f;
 
-    public Vector2 idleTimeRange = new Vector2(2f, 3f);
     public HeadState State { get; private set; } = HeadState.Idle;
     Vector3 lockedTarget;
     private bool windUpDone;

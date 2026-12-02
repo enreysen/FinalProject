@@ -59,6 +59,14 @@ public class FoodProjectile : MonoBehaviour
             return;
         }
 
+        var mini_boss = other.GetComponentInParent<MiniCerberusHead>();
+        if (mini_boss != null)
+        {
+            mini_boss.Hit(0f, damage * 3.5f);
+            Destroy(gameObject);
+            return;
+        }
+
         // if it doesn't hit an enemy, half can be picked up again
         bool hitGround = (groundMask.value & (1 << other.gameObject.layer)) != 0;
         if (hitGround && foodPrefab && refundAmount > 0f)

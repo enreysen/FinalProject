@@ -4056,6 +4056,10 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
+      propertyPath: grabDamage
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: slamRadius
       value: 4
       objectReference: {fileID: 0}

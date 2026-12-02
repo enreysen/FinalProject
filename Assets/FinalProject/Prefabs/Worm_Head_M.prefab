@@ -1191,22 +1191,20 @@ MonoBehaviour:
   maxPitch: 30
   aimDown: 1
   knockbackPoint: {fileID: 1503607821877993461}
-  useDirector: 1
   busy: 0
   maxShield: 15
   maxHealth: 15
   slamWidth: 3
   slamHeight: 5
   slamLength: 50
-  slamDamge: 1
+  slamDamge: 2
   recoverTime: 1.5
   slamHitWindow: 0.5
   slamStartDelay: 1
-  idleTimeRange: {x: 2, y: 3}
   grabPoint: {fileID: 1437305561186276485}
   grabRadius: 2.5
   grabWindUp: 0.45
-  grabDamage: 1
+  grabDamage: 1.5
   grabHitWindow: 3
   mouthPoint: {fileID: 1437305561186276485}
   lavaSpray: {fileID: 668547208076088569}
