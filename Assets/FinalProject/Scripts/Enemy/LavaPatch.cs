@@ -9,11 +9,14 @@ public class FirePatch : MonoBehaviour
 
     float nextTick;
 
-    void Start() => Destroy(gameObject, lifetime);
+    void Start()
+    {
+        if (!forever) Destroy(gameObject, lifetime);
+    }
 
     void OnTriggerStay(Collider other)
     {
-        if (!forever) if (Time.time < nextTick) return;
+        if (Time.time < nextTick) return;
 
         var health = other.GetComponentInParent<PigHealth>();
         if (health == null) return;

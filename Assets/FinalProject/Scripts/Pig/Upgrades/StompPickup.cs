@@ -2,8 +2,14 @@ using UnityEngine;
 
 public class StompPickup : MonoBehaviour
 {
-    // TODO: add pickup effect later
+    public CollectUpgrade helper;
 
+    // TODO: add pickup effect later
+    void Start()
+    {
+        if (helper == null) helper = FindAnyObjectByType<CollectUpgrade>();
+
+    }
     void OnTriggerEnter(Collider other)
     {
         Debug.Log("POWER UP: Stomp");
@@ -13,6 +19,7 @@ public class StompPickup : MonoBehaviour
 
         stomp.Unlock();
 
+        helper.LowerPedestal();
         Destroy(gameObject);
     }
 }
