@@ -72,7 +72,12 @@ public class FoodProjectile : MonoBehaviour
         if (hitGround && foodPrefab && refundAmount > 0f)
         {
             var food = Instantiate(foodPrefab, transform.position, Quaternion.identity);
-            if (food.TryGetComponent<FoodItem>(out var item)) item.growAmount = refundAmount;
+            if (food.TryGetComponent<FoodItem>(out var item))
+            {
+                item.growAmount = refundAmount;
+                item.transform.localScale = new Vector3(transform.localScale.x * 0.5f, transform.localScale.y * 0.5f, transform.localScale.z * 0.5f);
+                item.transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+            }
         }
         Destroy(gameObject);
     }
