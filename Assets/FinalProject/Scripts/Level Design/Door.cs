@@ -9,6 +9,9 @@ public class Door : MonoBehaviour
     public float interactRange = 3f;
     public float facingThreshold = 0.5f;
     public string returnSpawnId;
+    public GameObject hintOpen;
+    public GameObject hintLocked;
+    public bool isBoss;
 
     void Start()
     {
@@ -18,12 +21,25 @@ public class Door : MonoBehaviour
             if (pig) player = pig.transform;
         }
     }
+    bool showOpen, showLocked;
+
     private void Update()
     {
-        if (playerClose() && Keyboard.current.eKey.wasPressedThisFrame && unlocked && PlayerFacing())
-        {
-            LoadByName(sceneName);
-        }
+        if (isBoss) unlocked = GameProgress.Dash && GameProgress.Stomp && GameProgress.FoodShoot;
+
+        bool active = playerClose() && PlayerFacing();
+
+        if (active && unlocked && Keyboard.current.eKey.wasPressedThisFrame) LoadByName(sceneName);
+
+        SetHint(hintOpen, active && unlocked, ref showOpen);
+        SetHint(hintLocked, active && !unlocked, ref showLocked);
+    }
+
+    void SetHint(GameObject hint, bool want, ref bool shown)
+    {
+        if (want == shown) return;
+        shown = want;
+        hint.SetActive(want);
     }
 
     public void LoadByName(string name)

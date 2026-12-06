@@ -13,7 +13,7 @@ public class WormSpawner : MonoBehaviour
     public bool stopAfterTotal = false;
     public bool killedStopAmount = false;
     public int stopAmount;
-    int alive;
+    public int alive;
     int killed;
     public bool ignoreDetectionRange;
 

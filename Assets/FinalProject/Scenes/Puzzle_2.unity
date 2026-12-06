@@ -3943,6 +3943,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2011287186725676267, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
   m_PrefabInstance: {fileID: 683461026}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &683461028 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6862822162794198869, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 683461026}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &683461029 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5341185509002354382, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 683461026}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &687215401
 GameObject:
   m_ObjectHideFlags: 0
@@ -5288,6 +5298,9 @@ MonoBehaviour:
   interactRange: 3
   facingThreshold: 0.5
   returnSpawnId: Puzzle2Spawn
+  hintOpen: {fileID: 683461029}
+  hintLocked: {fileID: 683461028}
+  isBoss: 0
 --- !u!65 &897519771
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -6,6 +6,9 @@ public static class GameProgress
     public static bool Dash, Stomp, FoodShoot;
     public static string SpawnId = "";
 
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay() => Reset();
+
     public static void Reset()
     {
         HasData = false;

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Tutorial : MonoBehaviour
@@ -11,12 +12,15 @@ public class Tutorial : MonoBehaviour
 
     [Header("Larva")]
     public GameObject larvaPrefab;
-    public Transform[] spawnPoints;
+    public GameObject[] spawnPoints;
     public int larvaCount = 3;
+    public WormSpawner wormSpawner;
 
     [Header("Hints")]
     [TextArea] public string movementTitle = "Movement";
     [TextArea] public string movementHint = "Use WASD to move, mouse to look.";
+    [TextArea] public string healthTitle = "Health & Stamina";
+    [TextArea] public string healtHint = "Your health (green bar) and stamina (yellow bar) are visible in the top left HUD";
     [TextArea] public string combatTitle = "Combat";
     [TextArea] public string combatHint = "Left click to headbutt.";
     [TextArea] public string sizeTitle = "Size";
@@ -41,12 +45,11 @@ public class Tutorial : MonoBehaviour
     {
         "after fight blah blah blah"
     };
-    [TextArea(2, 4)] public string[] offerLines = { "Here, have some slop." };
 
     DialogueSequence afterFight;
     DialogueSequence offer;
     PigGrowth growth;
-    int alive;
+    bool afterFightStarted = false;
     bool started;
 
     void Start()
@@ -58,12 +61,29 @@ public class Tutorial : MonoBehaviour
         }
         growth = player.GetComponent<PigGrowth>();
 
-        if (hintUI) hintUI.Hint(movementHint, movementTitle, 10f);
+        if (hintUI)
+        {
+            StartCoroutine(ShowStartInformation());
+        }
 
         BuildDialogue();
 
         // plate pressed -> unlock exit and teach shrinking
         if (plate) plate.onPressed.AddListener(Shrink);
+    }
+
+    void Update()
+    {
+        if (wormSpawner.killedStopAmount && !afterFightStarted && wormSpawner.alive == 0)
+        {
+            afterFightStarted = true;
+            afterFight.Play();
+
+            for (int i = 0; i < spawnPoints.Length; i++) // remove fire
+            {
+                spawnPoints[i].SetActive(false);
+            }
+        }
     }
 
     DialogueSequence Make(string name, string[] texts, bool interact)
@@ -95,15 +115,9 @@ public class Tutorial : MonoBehaviour
         intro.onFinished.AddListener(StartAmbush);
 
         afterFight = Make("Dialogue_AfterFight", afterFightLines, false);
-        afterFight.lines[0].onShown.AddListener(GiveDash);
-        afterFight.onFinished.AddListener(ShowDashHint);
-        afterFight.onFinished.AddListener(GiveSize);
+        afterFight.lines[3].onShown.AddListener(GiveDash); // give dash line
+        afterFight.lines[4].onShown.AddListener(GiveSize); // give size line
         afterFight.onFinished.AddListener(EnableOffer);
-
-        offer = Make("Dialogue_Offer", offerLines, true);
-        offer.playOnce = false;
-        offer.enabled = false;
-        offer.onFinished.AddListener(GiveSize);
     }
 
     // after intro dialogue ends
@@ -116,39 +130,33 @@ public class Tutorial : MonoBehaviour
 
     void SpawnWorms()
     {
-        if (hintUI) hintUI.Hint(combatHint, combatTitle, 8f);
 
-        for (int i = 0; i < larvaCount; i++)
+        if (hintUI) StartCoroutine(ShowCombatHints());
+
+        for (int i = 0; i < spawnPoints.Length; i++) // get the fire
         {
-            var p = spawnPoints[i % spawnPoints.Length];
-            var go = Instantiate(larvaPrefab, p.position, p.rotation);
-            var worm = go.GetComponentInChildren<WormController>();
-            if (worm != null)
-            {
-                worm.SetPlayer(player);
-                worm.Alert();
-                alive++;
-                worm.onDeath += OnLarvaDied;
-                worm.ignoreDetectionRange = true;
-            }
+            spawnPoints[i].SetActive(true);
         }
+
+        wormSpawner.spawning = true;
 
         // don't leave the player stuck
-        if (alive == 0) afterFight.Play();
+        if (wormSpawner.killedStopAmount & wormSpawner.alive == 0) afterFight.Play();
+    }
+    IEnumerator ShowStartInformation()
+    {
+        if (hintUI) hintUI.Hint(movementHint, movementTitle, 6f);
+        yield return new WaitForSeconds(6.5f);
+        hintUI.Hint(healtHint, healthTitle, 6f);
+
     }
 
-    void OnLarvaDied()
+    IEnumerator ShowCombatHints()
     {
-        alive--;
-        if (hintUI && !hasShownSizeHint)
-        {
-            hintUI.Hint(sizeHint, sizeTitle, 5f);
-            hasShownSizeHint = true;
-        }
+        hintUI.Hint(combatHint, combatTitle, 6f);
+        yield return new WaitForSeconds(6.5f);
+        hintUI.Hint(sizeHint, sizeTitle, 6f);
 
-
-        if (alive > 0) return;
-        afterFight.Play();
     }
 
     // give dash
@@ -156,9 +164,6 @@ public class Tutorial : MonoBehaviour
     {
         var dash = player.GetComponent<PigDash>();
         if (dash) dash.Unlock();
-    }
-    public void ShowDashHint()
-    {
         if (hintUI) hintUI.Hint(dashHint, dashTitle, 7f);
     }
 

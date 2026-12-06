@@ -7139,6 +7139,9 @@ MonoBehaviour:
   interactRange: 3
   facingThreshold: 0.5
   returnSpawnId: Puzzle3Spawn
+  hintOpen: {fileID: 1935722777}
+  hintLocked: {fileID: 1935722776}
+  isBoss: 0
 --- !u!4 &1035429379 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
@@ -13871,6 +13874,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+--- !u!1 &1935722776 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6862822162794198869, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1935722775}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1935722777 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5341185509002354382, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1935722775}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1936337497
 GameObject:
   m_ObjectHideFlags: 0
