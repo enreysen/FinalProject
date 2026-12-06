@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public class PigStomp : MonoBehaviour
 {
     public bool unlocked;
+    public HintUI hintUI;
     public Transform visual;
     public LayerMask enemyLayer;
     public float staminaCost = 70f;
@@ -22,6 +23,7 @@ public class PigStomp : MonoBehaviour
     public float slamTime = 0.07f;
     public float recoverTime = 0.15f;
 
+
     //TODO: Add particle effect here later
     public bool IsStomping { get; private set; }
 
@@ -37,7 +39,11 @@ public class PigStomp : MonoBehaviour
         controller = GetComponent<StarterAssets.ThirdPersonController>();
     }
 
-    public void Unlock() => unlocked = true;
+    public void Unlock()
+    {
+        hintUI.Hint("Press Q to stomp and damage surrounding enemies. \n\nCosts stamina.", "Stomp Upgrade", 8f);
+        unlocked = true;
+    }
 
     private void Update()
     {

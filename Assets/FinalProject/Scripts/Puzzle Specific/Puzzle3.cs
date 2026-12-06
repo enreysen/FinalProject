@@ -8,6 +8,7 @@ public class Puzzle3 : MonoBehaviour
     public Transform[] spawnPoints;
     public GameObject pedestal;
     public Door door;
+    public Gate gate;
 
     int deadCount = 0;
     bool raisedPedestal = false;
@@ -21,6 +22,7 @@ public class Puzzle3 : MonoBehaviour
         wormSpawner.spawning = false;
 
         door.unlocked = false;
+        gate.Close();
     }
 
     void Update()
@@ -29,6 +31,7 @@ public class Puzzle3 : MonoBehaviour
         {
             Debug.Log("won puzzle!");
             door.unlocked = true;
+            gate.Open();
         }
 
         if (wormSpawner.killedStopAmount && !raisedPedestal)

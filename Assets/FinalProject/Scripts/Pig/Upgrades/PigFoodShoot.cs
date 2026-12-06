@@ -3,11 +3,12 @@ using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using System.Collections;
 using UnityEngine.UI;
-using System.Security.Cryptography;
 
 public class PigFoodShoot : MonoBehaviour
 {
     public bool unlocked;
+    public HintUI hintUI;
+
     public Transform attackPoint; // where the food bullet will originate from
     public FoodProjectile projectilePrefab;
     public float staminaCost = 15f;
@@ -56,7 +57,18 @@ public class PigFoodShoot : MonoBehaviour
         controller = GetComponent<StarterAssets.ThirdPersonController>();
     }
 
-    public void Unlock() => unlocked = true;
+    public void Unlock()
+    {
+        unlocked = true;
+        StartCoroutine(ShowHints());
+    }
+
+    IEnumerator ShowHints()
+    {
+        hintUI.Hint("Hold Right Click to aim, then Left Click to fire. \n\nShots cost size and stamina. Missed shots drop edible leftovers.", "Food Shoot Upgrade", 6f);
+        yield return new WaitForSeconds(7.5f);
+        hintUI.Hint("Stun each head with melee attacks, then force feed with Food Shoot to kill.", "Combat", 6f);
+    }
 
     private void Update()
     {

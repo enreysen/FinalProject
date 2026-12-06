@@ -1146,7 +1146,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4335261358154463748
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2159,7 +2159,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 98.56333, w: 28.718136}
+  m_margin: {x: 0, y: 0, z: 0.26811215, w: 28.718136}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2285,7 +2285,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1809760978481149511
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3082,18 +3082,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3818756121041356167}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 4.1976233, y: 1.468125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4700453854465348329}
   - {fileID: 1305896398634677221}
-  m_Father: {fileID: 7974624478867553342}
+  m_Father: {fileID: 7242727892857232513}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 232, y: 107}
+  m_AnchoredPosition: {x: 209.88116, y: 73.40625}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &950474481084696413
@@ -4270,6 +4270,42 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5093720139727655405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7242727892857232513}
+  m_Layer: 5
+  m_Name: Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7242727892857232513
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5093720139727655405}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2285786881199107437}
+  m_Father: {fileID: 7974624478867553342}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -351, y: -198.5}
+  m_SizeDelta: {x: 419.76233, y: 146.8125}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5341185509002354382
 GameObject:
   m_ObjectHideFlags: 0
@@ -4526,6 +4562,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 4871104898435802988}
   controlsPanel: {fileID: 9058801890009422000}
+  DialoguePanel: {fileID: 5093720139727655405}
+  HintPanel: {fileID: 2871165121188881755}
   resumeButton: {fileID: 5056748518449654471}
   controlsButton: {fileID: 0}
   controlsBackButton: {fileID: 0}
@@ -5392,7 +5430,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4047125891974122811
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5831,7 +5869,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6167536020302553574
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6197,7 +6235,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6175824345014328236
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6424,7 +6462,7 @@ RectTransform:
   - {fileID: 4047125891974122811}
   - {fileID: 6167536020302553574}
   - {fileID: 6175824345014328236}
-  - {fileID: 2285786881199107437}
+  - {fileID: 7242727892857232513}
   - {fileID: 1809760978481149511}
   - {fileID: 3925826784816682669}
   - {fileID: 6009215503925421294}
@@ -7426,32 +7464,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.5248694
+      value: -0.7006414
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.106869996
+      value: 0.44313002
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.797779
+      value: -19.084713
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3691437633176889127, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_Name
       value: NestedParentCapsule_Unpack
       objectReference: {fileID: 0}
+    - target: {fileID: 3948486705814432714, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      propertyPath: hintUI
+      value: 
+      objectReference: {fileID: 402234034605257873}
     - target: {fileID: 5286346272696233557, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.6013527
+      value: -7.9900007
       objectReference: {fileID: 0}
+    - target: {fileID: 6172774604118642556, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      propertyPath: hintUI
+      value: 
+      objectReference: {fileID: 402234034605257873}
     - target: {fileID: 6172774604118642556, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: crosshair
       value: 

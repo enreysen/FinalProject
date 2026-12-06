@@ -10,6 +10,9 @@ public class PauseMenu : MonoBehaviour
     [Header("Panels")]
     public GameObject pausePanel;
     public GameObject controlsPanel;
+    public GameObject DialoguePanel;
+    public GameObject HintPanel;
+
     [Header("Buttons")]
     public Button resumeButton, controlsButton, controlsBackButton, exitButton;
 
@@ -83,6 +86,8 @@ public class PauseMenu : MonoBehaviour
         Paused = true;
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
+        if (DialoguePanel) DialoguePanel.SetActive(false);
+        if (HintPanel) HintPanel.SetActive(false);
         if (input)
         {
             input.look = Vector2.zero;
@@ -99,6 +104,8 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(false);
         if (controlsPanel) controlsPanel.SetActive(false);
         if (input) input.cursorInputForLook = true;
+        DialoguePanel.SetActive(true);
+        if (HintPanel) HintPanel.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
