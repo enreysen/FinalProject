@@ -1588,7 +1588,7 @@ Transform:
   m_GameObject: {fileID: 4693965066695539151}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.849, z: -7.9900007}
+  m_LocalPosition: {x: 0, y: 0.849, z: -3.8513527}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1952,7 +1952,7 @@ Transform:
   m_GameObject: {fileID: 5692480378933541785}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.849, z: -7.9900007}
+  m_LocalPosition: {x: 0, y: 0.849, z: -3.8513527}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2022,7 +2022,7 @@ MonoBehaviour:
     Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 1
+      m_Bits: 129
     IgnoreTag: Player
     CameraRadius: 0.15
     DampingIntoCollision: 0
@@ -3138,6 +3138,10 @@ PrefabInstance:
     - target: {fileID: 4498154960857059059, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: ShoulderOffset.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4498154960857059059, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
+      propertyPath: AvoidObstacles.CollisionFilter.m_Bits
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 6222767044336496660, guid: 6a1395037349ffa459b5ace405f59199, type: 3}
       propertyPath: strikeDistance
