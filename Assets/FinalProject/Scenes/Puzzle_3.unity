@@ -1574,7 +1574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87987ec1b6df21349ad876835fcd8321, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapTrigger
-  player: {fileID: 1514857468}
+  player: {fileID: 0}
   pedestal: {fileID: 1568026178}
   spawner: {fileID: 436910779}
 --- !u!1 &209093344
@@ -3489,7 +3489,7 @@ MonoBehaviour:
   - {fileID: 1272187145}
   - {fileID: 918481728}
   wormPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
-  player: {fileID: 978575004}
+  player: {fileID: 0}
   spawnInterval: {x: 2, y: 7}
   maxAlive: 2
   minDistanceFromPlayer: 4
@@ -5894,7 +5894,7 @@ PrefabInstance:
     - target: {fileID: 2734457825949006561, guid: b8a2e37822b9a1c4eaf87f342bfb0277, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 978575004}
+      objectReference: {fileID: 0}
     - target: {fileID: 2734457825949006561, guid: b8a2e37822b9a1c4eaf87f342bfb0277, type: 3}
       propertyPath: prefab
       value: 
@@ -7363,11 +7363,6 @@ Transform:
   - {fileID: 1957773771}
   m_Father: {fileID: 517175408}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &978575004 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3486150611504774206, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
-  m_PrefabInstance: {fileID: 1935722775}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &995468276
 GameObject:
   m_ObjectHideFlags: 0
@@ -7922,7 +7917,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: MainHub
   unlocked: 1
-  player: {fileID: 978575004}
+  player: {fileID: 0}
   interactRange: 3
 --- !u!1 &1043592260
 GameObject:
@@ -11981,17 +11976,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1509847627}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1514857468 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6804004223599570576, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
-  m_PrefabInstance: {fileID: 1935722775}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb2222c71185ac04e95782a53da86f45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PigHealth
 --- !u!1 &1517139408
 GameObject:
   m_ObjectHideFlags: 0
@@ -15477,6 +15461,30 @@ PrefabInstance:
       value: 0.849
       objectReference: {fileID: 0}
     - target: {fileID: 3890176833895053137, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.6525383
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.849
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.6525383
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.z
       value: -5.6525383
       objectReference: {fileID: 0}

@@ -340,7 +340,7 @@ GameObject:
   - component: {fileID: 56908881}
   - component: {fileID: 56908880}
   - component: {fileID: 56908879}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ MonoBehaviour:
   - {fileID: 1848031634}
   - {fileID: 2020271683}
   wormPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
-  player: {fileID: 1966548442}
+  player: {fileID: 0}
   spawnInterval: {x: 10, y: 15}
   maxAlive: 3
   minDistanceFromPlayer: 4
@@ -653,7 +653,7 @@ GameObject:
   - component: {fileID: 162259490}
   - component: {fileID: 162259489}
   - component: {fileID: 162259488}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (30)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -765,7 +765,7 @@ GameObject:
   - component: {fileID: 211297532}
   - component: {fileID: 211297531}
   - component: {fileID: 211297530}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (52)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -877,7 +877,7 @@ GameObject:
   - component: {fileID: 212851431}
   - component: {fileID: 212851430}
   - component: {fileID: 212851429}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (41)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1020,7 +1020,7 @@ GameObject:
   - component: {fileID: 253783430}
   - component: {fileID: 253783429}
   - component: {fileID: 253783428}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (57)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1132,7 +1132,7 @@ GameObject:
   - component: {fileID: 277834408}
   - component: {fileID: 277834407}
   - component: {fileID: 277834406}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (33)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1244,7 +1244,7 @@ GameObject:
   - component: {fileID: 281496805}
   - component: {fileID: 281496804}
   - component: {fileID: 281496803}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (60)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1511,7 +1511,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1966548442}
+      objectReference: {fileID: 0}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: detectionRange
       value: 15
@@ -1637,6 +1637,8 @@ Transform:
   - {fileID: 1986724123}
   - {fileID: 1322607478}
   - {fileID: 1183146364}
+  - {fileID: 155306166}
+  - {fileID: 897519763}
   m_Father: {fileID: 1052420801}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &333338919
@@ -2008,7 +2010,7 @@ GameObject:
   - component: {fileID: 429270095}
   - component: {fileID: 429270094}
   - component: {fileID: 429270093}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (31)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2155,7 +2157,7 @@ GameObject:
   - component: {fileID: 453327275}
   - component: {fileID: 453327274}
   - component: {fileID: 453327273}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (43)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2515,7 +2517,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1966548442}
+      objectReference: {fileID: 0}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: ignoreDetectionRange
       value: 1
@@ -2541,7 +2543,7 @@ GameObject:
   - component: {fileID: 497091959}
   - component: {fileID: 497091958}
   - component: {fileID: 497091957}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (37)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2696,7 +2698,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1966548442}
+      objectReference: {fileID: 0}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: detectionRange
       value: 15
@@ -2960,7 +2962,7 @@ GameObject:
   - component: {fileID: 599463512}
   - component: {fileID: 599463511}
   - component: {fileID: 599463510}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (32)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3077,7 +3079,7 @@ GameObject:
   - component: {fileID: 631938454}
   - component: {fileID: 631938453}
   - component: {fileID: 631938452}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (59)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3548,7 +3550,7 @@ GameObject:
   - component: {fileID: 682949915}
   - component: {fileID: 682949914}
   - component: {fileID: 682949913}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (26)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3700,6 +3702,34 @@ PrefabInstance:
       propertyPath: m_LocalScale.y
       value: 0.68189627
       objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00000017881393
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.849
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.79357
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.00000017881393
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.79357
+      objectReference: {fileID: 0}
     - target: {fileID: 8040349180374026799, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.054096222
@@ -3769,7 +3799,7 @@ GameObject:
   - component: {fileID: 687215405}
   - component: {fileID: 687215404}
   - component: {fileID: 687215403}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (64)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3881,7 +3911,7 @@ GameObject:
   - component: {fileID: 698340560}
   - component: {fileID: 698340559}
   - component: {fileID: 698340558}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3993,7 +4023,7 @@ GameObject:
   - component: {fileID: 701738228}
   - component: {fileID: 701738227}
   - component: {fileID: 701738226}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4105,7 +4135,7 @@ GameObject:
   - component: {fileID: 739426907}
   - component: {fileID: 739426906}
   - component: {fileID: 739426905}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (61)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4217,7 +4247,7 @@ GameObject:
   - component: {fileID: 743687537}
   - component: {fileID: 743687536}
   - component: {fileID: 743687535}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (56)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4481,7 +4511,7 @@ GameObject:
   - component: {fileID: 798945956}
   - component: {fileID: 798945955}
   - component: {fileID: 798945954}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4593,7 +4623,7 @@ GameObject:
   - component: {fileID: 827292405}
   - component: {fileID: 827292404}
   - component: {fileID: 827292403}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4705,7 +4735,7 @@ GameObject:
   - component: {fileID: 837217327}
   - component: {fileID: 837217326}
   - component: {fileID: 837217325}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4879,7 +4909,7 @@ GameObject:
   - component: {fileID: 876772841}
   - component: {fileID: 876772840}
   - component: {fileID: 876772839}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4985,11 +5015,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1052420801}
+    m_TransformParent: {fileID: 302783298}
     m_Modifications:
+    - target: {fileID: 100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_Name
       value: Door (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_IsActive
@@ -5013,7 +5051,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5090,7 +5128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: MainHub
   unlocked: 1
-  player: {fileID: 1966548442}
+  player: {fileID: 0}
   interactRange: 3
 --- !u!65 &897519771
 BoxCollider:
@@ -5350,7 +5388,7 @@ GameObject:
   - component: {fileID: 945533805}
   - component: {fileID: 945533804}
   - component: {fileID: 945533803}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (58)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5462,7 +5500,7 @@ GameObject:
   - component: {fileID: 963049607}
   - component: {fileID: 963049606}
   - component: {fileID: 963049605}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (63)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5574,7 +5612,7 @@ GameObject:
   - component: {fileID: 977508807}
   - component: {fileID: 977508806}
   - component: {fileID: 977508805}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (35)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5857,7 +5895,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1052420801}
   m_Layer: 0
-  m_Name: Puzzle2_Level
+  m_Name: Level Design
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5876,8 +5914,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 155306166}
-  - {fileID: 897519763}
   - {fileID: 1635540643}
   - {fileID: 751727727}
   - {fileID: 290248149}
@@ -6099,7 +6135,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 1966548442}
+      objectReference: {fileID: 0}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: detectionRange
       value: 15
@@ -6258,7 +6294,7 @@ GameObject:
   - component: {fileID: 1100756796}
   - component: {fileID: 1100756795}
   - component: {fileID: 1100756794}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (34)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6370,7 +6406,7 @@ GameObject:
   - component: {fileID: 1175470421}
   - component: {fileID: 1175470420}
   - component: {fileID: 1175470419}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (44)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7124,7 +7160,7 @@ GameObject:
   - component: {fileID: 1279035574}
   - component: {fileID: 1279035573}
   - component: {fileID: 1279035572}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (39)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7298,7 +7334,7 @@ GameObject:
   - component: {fileID: 1299659181}
   - component: {fileID: 1299659180}
   - component: {fileID: 1299659179}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7415,7 +7451,7 @@ GameObject:
   - component: {fileID: 1322607481}
   - component: {fileID: 1322607480}
   - component: {fileID: 1322607479}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7527,7 +7563,7 @@ GameObject:
   - component: {fileID: 1340633728}
   - component: {fileID: 1340633727}
   - component: {fileID: 1340633726}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (50)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7751,7 +7787,7 @@ GameObject:
   - component: {fileID: 1413712837}
   - component: {fileID: 1413712836}
   - component: {fileID: 1413712835}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8021,7 +8057,7 @@ GameObject:
   - component: {fileID: 1514661580}
   - component: {fileID: 1514661579}
   - component: {fileID: 1514661578}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (53)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8226,7 +8262,7 @@ GameObject:
   - component: {fileID: 1544882856}
   - component: {fileID: 1544882855}
   - component: {fileID: 1544882854}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8338,7 +8374,7 @@ GameObject:
   - component: {fileID: 1563147125}
   - component: {fileID: 1563147124}
   - component: {fileID: 1563147123}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8562,7 +8598,7 @@ GameObject:
   - component: {fileID: 1583376031}
   - component: {fileID: 1583376030}
   - component: {fileID: 1583376029}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (54)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8674,7 +8710,7 @@ GameObject:
   - component: {fileID: 1584636541}
   - component: {fileID: 1584636540}
   - component: {fileID: 1584636539}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8791,7 +8827,7 @@ GameObject:
   - component: {fileID: 1636341692}
   - component: {fileID: 1636341691}
   - component: {fileID: 1636341690}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (25)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9060,7 +9096,7 @@ GameObject:
   - component: {fileID: 1666679987}
   - component: {fileID: 1666679986}
   - component: {fileID: 1666679985}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9245,7 +9281,7 @@ GameObject:
   - component: {fileID: 1672279577}
   - component: {fileID: 1672279576}
   - component: {fileID: 1672279575}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9469,7 +9505,7 @@ GameObject:
   - component: {fileID: 1710442745}
   - component: {fileID: 1710442744}
   - component: {fileID: 1710442743}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9659,7 +9695,7 @@ GameObject:
   - component: {fileID: 1722496903}
   - component: {fileID: 1722496902}
   - component: {fileID: 1722496901}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9771,7 +9807,7 @@ GameObject:
   - component: {fileID: 1768692672}
   - component: {fileID: 1768692671}
   - component: {fileID: 1768692670}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (62)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9917,7 +9953,7 @@ GameObject:
   - component: {fileID: 1816133504}
   - component: {fileID: 1816133503}
   - component: {fileID: 1816133502}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (42)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10029,7 +10065,7 @@ GameObject:
   - component: {fileID: 1818077072}
   - component: {fileID: 1818077071}
   - component: {fileID: 1818077070}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (46)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10141,7 +10177,7 @@ GameObject:
   - component: {fileID: 1832331507}
   - component: {fileID: 1832331506}
   - component: {fileID: 1832331505}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (55)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10284,7 +10320,7 @@ GameObject:
   - component: {fileID: 1888586729}
   - component: {fileID: 1888586728}
   - component: {fileID: 1888586727}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (40)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10496,11 +10532,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1915178434}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &1966548442 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3486150611504774206, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
-  m_PrefabInstance: {fileID: 683461026}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1977482364
 GameObject:
   m_ObjectHideFlags: 0
@@ -10513,7 +10544,7 @@ GameObject:
   - component: {fileID: 1977482368}
   - component: {fileID: 1977482367}
   - component: {fileID: 1977482366}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (36)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10625,7 +10656,7 @@ GameObject:
   - component: {fileID: 1986724126}
   - component: {fileID: 1986724125}
   - component: {fileID: 1986724124}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: gap_ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10737,7 +10768,7 @@ GameObject:
   - component: {fileID: 1996371869}
   - component: {fileID: 1996371868}
   - component: {fileID: 1996371867}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10880,7 +10911,7 @@ GameObject:
   - component: {fileID: 2026401132}
   - component: {fileID: 2026401131}
   - component: {fileID: 2026401130}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (51)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10992,7 +11023,7 @@ GameObject:
   - component: {fileID: 2026408404}
   - component: {fileID: 2026408403}
   - component: {fileID: 2026408402}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (28)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11104,7 +11135,7 @@ GameObject:
   - component: {fileID: 2051115741}
   - component: {fileID: 2051115740}
   - component: {fileID: 2051115739}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (29)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11216,7 +11247,7 @@ GameObject:
   - component: {fileID: 2079198459}
   - component: {fileID: 2079198458}
   - component: {fileID: 2079198457}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (47)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11328,7 +11359,7 @@ GameObject:
   - component: {fileID: 2086255175}
   - component: {fileID: 2086255174}
   - component: {fileID: 2086255173}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11440,7 +11471,7 @@ GameObject:
   - component: {fileID: 2092101534}
   - component: {fileID: 2092101533}
   - component: {fileID: 2092101532}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11552,7 +11583,7 @@ GameObject:
   - component: {fileID: 2092402971}
   - component: {fileID: 2092402970}
   - component: {fileID: 2092402969}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (48)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11664,7 +11695,7 @@ GameObject:
   - component: {fileID: 2104030290}
   - component: {fileID: 2104030289}
   - component: {fileID: 2104030288}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (49)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11776,7 +11807,7 @@ GameObject:
   - component: {fileID: 2107810807}
   - component: {fileID: 2107810806}
   - component: {fileID: 2107810805}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (38)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11961,7 +11992,7 @@ GameObject:
   - component: {fileID: 2125841492}
   - component: {fileID: 2125841491}
   - component: {fileID: 2125841490}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (45)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12073,7 +12104,7 @@ GameObject:
   - component: {fileID: 2140802503}
   - component: {fileID: 2140802502}
   - component: {fileID: 2140802501}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (27)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12244,15 +12275,15 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1052420801}
+    m_TransformParent: {fileID: 302783298}
     m_Modifications:
     - target: {fileID: 7978150240000301846, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15.142
+      value: 15.142001
       objectReference: {fileID: 0}
     - target: {fileID: 7978150240000301846, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7978150240000301846, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
       propertyPath: m_LocalPosition.z
@@ -12286,9 +12317,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7978150240000526132, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7978150240000526134, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
       propertyPath: m_Name
       value: Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 7978150240000526134, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

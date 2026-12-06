@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRound
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.379078
@@ -204,6 +208,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_Name
       value: Boss Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_LocalScale.y
@@ -314,9 +322,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 437272528}
     m_Modifications:
+    - target: {fileID: 100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_Name
       value: Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalScale.y
@@ -403,6 +419,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_Name
       value: WallDoorway
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_LocalScale.y
@@ -757,12 +777,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1904776295}
     m_Modifications:
     - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_Name
       value: Torch
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
@@ -843,9 +875,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1771381961}
     m_Modifications:
+    - target: {fileID: 100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_Name
       value: Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalScale.x
@@ -927,6 +967,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallDoorway
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.3790783
@@ -997,6 +1041,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1377816985}
     m_Modifications:
+    - target: {fileID: 172956448102108274, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 545423797382449971, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.076973885
@@ -1049,13 +1097,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2597969047166656483, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172947821075990707, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
       objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5662581558519882028, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5742631471405573177, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775826103760406699, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474613677039842008, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166994944274655089, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1076,12 +1156,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1904776295}
     m_Modifications:
     - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_Name
       value: Torch (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
@@ -1208,7 +1300,7 @@ GameObject:
   m_Component:
   - component: {fileID: 681481175}
   - component: {fileID: 681481176}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1262,6 +1354,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_Name
       value: WallRoundCorner
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_LocalScale.x
@@ -1346,6 +1442,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Puzzle 3 Door
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.3669
@@ -1416,6 +1516,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1742848665}
     m_Modifications:
+    - target: {fileID: 172956448102108274, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 545423797382449971, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.076973885
@@ -1468,13 +1572,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2597969047166656483, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172947821075990707, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
       objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5662581558519882028, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5742631471405573177, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775826103760406699, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474613677039842008, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166994944274655089, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1502,6 +1638,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_Name
       value: WallRound (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
@@ -1618,7 +1758,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: Boss
   unlocked: 0
-  player: {fileID: 1199371403}
+  player: {fileID: 0}
   interactRange: 3
 --- !u!1001 &1018048258
 PrefabInstance:
@@ -1628,9 +1768,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 62585927}
     m_Modifications:
+    - target: {fileID: 100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_Name
       value: Door (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalScale.y
@@ -1708,7 +1856,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1077690035}
   - component: {fileID: 1077690036}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1770,7 +1918,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: Puzzle_3
   unlocked: 1
-  player: {fileID: 1199371403}
+  player: {fileID: 0}
   interactRange: 3
 --- !u!4 &1115036600 stripped
 Transform:
@@ -1788,6 +1936,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_Name
       value: WallRoundCorner
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_LocalScale.x
@@ -1866,6 +2018,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_Name
       value: WallRoundCorner
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_LocalScale.x
@@ -1961,6 +2117,34 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -6.0041585
       objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.849
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.0041585
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.0041585
+      objectReference: {fileID: 0}
     - target: {fileID: 8040349180374026799, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 25.271606
@@ -2006,11 +2190,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
---- !u!4 &1199371403 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3486150611504774206, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
-  m_PrefabInstance: {fileID: 1199371402}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1343329491 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
@@ -2025,6 +2204,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1904776295}
     m_Modifications:
     - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -2033,8 +2216,16 @@ PrefabInstance:
       value: Torch (2)
       objectReference: {fileID: 0}
     - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
@@ -2158,6 +2349,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRound (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.379078
@@ -2231,6 +2426,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_Name
       value: TutorialDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_LocalScale.y
@@ -2306,6 +2505,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRound (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.379078
@@ -2380,6 +2583,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Puzzle 2 Door
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: c834d8e401608204a9ebe997810f7e10, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.3669
@@ -2453,6 +2660,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_Name
       value: WallRound
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
@@ -2556,6 +2767,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 755174516}
     m_Modifications:
+    - target: {fileID: 172956448102108274, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 545423797382449971, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.076973885
@@ -2608,13 +2823,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2597969047166656483, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172947821075990707, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
       objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5662581558519882028, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5742631471405573177, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775826103760406699, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474613677039842008, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166994944274655089, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2631,7 +2878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1575834265}
   - component: {fileID: 1575834266}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2686,7 +2933,7 @@ GameObject:
   - component: {fileID: 1614873813}
   - component: {fileID: 1614873812}
   - component: {fileID: 1614873811}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Door Block (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2840,6 +3087,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRound (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.379078
@@ -2911,12 +3162,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1904776295}
     m_Modifications:
     - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_Name
       value: Torch (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
@@ -3111,6 +3374,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2062357468}
     m_Modifications:
+    - target: {fileID: 172956448102108274, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 545423797382449971, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.076973885
@@ -3163,13 +3430,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2597969047166656483, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172947821075990707, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
       objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5662581558519882028, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5742631471405573177, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775826103760406699, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474613677039842008, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166994944274655089, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3198,7 +3497,7 @@ GameObject:
   - component: {fileID: 1821721413}
   - component: {fileID: 1821721412}
   - component: {fileID: 1821721411}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Door Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3342,6 +3641,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallDoorway
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.3790783
@@ -3412,9 +3715,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 62585927}
     m_Modifications:
+    - target: {fileID: 100000, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_Name
       value: Door (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 100002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}
       propertyPath: m_LocalScale.y
@@ -3504,7 +3815,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: Puzzle_2
   unlocked: 1
-  player: {fileID: 1199371403}
+  player: {fileID: 0}
   interactRange: 3
 --- !u!1001 &1877615800
 PrefabInstance:
@@ -3517,6 +3828,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_Name
       value: WallRound
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
@@ -3586,6 +3901,10 @@ PrefabInstance:
     - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_Name
       value: WallDoorway
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9f442e59a794cca428523d8cb131106c, type: 3}
       propertyPath: m_LocalScale.y
@@ -3690,7 +4009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1953743764}
   - component: {fileID: 1953743765}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Collision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3745,7 +4064,7 @@ GameObject:
   - component: {fileID: 1956068831}
   - component: {fileID: 1956068830}
   - component: {fileID: 1956068829}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3857,6 +4176,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRoundCorner
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: f5e6401d38bdc1b48a7d88b794223226, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -3930,6 +4253,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallRound
       objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: b0df9cd41944c034e9dc6484f32fa9bf, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.379078
@@ -4001,12 +4328,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 1904776295}
     m_Modifications:
     - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1225812209207248, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_Name
       value: Torch (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1484375368536152, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1902538064472162, guid: e7e1e60f2c5d63645b802e7792284f22, type: 3}
       propertyPath: m_IsActive
@@ -4126,6 +4465,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 618322244}
     m_Modifications:
+    - target: {fileID: 172956448102108274, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 545423797382449971, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.076973885
@@ -4178,13 +4521,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2597969047166656483, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4172947821075990707, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
       objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5662581558519882028, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5742631471405573177, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5775826103760406699, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8474613677039842008, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166994944274655089, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4203,7 +4578,7 @@ GameObject:
   - component: {fileID: 2114462882}
   - component: {fileID: 2114462881}
   - component: {fileID: 2114462880}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Door Block (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4315,7 +4690,7 @@ GameObject:
   - component: {fileID: 2123976603}
   - component: {fileID: 2123976602}
   - component: {fileID: 2123976601}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Door Block (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

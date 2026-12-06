@@ -180,11 +180,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 124a5165f63876b4b8a25321873edacf, type: 3}
---- !u!4 &21859374 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3486150611504774206, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
-  m_PrefabInstance: {fileID: 1612599828}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &60938704 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4179389254175082, guid: 9fcb9913dba6ec640ae73d872e2a58c2, type: 3}
@@ -280,7 +275,7 @@ GameObject:
   - component: {fileID: 135145592}
   - component: {fileID: 135145591}
   - component: {fileID: 135145590}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -582,7 +577,7 @@ MonoBehaviour:
   - {fileID: 1420038850}
   - {fileID: 1978659725}
   wormPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
-  player: {fileID: 21859374}
+  player: {fileID: 0}
   spawnInterval: {x: 8, y: 12}
   maxAlive: 3
   minDistanceFromPlayer: 4
@@ -2456,7 +2451,7 @@ PrefabInstance:
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 21859374}
+      objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: maxHealth
       value: 15
@@ -2803,7 +2798,7 @@ GameObject:
   - component: {fileID: 1140407664}
   - component: {fileID: 1140407663}
   - component: {fileID: 1140407662}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3743,6 +3738,26 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.84900004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4693965066695539151, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -3754,6 +3769,18 @@ PrefabInstance:
     - target: {fileID: 4788662653787961955, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.84900004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4975808502089302295, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.99
       objectReference: {fileID: 0}
     - target: {fileID: 5386617235963565201, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_Layer
@@ -4049,7 +4076,7 @@ PrefabInstance:
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 21859374}
+      objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: maxHealth
       value: 15
@@ -4559,7 +4586,7 @@ GameObject:
   - component: {fileID: 1967832768}
   - component: {fileID: 1967832767}
   - component: {fileID: 1967832766}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5126,7 +5153,7 @@ GameObject:
   - component: {fileID: 2099139392}
   - component: {fileID: 2099139391}
   - component: {fileID: 2099139390}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5437,7 +5464,7 @@ PrefabInstance:
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 21859374}
+      objectReference: {fileID: 0}
     - target: {fileID: 9076838337663832831, guid: 4daa770b29621004694cdcd1cb415161, type: 3}
       propertyPath: maxHealth
       value: 15

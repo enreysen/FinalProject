@@ -28,6 +28,8 @@ public class PigHeadbutt : MonoBehaviour
     private PigGrowth growth;
     private float nextAttackTime;
     private PigFoodShoot shoot;
+    public LayerMask wallMask;
+    public float wallDistance = 0.5f;
 
     private void Awake()
     {
@@ -48,8 +50,21 @@ public class PigHeadbutt : MonoBehaviour
 
     private void Attack()
     {
-        if (isAttacking) return;
+        if (isAttacking || WallInFront()) return;
         StartCoroutine(HeadbuttRoutine());
+    }
+
+    bool WallInFront()
+    {
+        float scale = transform.localScale.x;
+        Vector3 origin = transform.position + Vector3.up * (0.5f * scale);
+        Vector3 dir = transform.forward;
+        float dist = (wallDistance + strikeDistance) * scale;
+
+        Debug.DrawRay(origin, dir * dist, Color.red);
+        bool hit = Physics.SphereCast(origin, 0.25f * scale, dir, out var info, dist, wallMask, QueryTriggerInteraction.Ignore);
+        if (hit) Debug.Log("Wall hit: " + info.collider.name);
+        return hit;
     }
 
     private void DealDamage()
