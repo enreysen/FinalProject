@@ -228,7 +228,7 @@ Transform:
   m_GameObject: {fileID: 31420399}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.04, y: 3, z: 10.83}
+  m_LocalPosition: {x: 40.04, y: 3, z: 10.52}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -321,7 +321,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 49622412}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -342,6 +342,80 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 482868919}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &81132772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 81132774}
+  - component: {fileID: 81132773}
+  m_Layer: 0
+  m_Name: Tutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &81132773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81132772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd53c3618f20d2842aa8dd71bc15a210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tutorial
+  player: {fileID: 526317776}
+  plate: {fileID: 945636464}
+  hintUI: {fileID: 463799414}
+  dialogueUI: {fileID: 463799415}
+  larvaPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
+  spawnPoints:
+  - {fileID: 2134644152}
+  - {fileID: 949935390}
+  larvaCount: 2
+  movementTitle: Movement
+  movementHint: Use WASD to move, mouse to look around.
+  combatTitle: Combat
+  combatHint: Left click to headbutt.
+  sizeTitle: Size
+  sizeHint: Eat larvae slime to grow in size
+  dashTitle: Dash
+  dashHint: Press F to dash.
+  shrinkTitle: Shrink
+  shrinkHint: To fit through narrow spaces, hold Shift while moving to sprint and burn off size.
+  fedHint: The old pig gives you food.
+  npc: {fileID: 482868919}
+  speaker: Old Pig
+  introLines:
+  - intro lines blah blah blah
+  - hel ohello
+  afterFightLines:
+  - after fight blah blah blah
+  - blah
+  offerLines:
+  - Hungry? Here, have some slop.
+--- !u!4 &81132774
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 81132772}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.88268, y: -0, z: 24.68204}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &83871209
 GameObject:
@@ -368,10 +442,11 @@ Transform:
   m_GameObject: {fileID: 83871209}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.82, y: -0.3, z: -4.56}
+  m_LocalPosition: {x: -13.82, y: -0.47, z: -4.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1078258973}
   - {fileID: 945636463}
   - {fileID: 805369026}
   - {fileID: 1461367476}
@@ -379,6 +454,7 @@ Transform:
   - {fileID: 509474203}
   - {fileID: 180647785}
   - {fileID: 922596242}
+  - {fileID: 1267105940}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &103040771
@@ -500,7 +576,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 117027051}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -868,7 +944,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 171676246}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,7 +1015,7 @@ GameObject:
   m_Component:
   - component: {fileID: 208277947}
   - component: {fileID: 208277948}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Pig Tail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -995,7 +1071,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 224663405}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigL2LegPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1400,7 +1476,7 @@ Transform:
   m_GameObject: {fileID: 286649044}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.70710737, z: -0, w: -0.7071063}
-  m_LocalPosition: {x: 42.4, y: 3, z: 15.490001}
+  m_LocalPosition: {x: 42.4, y: 3, z: 15.749999}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1512,7 +1588,7 @@ Transform:
   m_GameObject: {fileID: 299589661}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.70710737, z: -0, w: -0.7071063}
-  m_LocalPosition: {x: 42.41, y: 3, z: 8.48}
+  m_LocalPosition: {x: 42.41, y: 3, z: 8.17}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1605,7 +1681,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 304977380}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigNose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2091,7 +2167,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 393623001}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigR2Leg1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2449,6 +2525,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 460364495}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &463799414 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 402234034605257873, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1851727493}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7eef6f10b531fd4784b702a104caf7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HintUI
+--- !u!114 &463799415 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1157210507872353981, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1851727493}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9ccac0656b0f742b936fe69253c6a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueUI
 --- !u!1 &467323849
 GameObject:
   m_ObjectHideFlags: 0
@@ -2701,7 +2799,7 @@ Transform:
   m_GameObject: {fileID: 476839563}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 40.04, y: 3, z: 13.140001}
+  m_LocalPosition: {x: 40.04, y: 3, z: 13.4}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2795,7 +2893,7 @@ GameObject:
   m_Component:
   - component: {fileID: 482868919}
   - component: {fileID: 482868920}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Pig W Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3225,6 +3323,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &526317776 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2011287186725676267, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1851727493}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &540273485
 GameObject:
   m_ObjectHideFlags: 0
@@ -4291,7 +4394,7 @@ GameObject:
   - component: {fileID: 673728048}
   - component: {fileID: 673728049}
   - component: {fileID: 673728050}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Pig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4859,7 +4962,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 722480359}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigEarR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5567,7 +5670,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 847284062}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigHub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5599,7 +5702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 881218660}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6161,6 +6264,48 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6355818829974908752, guid: 2fe818eab24f8d743b673369bf711a26, type: 3}
   m_PrefabInstance: {fileID: 1843857644}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &945636464 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2230090778632850100, guid: 2fe818eab24f8d743b673369bf711a26, type: 3}
+  m_PrefabInstance: {fileID: 1843857644}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d65b41d824201e447ba771369646147e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SizePressurePlate
+--- !u!1 &949935389
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 949935390}
+  m_Layer: 0
+  m_Name: Spawnpoint (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &949935390
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949935389}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 20.4, y: 0, z: 19.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1267105940}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &954826374
 GameObject:
   m_ObjectHideFlags: 0
@@ -6295,7 +6440,7 @@ GameObject:
   - component: {fileID: 979817734}
   - component: {fileID: 979817736}
   - component: {fileID: 979817735}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Face 02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6461,7 +6606,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1019591527}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: + Main
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6831,7 +6976,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1078258973}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Piggy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6846,13 +6991,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078258972}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.517, y: -3.47, z: 9.1427}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.697, y: -3.17, z: 13.7027}
   m_LocalScale: {x: 1.5127, y: 1.5127, z: 1.5127}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 482868919}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 83871210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1082524768
 GameObject:
@@ -7311,7 +7456,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1154616855}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigR1Leg1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8021,7 +8166,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1237372377
 Transform:
   m_ObjectHideFlags: 0
@@ -8078,7 +8223,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1266935649}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8101,6 +8246,39 @@ Transform:
   - {fileID: 1727091622}
   m_Father: {fileID: 847284062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1267105939
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1267105940}
+  m_Layer: 0
+  m_Name: Spawnpoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1267105940
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267105939}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2134644152}
+  - {fileID: 949935390}
+  m_Father: {fileID: 83871210}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1277169810
 GameObject:
   m_ObjectHideFlags: 0
@@ -8110,7 +8288,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1277169811}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigHub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8374,7 +8552,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1309168385}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigR1LegPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9345,7 +9523,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1441539819}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigEarL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9376,7 +9554,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1442889455}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9684,7 +9862,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1485198638}
   - component: {fileID: 1485198639}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Cube Pig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9779,7 +9957,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1494747565}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigL2Leg1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9998,7 +10176,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1524917215}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigL1LegPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10674,7 +10852,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1727091622}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10818,7 +10996,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1729819766}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigR2LegPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11115,7 +11293,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1793957292}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigTail3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11365,6 +11543,10 @@ PrefabInstance:
     - target: {fileID: 2041794342050549573, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_Name
       value: Character
+      objectReference: {fileID: 0}
+    - target: {fileID: 2871165121188881755, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3450279189152637150, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11869,7 +12051,7 @@ Transform:
   m_GameObject: {fileID: 1906525028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.70710737, z: -0, w: -0.7071063}
-  m_LocalPosition: {x: 37.690002, y: 3, z: 15.49}
+  m_LocalPosition: {x: 37.690002, y: 3, z: 15.749998}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12146,7 +12328,7 @@ Transform:
   m_GameObject: {fileID: 2013476023}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.70710737, z: -0, w: -0.7071063}
-  m_LocalPosition: {x: 37.690002, y: 3, z: 8.46}
+  m_LocalPosition: {x: 37.690002, y: 3, z: 8.150001}
   m_LocalScale: {x: 5.6967897, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12580,6 +12762,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2081134669}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2134644151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2134644152}
+  m_Layer: 0
+  m_Name: Spawnpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2134644152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134644151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22.3, y: 0, z: 3.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1267105940}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2137403298
 GameObject:
   m_ObjectHideFlags: 0
@@ -12589,7 +12802,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2137403299}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RigL1Leg1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12862,6 +13075,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 540273487}
+  - {fileID: 81132774}
   - {fileID: 83871210}
   - {fileID: 1851727493}
-  - {fileID: 1078258973}
