@@ -16,6 +16,7 @@ namespace StarterAssets
     {
         // for pig game!
         [Header("Pig Game Additions")]
+        public float LookSensitivity = 1f;
         private PigSprint _pigsprint;
         private PigGrowth _growth;
         public bool MovementLocked;
@@ -209,8 +210,8 @@ namespace StarterAssets
                 //Don't multiply mouse input by Time.deltaTime;
                 float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
 
-                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier;
-                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier;
+                _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier * LookSensitivity;
+                _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier * LookSensitivity;
             }
 
             // clamp our rotations so our values are limited 360 degrees
