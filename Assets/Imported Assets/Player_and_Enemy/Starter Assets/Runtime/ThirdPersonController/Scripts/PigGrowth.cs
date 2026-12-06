@@ -38,6 +38,12 @@ public class PigGrowth : MonoBehaviour
         targetSize = Mathf.Clamp(targetSize + amount, minSize, maxSize);
     }
 
+    public void SetSizeInstant(float value) // for between scenes
+    {
+        targetSize = Mathf.Clamp(value, minSize, maxSize);
+        Size = targetSize;
+    }
+
     void Update()
     {
         // increase size smoothly instead of all at once

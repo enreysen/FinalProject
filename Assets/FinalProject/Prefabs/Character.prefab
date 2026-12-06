@@ -7464,15 +7464,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.7006414
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.44313002
+      value: 0.849
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -19.084713
+      value: -7.9900007
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7509,7 +7509,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2086036563871289619, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3945012676475406723}
   m_SourcePrefab: {fileID: 100100000, guid: 463ba420e482f2947a029620db0c8745, type: 3}
 --- !u!4 &720458899503588314 stripped
 Transform:
@@ -7521,18 +7524,35 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 494726199845333095, guid: 463ba420e482f2947a029620db0c8745, type: 3}
   m_PrefabInstance: {fileID: 887561610307186498}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1198616824944819793}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cb2222c71185ac04e95782a53da86f45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PigHealth
+--- !u!1 &1198616824944819793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2086036563871289619, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+  m_PrefabInstance: {fileID: 887561610307186498}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3945012676475406723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198616824944819793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f89b0e806fce042a452daeee0f2546, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProgress
 --- !u!114 &5467216855191061915 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5156116168986274521, guid: 463ba420e482f2947a029620db0c8745, type: 3}
   m_PrefabInstance: {fileID: 887561610307186498}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1198616824944819793}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 82189ac25efd9ca40842569e0115e971, type: 3}
@@ -7543,7 +7563,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7945175770826624264, guid: 463ba420e482f2947a029620db0c8745, type: 3}
   m_PrefabInstance: {fileID: 887561610307186498}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1198616824944819793}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e9d3a9e2c24a8c4da37975cac51ae98, type: 3}

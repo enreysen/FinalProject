@@ -119,6 +119,23 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &27369396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1198616824944819793, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 8834212918609723862}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &27369414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27369396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f89b0e806fce042a452daeee0f2546, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProgress
 --- !u!4 &89092081 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1323352443563448704, guid: 32e177baa438b714998ff50aae43c820, type: 3}
@@ -1834,7 +1851,10 @@ PrefabInstance:
     - {fileID: 6026275191493830247, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1198616824944819793, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 27369414}
   m_SourcePrefab: {fileID: 100100000, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
 --- !u!1001 &8923101635767190370
 PrefabInstance:

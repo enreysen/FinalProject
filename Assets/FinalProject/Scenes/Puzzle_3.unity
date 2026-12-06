@@ -4837,6 +4837,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 7978150240000526134, guid: af9f4b672af6c4543a9592097bf7d665, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7131,8 +7135,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   sceneName: MainHub
   unlocked: 1
-  player: {fileID: 0}
+  player: {fileID: 365365447}
   interactRange: 3
+  facingThreshold: 0.5
+  returnSpawnId: Puzzle3Spawn
 --- !u!4 &1035429379 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400002, guid: bc6c65f5a008af441b6cf94aaf1728f4, type: 3}

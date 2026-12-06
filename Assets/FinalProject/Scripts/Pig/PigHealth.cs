@@ -38,7 +38,10 @@ public class PigHealth : MonoBehaviour
 
         Current = Mathf.Min(maxHealth, Current + regenRate * Time.deltaTime);
     }
-
+    public void SetHealth(float health)
+    {
+        Current = health;
+    }
     public void Knockback(Vector3 direction)
     {
         Debug.Log("Knockback");
