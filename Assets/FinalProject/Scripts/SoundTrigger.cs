@@ -5,6 +5,8 @@ public class SoundTrigger : MonoBehaviour
 {
     public AudioSource audioSource;
     Coroutine stopRoutine;
+    public bool IsPlaying => audioSource.isPlaying;
+
 
     public void PlaySound(AudioClip soundEffect, float startTime = 0f, float duration = -1f, float volume = 1f)
     {
@@ -23,5 +25,22 @@ public class SoundTrigger : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
         audioSource.Stop();
+    }
+
+    public void PlayLoop(AudioClip clip, float volume = 1f)
+    {
+        if (audioSource.isPlaying && audioSource.clip == clip && audioSource.loop) return; // already looping
+        if (stopRoutine != null) StopCoroutine(stopRoutine);
+        audioSource.clip = clip;
+        audioSource.volume = volume;
+        audioSource.loop = true;
+        audioSource.Play();
+    }
+
+    public void StopSound()
+    {
+        if (stopRoutine != null) StopCoroutine(stopRoutine);
+        audioSource.Stop();
+        audioSource.loop = false;
     }
 }

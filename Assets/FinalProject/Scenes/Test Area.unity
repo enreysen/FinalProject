@@ -632,7 +632,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8834212918609723863}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: detectionRange
       value: 5
@@ -1010,7 +1010,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1508920571
 Transform:
   m_ObjectHideFlags: 0
@@ -1395,7 +1395,7 @@ PrefabInstance:
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8834212918609723863}
     - target: {fileID: 6859706683103761719, guid: 32e177baa438b714998ff50aae43c820, type: 3}
       propertyPath: foodPrefab
       value: 

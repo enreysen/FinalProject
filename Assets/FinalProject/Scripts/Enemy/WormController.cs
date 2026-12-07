@@ -34,6 +34,17 @@ public class WormController : MonoBehaviour
     [SerializeField] private float deathDelay = 1.5f;
     [SerializeField] private GameObject deathParticlesPrefab;
     [SerializeField] private float alertDuration = 5f;
+
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public SoundTrigger walkingSoundTrigger;
+    public SoundTrigger deathSoundtrigger;
+    public AudioClip walkingSound;
+    public AudioClip attack;
+    public AudioClip death;
+    public AudioClip damaged;
+
+
     private float currentHealth;
     private bool attackCooldownOver;
     private NavMeshAgent _agent;
@@ -140,8 +151,15 @@ public class WormController : MonoBehaviour
         }
 
         UpdateAnimations();
+        UpdateWalkSound();
     }
 
+    void UpdateWalkSound()
+    {
+        bool walking = !_isDead && _agent.enabled && _agent.isOnNavMesh && _agent.velocity.sqrMagnitude > 0.1f;
+        if (walking) walkingSoundTrigger.PlayLoop(walkingSound, volume: 0.1f);
+        else if (walkingSoundTrigger.IsPlaying) walkingSoundTrigger.StopSound();
+    }
     public void Stun(float duration)
     {
         if (_isDead) return;
@@ -176,6 +194,7 @@ public class WormController : MonoBehaviour
         //Debug.Log("Worm take damage");
         currentHealth -= amount;
         _animator.SetTrigger("Damage");
+        soundTrigger.PlaySound(damaged, volume: 0.5f);
 
         if (currentHealth <= 0f)
         {
@@ -189,6 +208,7 @@ public class WormController : MonoBehaviour
     public void Death()
     {
         _isDead = true;
+        walkingSoundTrigger.StopSound();
         // stop worm behavior
         StopAllCoroutines();
 
@@ -217,7 +237,9 @@ public class WormController : MonoBehaviour
 
     private IEnumerator DeathRoutine()
     {
-        yield return new WaitForSeconds(deathDelay);
+        yield return new WaitForSeconds(0.5f);
+        deathSoundtrigger.PlaySound(death, volume: 0.2f);
+        yield return new WaitForSeconds(deathDelay - 0.5f);
 
         if (foodPrefab != null)
         {
@@ -261,6 +283,11 @@ public class WormController : MonoBehaviour
         {
             transform.rotation = Quaternion.LookRotation(direction);
         }
+    }
+
+    public void PlayAttackSound()
+    {
+        soundTrigger.PlaySound(attack, volume: 0.5f);
     }
 
     private void StartAttack()
