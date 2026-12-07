@@ -18,6 +18,12 @@ public class PigDash : MonoBehaviour
     private float nextDash;
     public bool dashing;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip dashSound;
+    public AudioClip unlockSound;
+
+
     private void Awake()
     {
         cc = GetComponent<CharacterController>();
@@ -27,7 +33,11 @@ public class PigDash : MonoBehaviour
         stamina = GetComponent<PigStamina>();
     }
 
-    public void Unlock() => unlocked = true;
+    public void Unlock()
+    {
+        unlocked = true;
+        soundTrigger.PlaySound(unlockSound);
+    }
 
     private void Update()
     {
@@ -37,6 +47,8 @@ public class PigDash : MonoBehaviour
 
     private IEnumerator DashRoutine()
     {
+        soundTrigger.PlaySound(dashSound, startTime: 0.5f, volume: 0.6f);
+
         dashing = true;
 
         Debug.Log("dashing!");

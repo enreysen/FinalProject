@@ -5,9 +5,10 @@ public class PigSprint : MonoBehaviour
     // how much size is lost per seconed of sprinting
     public float burnRate = 0.15f;
     PigGrowth growth;
-    public bool IsSprinting {get; private set;}
-    
-    void Awake(){
+    public bool IsSprinting { get; private set; }
+
+    void Awake()
+    {
         growth = GetComponent<PigGrowth>();
     }
 

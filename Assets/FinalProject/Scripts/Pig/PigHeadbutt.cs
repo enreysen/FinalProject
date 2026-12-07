@@ -31,6 +31,11 @@ public class PigHeadbutt : MonoBehaviour
     public LayerMask wallMask;
     public float wallDistance = 0.5f;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip headbutt;
+
+
     private void Awake()
     {
         growth = GetComponent<PigGrowth>();
@@ -72,11 +77,12 @@ public class PigHeadbutt : MonoBehaviour
         float r = attackRadius * growth.Size; // snout area (grows based on size)
         float damage = baseDamage * Mathf.Lerp(0.7f, 1.5f, growth.Normalized); // damage changes based on size
         var hitBosses = new HashSet<CerberusHead>();
+        bool hasHit = false;
 
         foreach (var hit in Physics.OverlapSphere(attackPoint.position, r, enemyLayer))
         {
             var worm = hit.GetComponentInParent<WormController>();
-            if (worm != null) worm.TakeDamage(damage);
+            if (worm != null) { worm.TakeDamage(damage); hasHit = true; }
 
             var boss = hit.GetComponentInParent<IBossDamageable>();
             if (boss == null) continue;
@@ -85,7 +91,10 @@ public class PigHeadbutt : MonoBehaviour
             if (head != null && !hitBosses.Add(head)) continue;
 
             boss.Hit(damage * 0.5f, damage * 0.25f);
+            hasHit = true;
         }
+
+        if (!hasHit) soundTrigger.PlaySound(headbutt, startTime: .2f, duration: 0.5f);
 
     }
 

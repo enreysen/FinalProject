@@ -1608,6 +1608,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 244101564608663548, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: unlocked
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 439879924083349672, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_FillAmount
       value: 1
@@ -1636,6 +1640,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -40
       objectReference: {fileID: 0}
+    - target: {fileID: 1198616824944819802, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: FootstepAudioVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1198616824944819802, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: FootstepAudioClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1198616824944819802, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: 'FootstepAudioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 72f526a6a9890f643a88e85a61c86c8a, type: 3}
     - target: {fileID: 1549064281830026101, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1696,6 +1712,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2447810975040854869, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2670556936548239710, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1755,6 +1775,10 @@ PrefabInstance:
     - target: {fileID: 3997050124767301296, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -40
+      objectReference: {fileID: 0}
+    - target: {fileID: 4222853799452722312, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: unlocked
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4335261358154463748, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalScale.x
@@ -1839,6 +1863,10 @@ PrefabInstance:
     - target: {fileID: 6026275191493830247, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: localCenter.y
       value: 1.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 6483874328250769470, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: unlocked
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6533968199178367500, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x

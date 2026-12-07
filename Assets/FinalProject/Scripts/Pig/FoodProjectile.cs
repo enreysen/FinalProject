@@ -16,6 +16,9 @@ public class FoodProjectile : MonoBehaviour
     private float age;
     Vector3 dir;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip foodMiss;
 
     [HideInInspector] public float damage;
     [HideInInspector] public float refundAmount;
@@ -71,6 +74,9 @@ public class FoodProjectile : MonoBehaviour
         bool hitGround = (groundMask.value & (1 << other.gameObject.layer)) != 0;
         if (hitGround && foodPrefab && refundAmount > 0f)
         {
+            soundTrigger.PlaySound(foodMiss);
+            Debug.Log("plop on ground");
+
             var food = Instantiate(foodPrefab, transform.position, Quaternion.identity);
             if (food.TryGetComponent<FoodItem>(out var item))
             {

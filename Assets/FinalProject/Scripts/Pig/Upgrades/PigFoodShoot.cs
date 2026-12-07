@@ -45,6 +45,11 @@ public class PigFoodShoot : MonoBehaviour
     private Quaternion startRot;
     bool firing;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip shootSound;
+    public AudioClip unlockSound;
+
 
     private void Start()
     {
@@ -60,6 +65,7 @@ public class PigFoodShoot : MonoBehaviour
     public void Unlock()
     {
         unlocked = true;
+        soundTrigger.PlaySound(unlockSound);
         StartCoroutine(ShowHints());
     }
 
@@ -151,7 +157,7 @@ public class PigFoodShoot : MonoBehaviour
         nextFire = Time.time + fireGap;
         if (firing) yield break;
         firing = true;
-
+        soundTrigger.PlaySound(shootSound);
 
         startPos = visual.localPosition;
         startRot = visual.localRotation;

@@ -23,6 +23,12 @@ public class PigStomp : MonoBehaviour
     public float slamTime = 0.07f;
     public float recoverTime = 0.15f;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip stompWindup;
+    public AudioClip stompDown;
+    public AudioClip unlockSound;
+
 
     //TODO: Add particle effect here later
     public bool IsStomping { get; private set; }
@@ -42,6 +48,7 @@ public class PigStomp : MonoBehaviour
     public void Unlock()
     {
         hintUI.Hint("Press Q to stomp and damage surrounding enemies. \n\nCosts stamina.", "Stomp Upgrade", 8f);
+        soundTrigger.PlaySound(unlockSound);
         unlocked = true;
     }
 
@@ -60,6 +67,7 @@ public class PigStomp : MonoBehaviour
         Vector3 top = startPos + Vector3.up * jumpHeight;
 
         // rise visual
+        soundTrigger.PlaySound(stompWindup, startTime: 0.3f, duration: 2f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / riseTime)
         {
             visual.localPosition = Vector3.Lerp(startPos, top, 1f - (1f - t) * (1f - t));
@@ -71,6 +79,7 @@ public class PigStomp : MonoBehaviour
         yield return new WaitForSeconds(hangTime);
 
         // slam visual
+        soundTrigger.PlaySound(stompDown, volume: 0.6f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / slamTime)
         {
             visual.localPosition = Vector3.Lerp(top, startPos, t * t);
