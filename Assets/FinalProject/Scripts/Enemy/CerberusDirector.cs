@@ -8,6 +8,7 @@ public class CerberusDirector : MonoBehaviour
     public Vector2 gapRange = new Vector2(1f, 2f); // pause between attacks
     public float startDelay = 2f;
     public bool fightActive = true;
+    public GameObject portal;
     public WormSpawner spawner;
 
     CerberusHead lastAttacker;
@@ -62,6 +63,7 @@ public class CerberusDirector : MonoBehaviour
         {
             fightActive = false;
             spawner.StopSpawning();
+            portal.SetActive(true);
         }
 
     }

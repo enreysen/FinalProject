@@ -88,11 +88,14 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
         if (DialoguePanel) DialoguePanel.SetActive(false);
         if (HintPanel) HintPanel.SetActive(false);
+
         if (input)
         {
             input.look = Vector2.zero;
             input.cursorInputForLook = false;
+            input.cursorLocked = false;
         }
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -103,8 +106,14 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
         if (controlsPanel) controlsPanel.SetActive(false);
-        if (input) input.cursorInputForLook = true;
-        DialoguePanel.SetActive(true);
+
+        if (input)
+        {
+            input.cursorInputForLook = true;
+            input.cursorLocked = true;
+        }
+
+        if (DialoguePanel) DialoguePanel.SetActive(true);
         if (HintPanel) HintPanel.SetActive(true);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

@@ -388,6 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e54e5a728a9234ab24fcf1460ed8a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  LookSensitivity: 1
   MovementLocked: 0
   StrafeMode: 0
   MoveSpeed: 4
@@ -751,6 +752,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PigStomp
   unlocked: 1
+  hintUI: {fileID: 0}
   visual: {fileID: 1709335545386503081}
   enemyLayer:
     serializedVersion: 2
@@ -777,6 +779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PigFoodShoot
   unlocked: 1
+  hintUI: {fileID: 0}
   attackPoint: {fileID: 8746162459022933782}
   projectilePrefab: {fileID: 834942540085473020, guid: d9eaa1c9fae935a4b8ca4c169285ca3d, type: 3}
   staminaCost: 15
@@ -1139,7 +1142,7 @@ Transform:
   m_GameObject: {fileID: 3643319148186689572}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.849, z: -3.6158328}
+  m_LocalPosition: {x: 0, y: 0.849, z: -3.7408328}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1501,7 +1504,7 @@ Transform:
   m_GameObject: {fileID: 5286346272696233898}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.849, z: -3.6158328}
+  m_LocalPosition: {x: 0, y: 0.849, z: -3.7408328}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
