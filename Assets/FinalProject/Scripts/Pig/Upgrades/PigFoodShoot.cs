@@ -78,7 +78,7 @@ public class PigFoodShoot : MonoBehaviour
 
     private void Update()
     {
-        if (!unlocked) { SetAiming(false); crosshair.SetActive(false); return; }
+        if (!unlocked || controller.DialogueLocked || controller.MovementLocked) { SetAiming(false); crosshair.SetActive(false); return; }
 
         SetAiming(Mouse.current.rightButton.isPressed);
         var lens = followCamera.Lens;

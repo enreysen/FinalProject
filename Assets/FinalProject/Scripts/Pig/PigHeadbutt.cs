@@ -46,6 +46,8 @@ public class PigHeadbutt : MonoBehaviour
 
     private void Update()
     {
+        if (controller.DialogueLocked || controller.MovementLocked) return;
+
         if (Mouse.current.leftButton.wasPressedThisFrame && Time.time >= nextAttackTime && !shoot.aiming)
         {
             nextAttackTime = Time.time + cooldown;

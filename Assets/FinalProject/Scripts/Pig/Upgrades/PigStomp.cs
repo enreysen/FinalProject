@@ -55,7 +55,7 @@ public class PigStomp : MonoBehaviour
 
     private void Update()
     {
-        if (!unlocked || IsStomping) return;
+        if (!unlocked || IsStomping || controller.DialogueLocked || controller.MovementLocked) return;
         if (Keyboard.current.qKey.wasPressedThisFrame && stamina.TrySpend(staminaCost))
             StartCoroutine(StompRoutine());
     }

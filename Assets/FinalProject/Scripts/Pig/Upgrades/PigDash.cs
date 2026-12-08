@@ -41,7 +41,7 @@ public class PigDash : MonoBehaviour
 
     private void Update()
     {
-        if (!unlocked || dashing || Time.time < nextDash) return;
+        if (!unlocked || dashing || Time.time < nextDash || controller.DialogueLocked || controller.MovementLocked) return;
         if (Keyboard.current.fKey.wasPressedThisFrame && stamina.TrySpend(staminaCost)) StartCoroutine(DashRoutine());
     }
 
