@@ -1683,6 +1683,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8834212918609723865}
     - target: {fileID: 4750799389398022402, guid: 06f3a8721707f0c45af25f0d01fd7847, type: 3}
+      propertyPath: sceneName
+      value: End
+      objectReference: {fileID: 0}
+    - target: {fileID: 4750799389398022402, guid: 06f3a8721707f0c45af25f0d01fd7847, type: 3}
       propertyPath: controller
       value: 
       objectReference: {fileID: 8834212918609723864}
