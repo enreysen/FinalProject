@@ -30,6 +30,8 @@ public class Tutorial : MonoBehaviour
     [TextArea] public string dashHint = "Press F to dash.";
     [TextArea] public string shrinkTitle = "Shrink";
     [TextArea] public string shrinkHint = "To fit through narrow spaces, hold Shift while moving to sprint and burn off size.";
+    [TextArea] public string shrinkTitle2 = "Size";
+    [TextArea] public string shrinkHint2 = "Size affects your strength and speed. Gaining size will increase your strength, but lower your speed.";
     [TextArea] public string fedHint = "The old pig offers you food.";
     [TextArea] public string tooFullHint = "The old pig offers you food, but you cannot bring yourself to eat more...";
 
@@ -223,6 +225,13 @@ public class Tutorial : MonoBehaviour
     public void Shrink()
     {
         plateDone = true;
-        if (hintUI) hintUI.Hint(shrinkHint, shrinkTitle, 10f);
+        if (hintUI) StartCoroutine(ShowShrinkHints());
+    }
+
+    IEnumerator ShowShrinkHints()
+    {
+        hintUI.Hint(shrinkHint, shrinkTitle, 6);
+        yield return new WaitForSeconds(6.5f);
+        hintUI.Hint(shrinkHint2, shrinkTitle2, 6);
     }
 }

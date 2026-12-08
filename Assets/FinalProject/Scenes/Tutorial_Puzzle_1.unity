@@ -388,18 +388,17 @@ MonoBehaviour:
 
     Press ESC to open the pause menu.'
   healthTitle: Health & Stamina
-  healtHint: Your health (green bar) and stamina (yellow bar) are visible in the top left HUD.
+  healtHint: Your <color=#90EE90>health</color> and <color=#E7EE90>stamina</color> are visible in the top left HUD.
   combatTitle: Combat
   combatHint: Left click to headbutt.
   sizeTitle: Size
-  sizeHint: "Eat larvae slime to grow in size. Your current size is visible in the top left HUD (pig icon). \n\nThe pink fill represents how big you've gotten."
+  sizeHint: 'Eat larvae slime to grow in <color=#FFCFB6>size</color>. Your current <color=#FFCFB6>size</color> is visible in the top left HUD (pig icon). '
   dashTitle: Dash
   dashHint: "The old pig hands you a Dash powerup. \n\nPress F to Dash. Takes stamina.\r\n"
   shrinkTitle: Shrink
-  shrinkHint: 'To fit through narrow spaces, hold Shift while moving to sprint and burn off size.
-
-
-    Size affects your strength and speed. Gaining size will increase your strength, but lower your speed.'
+  shrinkHint: To fit through narrow spaces, hold Shift while moving to sprint and burn off size.
+  shrinkTitle2: Size
+  shrinkHint2: Size affects your strength and speed. Gaining size will increase your strength, but lower your speed.
   fedHint: The old pig offers you food. You quickly consume the slop with disgust.
   tooFullHint: The old pig offers you food, but you cannot bring yourself to eat more...
   npc: {fileID: 482868919}
@@ -416,7 +415,8 @@ MonoBehaviour:
   afterFightLines:
   - Damn Porky!
   - You may be strong enough to get us outta this place...
-  - Here, take this. I found it awhile back but didn't have a use for it. Power ups are all around this place--get them all you may be strong enough to lift this curse.
+  - 'Here, take this. I found it awhile back but didn''t have a use for it. '
+  - Power ups are all around this place--get them all, and you may be strong enough to lift this curse.
   - Also, to open that door, you need to be big enough to press it down. Here, have some slop to get 'ya bigger.
   - Good luck, porky. Free us from this curse.
   offerLines:
@@ -13603,6 +13603,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3658311789988680645, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 3658311789988680645, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 21975412471922176, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 3658311789988680645, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3703543217309104725, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 3703543217309104725, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3890176833895053137, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.000000044703484
@@ -13638,6 +13658,14 @@ PrefabInstance:
     - target: {fileID: 3997050124767301296, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4049859062613026308, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 4049859062613026308, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4059519077149003187, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -13690,6 +13718,18 @@ PrefabInstance:
     - target: {fileID: 4340250844470357136, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -77
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467850659509448417, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 537eb1eef138da7489d2d0c861629654, type: 2}
+    - target: {fileID: 4467850659509448417, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -2009162042594335899, guid: 537eb1eef138da7489d2d0c861629654, type: 2}
+    - target: {fileID: 4467850659509448417, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13827,6 +13867,10 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5961307306716875212, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6318449418615332382, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -13894,6 +13938,14 @@ PrefabInstance:
     - target: {fileID: 7242205032878942601, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299027759085755008, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 7299027759085755008, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7353344046050401253, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -13986,6 +14038,14 @@ PrefabInstance:
     - target: {fileID: 8318194967021977675, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8671137135324708267, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: debe894442e153d479c7f9d07cce1276, type: 2}
+    - target: {fileID: 8671137135324708267, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9076182328368240363, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_AnchorMax.x
