@@ -112,6 +112,7 @@ public class DialogueSequence : MonoBehaviour
 
             yield return null;
             while (!Keyboard.current.eKey.wasPressedThisFrame) yield return null;
+            yield return null;
         }
 
         ui.Hide();
