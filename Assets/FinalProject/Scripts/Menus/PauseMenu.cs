@@ -33,6 +33,10 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        if (input) { input.cursorLocked = true; input.cursorInputForLook = true; }
+
         Time.timeScale = 1f;
         Paused = false;
 
