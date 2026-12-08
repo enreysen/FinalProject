@@ -400,7 +400,7 @@ MonoBehaviour:
 
 
     Size affects your strength and speed. Gaining size will increase your strength, but lower your speed.'
-  fedHint: The old pig gives you food.
+  fedHint: The old pig offers you food. You quickly consume the slop with disgust.
   npc: {fileID: 482868919}
   speaker: Old Pig
   introLines:
@@ -418,6 +418,8 @@ MonoBehaviour:
   - Here, take this. I found it awhile back but didn't have a use for it. Power ups are all around this place--get them all you may be strong enough to lift this curse.
   - Also, to open that door, you need to be big enough to press it down. Here, have some slop to get 'ya bigger.
   - Good luck, porky. Free us from this curse.
+  offerLines:
+  - Back for more? Here, have some slop.
 --- !u!4 &81132774
 Transform:
   m_ObjectHideFlags: 0

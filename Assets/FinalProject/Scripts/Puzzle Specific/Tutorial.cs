@@ -30,7 +30,8 @@ public class Tutorial : MonoBehaviour
     [TextArea] public string dashHint = "Press F to dash.";
     [TextArea] public string shrinkTitle = "Shrink";
     [TextArea] public string shrinkHint = "To fit through narrow spaces, hold Shift while moving to sprint and burn off size.";
-    [TextArea] public string fedHint = "The old pig gives you food.";
+    [TextArea] public string fedHint = "The old pig offers you food.";
+    [TextArea] public string tooFullHint = "The old pig offers you food, but you cannot bring yourself to eat more...";
 
     [Header("Dialogue")]
     public Transform npc;
@@ -46,11 +47,19 @@ public class Tutorial : MonoBehaviour
         "after fight blah blah blah"
     };
 
+    [TextArea(2, 4)]
+    public string[] offerLines =
+    {
+        "Back for more? Here, have some slop.",
+    };
+
     DialogueSequence afterFight;
     DialogueSequence offer;
     PigGrowth growth;
     bool afterFightStarted = false;
     bool started;
+    bool tooSmallShown;
+    bool plateDone;
 
     void Start()
     {
@@ -84,6 +93,19 @@ public class Tutorial : MonoBehaviour
                 spawnPoints[i].SetActive(false);
             }
         }
+
+        if (plateDone || !plate || !growth) return;
+
+        bool nearPlate = Vector3.Distance(player.position, plate.transform.position) < 6f;
+        bool tooSmall = growth.Normalized < plate.requiredNormalized;
+
+        if (nearPlate && tooSmall && !tooSmallShown) // show hint if player too small to press down plate
+
+        {
+            hintUI.Hint("You're too small to press the plate. Eat food, or ask the old pig for more slop.", "Pressure Plate", 6f);
+            tooSmallShown = true;
+        }
+        if (!nearPlate || !tooSmall) tooSmallShown = false;
     }
 
     DialogueSequence Make(string name, string[] texts, bool interact)
@@ -118,6 +140,11 @@ public class Tutorial : MonoBehaviour
         afterFight.lines[3].onShown.AddListener(GiveDash); // give dash line
         afterFight.lines[4].onShown.AddListener(GiveSize); // give size line
         afterFight.onFinished.AddListener(EnableOffer);
+
+        offer = Make("Dialogue_Offer", offerLines, true);
+        offer.playOnce = false;
+        offer.enabled = false;
+        offer.lines[0].onShown.AddListener(GiveSize);
     }
 
     // after intro dialogue ends
@@ -178,6 +205,10 @@ public class Tutorial : MonoBehaviour
             growth.ChangeSize(growth.maxSize - growth.TargetSize);
             if (hintUI) hintUI.Hint(fedHint, "", 5f);
         }
+        else
+        {
+            if (hintUI) hintUI.Hint(tooFullHint, "", 5f);
+        }
     }
 
     public void EnableOffer()
@@ -188,6 +219,7 @@ public class Tutorial : MonoBehaviour
     // plate pressed: unlock the exit and teach shrinking
     public void Shrink()
     {
+        plateDone = true;
         if (hintUI) hintUI.Hint(shrinkHint, shrinkTitle, 10f);
     }
 }
