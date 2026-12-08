@@ -214,12 +214,6 @@ public class WormController : MonoBehaviour
 
         onDeath?.Invoke();
 
-        if (deathParticlesPrefab != null)
-        {
-            Debug.Log("particles!");
-            Instantiate(deathParticlesPrefab, transform.position + Vector3.up * 0.3f, Quaternion.identity);
-        }
-
         _isAttacking = false;
         _agent.isStopped = true;
         _agent.enabled = false;
@@ -239,6 +233,13 @@ public class WormController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         deathSoundtrigger.PlaySound(death, volume: 0.2f);
+
+        if (deathParticlesPrefab != null)
+        {
+            Debug.Log("particles!");
+            Instantiate(deathParticlesPrefab, transform.position, Quaternion.identity);
+        }
+
         yield return new WaitForSeconds(deathDelay - 0.5f);
 
         if (foodPrefab != null)
