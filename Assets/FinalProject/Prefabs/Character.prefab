@@ -2115,12 +2115,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2447810975040854869}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.526, z: 3.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 720458899503588314}
+  m_Father: {fileID: 2011287186725676267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &7738794870555906212
 AudioSource:
@@ -8525,11 +8525,15 @@ PrefabInstance:
       propertyPath: soundTrigger
       value: 
       objectReference: {fileID: 3827064887101049495}
+    - target: {fileID: 7705203397704797132, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      propertyPath: sprintLoop
+      value: 
+      objectReference: {fileID: 7738794870555906212}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 409498916511026328, guid: 463ba420e482f2947a029620db0c8745, type: 3}
-      insertIndex: -1
+    - targetCorrespondingSourceObject: {fileID: 1709335545386503081, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      insertIndex: 0
       addedObject: {fileID: 4742893751884973661}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2086036563871289619, guid: 463ba420e482f2947a029620db0c8745, type: 3}
@@ -8569,6 +8573,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75f89b0e806fce042a452daeee0f2546, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProgress
+--- !u!4 &2011287186725676267 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1709335545386503081, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+  m_PrefabInstance: {fileID: 887561610307186498}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &3827064887101049495 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4129017636562757077, guid: 463ba420e482f2947a029620db0c8745, type: 3}

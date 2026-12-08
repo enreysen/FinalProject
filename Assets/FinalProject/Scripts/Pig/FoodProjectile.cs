@@ -74,7 +74,7 @@ public class FoodProjectile : MonoBehaviour
         bool hitGround = (groundMask.value & (1 << other.gameObject.layer)) != 0;
         if (hitGround && foodPrefab && refundAmount > 0f)
         {
-            soundTrigger.PlaySound(foodMiss);
+            AudioSource.PlayClipAtPoint(foodMiss, transform.position, 1f);
             Debug.Log("plop on ground");
 
             var food = Instantiate(foodPrefab, transform.position, Quaternion.identity);
