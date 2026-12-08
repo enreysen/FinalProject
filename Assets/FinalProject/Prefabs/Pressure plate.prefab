@@ -178,7 +178,7 @@ MonoBehaviour:
   plateVisual: {fileID: 6355818829974908752}
   pressDepth: 0.15
   pressTime: 0.3
-  requiredNormalized: 0.95
+  requiredNormalized: 0.93
   stayPressed: 1
   onPressed:
     m_PersistentCalls:
