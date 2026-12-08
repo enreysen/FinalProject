@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Rendering;
 
 
 public class CollectUpgrade : MonoBehaviour
@@ -11,13 +12,19 @@ public class CollectUpgrade : MonoBehaviour
     public float raiseSpeed = 1.5f;
     public float lowerPedestalHeight;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip pedestalMovingSound;
+
     public void RaisePedestal()
     {
+        soundTrigger.PlaySound(pedestalMovingSound, volume: 0.4f);
         StartCoroutine(MoveHeight(raisePedestalHeight, raiseSpeed, false));
 
     }
     public void LowerPedestal()
     {
+        soundTrigger.PlaySound(pedestalMovingSound, volume: 0.4f);
         StartCoroutine(MoveHeight(lowerPedestalHeight, lowerSpeed, true));
     }
 

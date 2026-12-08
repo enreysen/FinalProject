@@ -15,6 +15,9 @@ public class Gate : MonoBehaviour
     Coroutine moving;
     public bool IsOpen { get; private set; }
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip gateMovingSound;
     void Awake() => closedPos = transform.position;
 
     public void Open() => Move(true);
@@ -31,6 +34,7 @@ public class Gate : MonoBehaviour
 
     IEnumerator MoveRoutine(bool open)
     {
+        soundTrigger.PlaySound(gateMovingSound, volume: 0.3f);
         Vector3 start = transform.position;
         Vector3 end = open ? closedPos + Vector3.up * raiseHeight : closedPos;
         float duration = raiseTime * Mathf.Max(0.1f, Vector3.Distance(start, end) / raiseHeight);

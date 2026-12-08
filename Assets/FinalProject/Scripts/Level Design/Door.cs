@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using System.Collections;
+using Mono.Cecil.Cil;
+using StarterAssets;
 public class Door : MonoBehaviour
 {
     public string sceneName;
@@ -16,6 +19,12 @@ public class Door : MonoBehaviour
     bool completed;
     bool showCompleted;
     public bool isBoss;
+    ThirdPersonController controller;
+
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip doorLockedSound;
+    public AudioClip exitDoorSound;
 
     void Start()
     {
@@ -23,6 +32,11 @@ public class Door : MonoBehaviour
         {
             var pig = FindAnyObjectByType<PigHealth>();
             if (pig) player = pig.transform;
+        }
+
+        if (controller == null)
+        {
+            controller = FindAnyObjectByType<ThirdPersonController>();
         }
 
         if (!isBoss && GameProgress.IsDone(puzzleId))
@@ -43,7 +57,8 @@ public class Door : MonoBehaviour
         SetHint(hintLocked, active && !unlocked && !completed, ref showLocked);
         SetHint(hintCompleted, active && completed, ref showCompleted);
 
-        if (active && unlocked && Keyboard.current.eKey.wasPressedThisFrame) LoadByName(sceneName);
+        if (active && unlocked && Keyboard.current.eKey.wasPressedThisFrame) { soundTrigger.PlaySound(exitDoorSound, volume: 0.6f); StartCoroutine(LoadByName(sceneName)); }
+        else if (active && !unlocked && Keyboard.current.eKey.wasPressedThisFrame) soundTrigger.PlaySound(doorLockedSound, volume: 0.3f);
     }
 
     void SetHint(GameObject hint, bool want, ref bool shown)
@@ -53,8 +68,11 @@ public class Door : MonoBehaviour
         hint.SetActive(want);
     }
 
-    public void LoadByName(string name)
+    IEnumerator LoadByName(string name)
     {
+        controller.MovementLocked = true;
+        yield return new WaitForSeconds(1.2f);
+        controller.MovementLocked = false;
         player.GetComponent<PlayerProgress>().SaveProgress(); // save current health, size, etc.
         GameProgress.SpawnId = returnSpawnId;
         SceneManager.LoadScene(name);

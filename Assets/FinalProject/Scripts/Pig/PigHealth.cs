@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class PigHealth : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class PigHealth : MonoBehaviour
     [Header("SoundEffects")]
     public SoundTrigger soundTrigger;
     public AudioClip damageTakenSound;
+    public AudioClip deathSound;
 
     private void Awake()
     {
@@ -90,6 +92,7 @@ public class PigHealth : MonoBehaviour
     {
         Debug.Log("Out of health!");
 
+        soundTrigger.PlaySound(deathSound);
         // hault movement
         var controller = GetComponent<StarterAssets.ThirdPersonController>();
         if (controller) controller.enabled = false;

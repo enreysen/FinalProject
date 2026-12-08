@@ -29,6 +29,10 @@ public class DialogueSequence : MonoBehaviour
 
     public UnityEvent onFinished;
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip dialogueSound;
+
     bool playing, played, wasNear;
     StarterAssets.ThirdPersonController controller;
 
@@ -97,6 +101,8 @@ public class DialogueSequence : MonoBehaviour
 
         foreach (var line in lines)
         {
+            float startSound = Random.Range(0f, 5f);
+            soundTrigger.PlaySound(dialogueSound, startTime: startSound, duration: 2.2f, volume: 0.3f);
             line.onShown?.Invoke();
             ui.Show(line.speaker, line.text);
             ui.bodyText.maxVisibleCharacters = 0;

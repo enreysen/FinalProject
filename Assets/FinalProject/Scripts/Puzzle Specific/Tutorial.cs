@@ -5,6 +5,9 @@ public class Tutorial : MonoBehaviour
 {
     public Transform player;
     public SizePressurePlate plate;
+    [Header("Sound Effects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip dialogueSound;
 
     [Header("UI")]
     public HintUI hintUI;
@@ -132,6 +135,8 @@ public class Tutorial : MonoBehaviour
         d.lockMovement = true;
         d.player = player;
         d.ui = dialogueUI;
+        d.soundTrigger = soundTrigger;
+        d.dialogueSound = dialogueSound;
         return d;
     }
 

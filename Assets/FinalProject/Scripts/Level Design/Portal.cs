@@ -19,6 +19,16 @@ public class Portal : MonoBehaviour
     public float holdTime = 3f;
     bool finishing;
 
+    [Header("SoundEffects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip portal;
+    public AudioClip finishGameSound;
+
+    void Start()
+    {
+        soundTrigger.PlayLoop(portal, volume: 0.3f);
+    }
+
     void Update()
     {
         if (finishing) return;
@@ -40,6 +50,7 @@ public class Portal : MonoBehaviour
 
     IEnumerator FinishGame()
     {
+        soundTrigger.PlaySound(finishGameSound, volume: 0.5f);
         finishing = true;
         controller.MovementLocked = true;
 
