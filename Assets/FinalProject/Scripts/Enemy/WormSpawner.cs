@@ -22,7 +22,11 @@ public class WormSpawner : MonoBehaviour
     void Update()
     {
         if (!stopAfterTotal) return;
-        if (killed == stopAmount) { killedStopAmount = true; StopSpawning(); }
+        if (killed == stopAmount)
+        {
+            killedStopAmount = true;
+            StopSpawning();
+        }
     }
 
     private IEnumerator SpawnLoop()

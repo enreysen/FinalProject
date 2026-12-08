@@ -3470,8 +3470,8 @@ MonoBehaviour:
   - {fileID: 918481728}
   wormPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
   player: {fileID: 365365447}
-  spawnInterval: {x: 2, y: 7}
-  maxAlive: 2
+  spawnInterval: {x: 2, y: 5}
+  maxAlive: 3
   minDistanceFromPlayer: 4
   spawning: 1
   stopAfterTotal: 1

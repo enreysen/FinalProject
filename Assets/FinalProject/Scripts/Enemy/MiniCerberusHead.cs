@@ -35,7 +35,7 @@ public class MiniCerberusHead : MonoBehaviour
     public MiniHeadState State { get; private set; } = MiniHeadState.Idle;
 
     [Header("Grab")]
-    public Vector2 attackInterval = new Vector2(2f, 4f);
+    Vector2 attackInterval = new Vector2(1f, 2f);
     public Transform grabPoint;
     public float grabRadius = 1.2f;
     public float grabWindUp = 0.45f;

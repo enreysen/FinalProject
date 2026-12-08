@@ -760,7 +760,7 @@ MonoBehaviour:
   - {fileID: 2073629267}
   wormPrefab: {fileID: 1807824327040484154, guid: 32e177baa438b714998ff50aae43c820, type: 3}
   player: {fileID: 716064501}
-  spawnInterval: {x: 8, y: 12}
+  spawnInterval: {x: 5, y: 10}
   maxAlive: 3
   minDistanceFromPlayer: 1000000
   spawning: 1
@@ -4780,15 +4780,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.030836
+      value: 0.000000029802322
       objectReference: {fileID: 0}
     - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1990049
+      value: 0.84900004
       objectReference: {fileID: 0}
     - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.0392485
+      value: -7.99
       objectReference: {fileID: 0}
     - target: {fileID: 4530317636674375523, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_LocalRotation.w
