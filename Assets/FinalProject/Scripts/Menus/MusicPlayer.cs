@@ -10,6 +10,26 @@ public class MusicPlayer : MonoBehaviour
 
     AudioSource src;
     bool fading = true;
+    bool fadingOut;
+
+    public void FadeOut(float seconds = 3f)
+    {
+        if (fadingOut) return;
+        fadingOut = true;
+        StartCoroutine(FadeOutRoutine(seconds));
+    }
+
+    IEnumerator FadeOutRoutine(float seconds)
+    {
+        float start = src.volume;
+        for (float t = 0; t < seconds; t += Time.unscaledDeltaTime)
+        {
+            src.volume = Mathf.Lerp(start, 0f, t / seconds);
+            yield return null;
+        }
+        src.volume = 0f;
+        src.Stop();
+    }
 
     void Start()
     {
@@ -35,7 +55,7 @@ public class MusicPlayer : MonoBehaviour
 
     void Update()
     {
-        if (fading) return;
+        if (fading || fadingOut) return;
         float target = PauseMenu.Paused ? volume * pausedVolumeScale : volume;
         src.volume = Mathf.MoveTowards(src.volume, target, 2f * Time.unscaledDeltaTime);
     }

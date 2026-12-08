@@ -169,7 +169,7 @@ public class CerberusHead : MonoBehaviour
         if (IsDead || !ShieldBroken) return;
 
         // Debug.Log("Taking health damage");
-        if (amount > 0) soundTriggerHead.PlaySound(healthHitSound, volume: 0.2f);
+        if (amount > 0) soundTriggerHead.PlaySound(healthHitSound, volume: 0.4f);
 
         Health = Mathf.Max(0f, Health - amount);
 

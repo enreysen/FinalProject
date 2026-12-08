@@ -10,6 +10,7 @@ public class CerberusDirector : MonoBehaviour
     public bool fightActive = true;
     public GameObject portal;
     public WormSpawner spawner;
+    public GameObject healthHUD;
 
     CerberusHead lastAttacker;
     int deadCount;
@@ -64,6 +65,8 @@ public class CerberusDirector : MonoBehaviour
             fightActive = false;
             spawner.StopSpawning();
             portal.SetActive(true);
+            healthHUD.SetActive(false);
+            FindAnyObjectByType<MusicPlayer>()?.FadeOut(3f);
         }
 
     }
