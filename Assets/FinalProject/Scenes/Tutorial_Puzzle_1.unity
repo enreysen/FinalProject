@@ -401,6 +401,7 @@ MonoBehaviour:
 
     Size affects your strength and speed. Gaining size will increase your strength, but lower your speed.'
   fedHint: The old pig offers you food. You quickly consume the slop with disgust.
+  tooFullHint: The old pig offers you food, but you cannot bring yourself to eat more...
   npc: {fileID: 482868919}
   speaker: Old Pig
   introLines:
@@ -13101,7 +13102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5467216855191061915, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: startNormalized
-      value: 0.4
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 5959797808463831547, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
       propertyPath: m_PresetInfoIsWorld

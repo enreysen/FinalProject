@@ -60,6 +60,13 @@ public class DialogueSequence : MonoBehaviour
         if (near && Keyboard.current.eKey.wasPressedThisFrame) Play();
         //Debug.Log($"{name} near={near}");
 
+        if (Active && npc)
+        {
+            Vector3 dir = npc.position - player.position;
+            dir.y = 0;
+            if (dir.sqrMagnitude > 0.01f)
+                player.rotation = Quaternion.Slerp(player.rotation, Quaternion.LookRotation(dir), 6f * Time.deltaTime);
+        }
     }
 
     void OnDisable()
@@ -79,7 +86,12 @@ public class DialogueSequence : MonoBehaviour
         playing = played = Active = true;
         wasNear = false;
         if (ui) ui.SetPrompt(false);
-        if (lockMovement && controller) controller.MovementLocked = true;
+        if (lockMovement && controller)
+        {
+            controller.DialogueLocked = true;
+            controller.CameraFocus = npc;
+            StartCoroutine(FaceNpc());
+        }
 
         yield return null;
 
@@ -103,8 +115,29 @@ public class DialogueSequence : MonoBehaviour
         }
 
         ui.Hide();
-        if (lockMovement && controller) controller.MovementLocked = false;
+        if (!controller && player) controller = player.GetComponent<StarterAssets.ThirdPersonController>();
+        if (lockMovement && controller)
+        {
+            controller.DialogueLocked = false;
+            controller.CameraFocus = null;
+
+        }
         playing = Active = false;
         onFinished?.Invoke();
+    }
+
+    IEnumerator FaceNpc()
+    {
+        while (playing && npc && player)
+        {
+            if (controller) controller.FaceTowards(npc.position);
+
+            Vector3 dir = npc.position - player.position;
+            dir.y = 0;
+            if (dir.sqrMagnitude > 0.001f)
+                player.rotation = Quaternion.Slerp(player.rotation, Quaternion.LookRotation(dir), 6f * Time.deltaTime);
+
+            yield return null;
+        }
     }
 }

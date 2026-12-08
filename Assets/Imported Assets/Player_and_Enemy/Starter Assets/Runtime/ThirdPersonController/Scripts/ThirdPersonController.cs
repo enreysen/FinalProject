@@ -20,7 +20,11 @@ namespace StarterAssets
         private PigSprint _pigsprint;
         private PigGrowth _growth;
         public bool MovementLocked;
+        public bool DialogueLocked;
+        bool Locked => MovementLocked || DialogueLocked;
+
         public bool StrafeMode;
+        public Transform CameraFocus; // focus on the pig during tutorial dialogue
 
         [Header("Player")]
         [Tooltip("Move speed of the character in m/s")]
@@ -146,6 +150,8 @@ namespace StarterAssets
         private void Start()
         {
             MovementLocked = false;
+            DialogueLocked = false;
+
             _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
 
             _hasAnimator = TryGetComponent(out _animator);
@@ -204,8 +210,16 @@ namespace StarterAssets
 
         private void CameraRotation()
         {
+            if (CameraFocus)
+            {
+                Vector3 d = CameraFocus.position - CinemachineCameraTarget.transform.position;
+                float yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+                _cinemachineTargetYaw = Mathf.LerpAngle(_cinemachineTargetYaw, yaw, 4f * Time.deltaTime);
+                _cinemachineTargetPitch = Mathf.Lerp(_cinemachineTargetPitch, 10f, 4f * Time.deltaTime);
+            }
+
             // if there is an input and camera position is not fixed
-            if (_input.look.sqrMagnitude >= _threshold && !LockCameraPosition)
+            if (_input.look.sqrMagnitude >= _threshold && !LockCameraPosition && !CameraFocus)
             {
                 //Don't multiply mouse input by Time.deltaTime;
                 float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
@@ -223,10 +237,17 @@ namespace StarterAssets
                 _cinemachineTargetYaw, 0.0f);
         }
 
+        public void FaceTowards(Vector3 worldPos) // for pig game (face npc)
+        {
+            Vector3 d = worldPos - transform.position;
+            d.y = 0;
+            if (d.sqrMagnitude < 0.001f) return;
+            _targetRotation = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+        }
         private void Move()
         {
             // additions for pig game:
-            bool isSprinting = _input.sprint && _input.move != Vector2.zero && !MovementLocked;
+            bool isSprinting = _input.sprint && _input.move != Vector2.zero && !Locked;
 
             if (isSprinting)
             {
@@ -241,7 +262,7 @@ namespace StarterAssets
 
             // note: Vector2's == operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is no input, set the target speed to 0
-            if (_input.move == Vector2.zero || MovementLocked) targetSpeed = 0.0f;
+            if (_input.move == Vector2.zero || Locked) targetSpeed = 0.0f;
 
             // a reference to the players current horizontal velocity
             float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
@@ -274,7 +295,7 @@ namespace StarterAssets
 
             // note: Vector2's != operator uses approximation so is not floating point error prone, and is cheaper than magnitude
             // if there is a move input rotate player when the player is moving
-            if (_input.move != Vector2.zero && !MovementLocked)
+            if (_input.move != Vector2.zero && !Locked)
             {
                 _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg +
                                   _mainCamera.transform.eulerAngles.y;

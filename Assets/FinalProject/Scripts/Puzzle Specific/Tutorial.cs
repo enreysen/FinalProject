@@ -57,6 +57,7 @@ public class Tutorial : MonoBehaviour
     DialogueSequence offer;
     PigGrowth growth;
     bool afterFightStarted = false;
+    bool afterFightFinished = false;
     bool started;
     bool tooSmallShown;
     bool plateDone;
@@ -99,7 +100,7 @@ public class Tutorial : MonoBehaviour
         bool nearPlate = Vector3.Distance(player.position, plate.transform.position) < 6f;
         bool tooSmall = growth.Normalized < plate.requiredNormalized;
 
-        if (nearPlate && tooSmall && !tooSmallShown) // show hint if player too small to press down plate
+        if (nearPlate && tooSmall && !tooSmallShown && afterFightFinished) // show hint if player too small to press down plate
 
         {
             hintUI.Hint("You're too small to press the plate. Eat food, or ask the old pig for more slop.", "Pressure Plate", 6f);
@@ -126,6 +127,7 @@ public class Tutorial : MonoBehaviour
         d.onFinished = new UnityEngine.Events.UnityEvent();
         d.startOnInteract = interact;
         d.npc = npc;
+        d.lockMovement = true;
         d.player = player;
         d.ui = dialogueUI;
         return d;
@@ -213,6 +215,7 @@ public class Tutorial : MonoBehaviour
 
     public void EnableOffer()
     {
+        afterFightFinished = true;
         if (offer) offer.enabled = true;
     }
 
