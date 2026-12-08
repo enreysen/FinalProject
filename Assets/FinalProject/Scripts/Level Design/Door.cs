@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Collections;
-using Mono.Cecil.Cil;
 using StarterAssets;
 public class Door : MonoBehaviour
 {

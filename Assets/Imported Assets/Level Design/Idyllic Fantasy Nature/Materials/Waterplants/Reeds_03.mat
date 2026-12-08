@@ -11,15 +11,15 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: 3230f6c5d09dd114c82b2287fcc7e15b, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _ALPHATEST_ON
-  - _COLOR_OVERLAY_UV
-  - _SPECULAR_SETUP
+  m_ValidKeywords: []
   m_InvalidKeywords:
+  - _ALPHATEST_ON
   - _BEND_WIND_OVERLAY_VERTEX_POSITION
+  - _COLOR_OVERLAY_UV
   - _EMISSION
   - _OVERLAY_B
   - _OVERLAY_VERTEX_POSITION
+  - _SPECULAR_SETUP
   - _WIND_OVERLAY_UV
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
