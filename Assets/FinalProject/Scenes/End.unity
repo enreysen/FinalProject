@@ -52823,7 +52823,11 @@ PrefabInstance:
       propertyPath: _movementSpeed
       value: 4
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2531667859275332616, guid: a3af83311772f6f42825f33d87641a66, type: 3}
+    - {fileID: 2531667859275332622, guid: a3af83311772f6f42825f33d87641a66, type: 3}
+    - {fileID: 1895128501, guid: a3af83311772f6f42825f33d87641a66, type: 3}
+    - {fileID: 2531667858752797861, guid: a3af83311772f6f42825f33d87641a66, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2531667859275332621, guid: a3af83311772f6f42825f33d87641a66, type: 3}
