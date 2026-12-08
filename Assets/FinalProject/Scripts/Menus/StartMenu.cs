@@ -15,6 +15,9 @@ public class StartMenu : MonoBehaviour
         // buttons
         if (startButton) startButton.onClick.AddListener(StartGame);
         if (exitButton) exitButton.onClick.AddListener(ExitGame);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 1f;
     }
 
     void StartGame()
