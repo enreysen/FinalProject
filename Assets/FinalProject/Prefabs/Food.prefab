@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodItem
   growAmount: 0.2
-  healthAmount: 0.25
+  healthAmount: 0.5
 --- !u!1001 &8418948505366862795
 PrefabInstance:
   m_ObjectHideFlags: 0

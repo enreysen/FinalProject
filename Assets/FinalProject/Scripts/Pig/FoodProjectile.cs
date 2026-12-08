@@ -81,6 +81,7 @@ public class FoodProjectile : MonoBehaviour
             if (food.TryGetComponent<FoodItem>(out var item))
             {
                 item.growAmount = refundAmount;
+                item.healthAmount = 0;
                 item.transform.localScale = new Vector3(transform.localScale.x * 0.5f, transform.localScale.y * 0.5f, transform.localScale.z * 0.5f);
                 item.transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z);
             }
