@@ -14023,6 +14023,8 @@ MonoBehaviour:
   returnSpawnId: Tutorial
   hintOpen: {fileID: 1851727495}
   hintLocked: {fileID: 1851727494}
+  puzzleId: Tutorial
+  hintCompleted: {fileID: 0}
   isBoss: 0
 --- !u!1 &2013476023
 GameObject:

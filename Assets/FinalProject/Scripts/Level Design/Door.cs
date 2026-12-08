@@ -11,6 +11,10 @@ public class Door : MonoBehaviour
     public string returnSpawnId;
     public GameObject hintOpen;
     public GameObject hintLocked;
+    public string puzzleId;
+    public GameObject hintCompleted;
+    bool completed;
+    bool showCompleted;
     public bool isBoss;
 
     void Start()
@@ -19,6 +23,12 @@ public class Door : MonoBehaviour
         {
             var pig = FindAnyObjectByType<PigHealth>();
             if (pig) player = pig.transform;
+        }
+
+        if (!isBoss && GameProgress.IsDone(puzzleId))
+        {
+            completed = true;
+            unlocked = false;
         }
     }
     bool showOpen, showLocked;
@@ -29,10 +39,11 @@ public class Door : MonoBehaviour
 
         bool active = playerClose() && PlayerFacing();
 
-        if (active && unlocked && Keyboard.current.eKey.wasPressedThisFrame) LoadByName(sceneName);
-
         SetHint(hintOpen, active && unlocked, ref showOpen);
-        SetHint(hintLocked, active && !unlocked, ref showLocked);
+        SetHint(hintLocked, active && !unlocked && !completed, ref showLocked);
+        SetHint(hintCompleted, active && completed, ref showCompleted);
+
+        if (active && unlocked && Keyboard.current.eKey.wasPressedThisFrame) LoadByName(sceneName);
     }
 
     void SetHint(GameObject hint, bool want, ref bool shown)

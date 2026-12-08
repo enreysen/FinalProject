@@ -7142,6 +7142,8 @@ MonoBehaviour:
   returnSpawnId: Puzzle3Spawn
   hintOpen: {fileID: 1935722777}
   hintLocked: {fileID: 1935722776}
+  puzzleId: Puzzle3
+  hintCompleted: {fileID: 1935722778}
   isBoss: 0
 --- !u!4 &1035429379 stripped
 Transform:
@@ -14131,6 +14133,11 @@ GameObject:
 --- !u!1 &1935722777 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5341185509002354382, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1935722775}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1935722778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5940660785759617322, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
   m_PrefabInstance: {fileID: 1935722775}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1936337497

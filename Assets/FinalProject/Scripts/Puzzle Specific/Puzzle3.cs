@@ -32,6 +32,7 @@ public class Puzzle3 : MonoBehaviour
             Debug.Log("won puzzle!");
             door.unlocked = true;
             gate.Open();
+            GameProgress.Complete("Puzzle3"); // set the puzzle 3 to complete
         }
 
         if (wormSpawner.killedStopAmount && !raisedPedestal)

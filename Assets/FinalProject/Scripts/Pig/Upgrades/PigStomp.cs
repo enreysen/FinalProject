@@ -50,6 +50,7 @@ public class PigStomp : MonoBehaviour
         hintUI.Hint("Press Q to stomp and damage surrounding enemies. \n\nCosts stamina.", "Stomp Upgrade", 8f);
         soundTrigger.PlaySound(unlockSound);
         unlocked = true;
+        GameProgress.Complete("Puzzle2"); // set the puzzle 2 to complete
     }
 
     private void Update()

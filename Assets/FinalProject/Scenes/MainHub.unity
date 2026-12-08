@@ -1874,6 +1874,8 @@ MonoBehaviour:
   returnSpawnId: Tutorial
   hintOpen: {fileID: 1708245490}
   hintLocked: {fileID: 1807959629}
+  puzzleId: 
+  hintCompleted: {fileID: 0}
   isBoss: 1
 --- !u!1001 &1018048258
 PrefabInstance:
@@ -1989,6 +1991,8 @@ MonoBehaviour:
   returnSpawnId: Tutorial
   hintOpen: {fileID: 1708245490}
   hintLocked: {fileID: 1807959629}
+  puzzleId: Tutorial
+  hintCompleted: {fileID: 1199371404}
   isBoss: 0
 --- !u!1 &1077690034
 GameObject:
@@ -2068,6 +2072,8 @@ MonoBehaviour:
   returnSpawnId: Puzzle3Spawn
   hintOpen: {fileID: 1708245490}
   hintLocked: {fileID: 1807959629}
+  puzzleId: Puzzle3
+  hintCompleted: {fileID: 1199371404}
   isBoss: 0
 --- !u!1 &1107385677
 GameObject:
@@ -2519,6 +2525,11 @@ PrefabInstance:
 --- !u!4 &1199371403 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2011287186725676267, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
+  m_PrefabInstance: {fileID: 1199371402}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1199371404 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5940660785759617322, guid: 96723b2af98af084bb5142c406b5d91d, type: 3}
   m_PrefabInstance: {fileID: 1199371402}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1343329491 stripped
@@ -4162,6 +4173,8 @@ MonoBehaviour:
   returnSpawnId: Puzzle2Spawn
   hintOpen: {fileID: 1708245490}
   hintLocked: {fileID: 1807959629}
+  puzzleId: Puzzle2
+  hintCompleted: {fileID: 1199371404}
   isBoss: 0
 --- !u!1001 &1877615800
 PrefabInstance:

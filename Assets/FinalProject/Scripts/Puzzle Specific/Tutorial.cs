@@ -165,6 +165,9 @@ public class Tutorial : MonoBehaviour
         var dash = player.GetComponent<PigDash>();
         if (dash) dash.Unlock();
         if (hintUI) hintUI.Hint(dashHint, dashTitle, 7f);
+
+        // set tutorial to complete
+        GameProgress.Complete("Tutorial");
     }
 
     // prevent player from soft-locking the tutorial
