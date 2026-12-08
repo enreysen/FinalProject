@@ -1821,6 +1821,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1809214301}
     m_Modifications:
+    - target: {fileID: 3630983130738417110, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 8829451551789304537, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -3476,7 +3480,7 @@ MonoBehaviour:
   spawning: 1
   stopAfterTotal: 1
   killedStopAmount: 0
-  stopAmount: 8
+  stopAmount: 1
   alive: 0
   ignoreDetectionRange: 1
 --- !u!1 &439672884
@@ -4967,6 +4971,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1464728770}
     m_Modifications:
+    - target: {fileID: 3630983130738417110, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 8829451551789304537, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -7841,6 +7849,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 506054077601123751, guid: b8a2e37822b9a1c4eaf87f342bfb0277, type: 3}
   m_PrefabInstance: {fileID: 741099549}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1163778027 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2734457825949006561, guid: b8a2e37822b9a1c4eaf87f342bfb0277, type: 3}
+  m_PrefabInstance: {fileID: 741099549}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4f9229f6b68e0042a6498760659fdf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootPickup
 --- !u!1 &1166036555
 GameObject:
   m_ObjectHideFlags: 0
@@ -8906,6 +8925,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1464728770}
     m_Modifications:
+    - target: {fileID: 3630983130738417110, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 8829451551789304537, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -10371,6 +10394,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1786961146220404643, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big (1)
@@ -11280,7 +11307,7 @@ MonoBehaviour:
   pedestalObject: {fileID: 1568026173}
   pedestal: {fileID: 1568026174}
   raisePedestalHeight: 0.5
-  lowerSpeed: 3
+  lowerSpeed: 2
   raiseSpeed: 1
   lowerPedestalHeight: -2.5
 --- !u!1 &1570403717
@@ -11665,6 +11692,7 @@ MonoBehaviour:
   pedestal: {fileID: 1568026173}
   door: {fileID: 1035429376}
   gate: {fileID: 1604923507}
+  shootPickup: {fileID: 1163778027}
 --- !u!4 &1604597708
 Transform:
   m_ObjectHideFlags: 0
@@ -12932,6 +12960,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1786961146220404643, guid: c474e21841002b74a86d32697939af3f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 5027017254953859249, guid: c474e21841002b74a86d32697939af3f, type: 3}
       propertyPath: m_Name
       value: VFX_Big
@@ -13574,6 +13606,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1809214301}
     m_Modifications:
+    - target: {fileID: 3630983130738417110, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
+      propertyPath: Priority
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 8829451551789304537, guid: e91fa0fac941e714e8c4d5709097019f, type: 3}
       propertyPath: m_LocalScale.x
       value: 1

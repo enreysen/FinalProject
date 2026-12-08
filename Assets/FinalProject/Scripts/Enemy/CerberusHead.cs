@@ -30,6 +30,21 @@ public class CerberusHead : MonoBehaviour
     private int lastAttackIndex = -1;
     public bool CanAttack => !busy && (State == HeadState.Idle);
 
+    [Header("Sound Effects")]
+    public SoundTrigger soundTriggerHead;
+    public SoundTrigger soundTriggerSlam;
+    public SoundTrigger soundTriggerDeath;
+    public SoundTrigger soundTriggerBody;
+    public AudioClip roarSound;
+    public AudioClip grabSound;
+    public AudioClip lavaSound;
+    public AudioClip slamRecoverSound;
+    public AudioClip slamDownWoosh;
+    public AudioClip slamImpactSound;
+    public AudioClip shieldHitSound;
+    public AudioClip healthHitSound;
+    public AudioClip deathSound;
+
     [Header("Health & Shield")]
     public System.Action<CerberusHead> onDied;
     public float maxShield = 10f;
@@ -96,6 +111,7 @@ public class CerberusHead : MonoBehaviour
     {
         if (slamIndicator) slamIndicator.SetActive(false);
         FacePlayer();
+        soundTriggerHead.PlaySound(roarSound, startTime: 0.3f);
     }
 
     private void Update()
@@ -140,6 +156,9 @@ public class CerberusHead : MonoBehaviour
         if (IsDead || ShieldBroken) return;
         //Debug.Log("Taking Shield damage");
 
+
+        if (amount > 0) soundTriggerBody.PlaySound(shieldHitSound, volume: 0.2f);
+
         Shield = Mathf.Max(0f, Shield - amount);
 
         if (Shield <= 0f) BreakShield();
@@ -150,6 +169,7 @@ public class CerberusHead : MonoBehaviour
         if (IsDead || !ShieldBroken) return;
 
         // Debug.Log("Taking health damage");
+        if (amount > 0) soundTriggerHead.PlaySound(healthHitSound, volume: 0.2f);
 
         Health = Mathf.Max(0f, Health - amount);
 
@@ -208,6 +228,9 @@ public class CerberusHead : MonoBehaviour
 
         animator.speed = 1f;
         Debug.Log("Death");
+
+        soundTriggerDeath.PlaySound(deathSound);
+
         StopAllCoroutines();
         State = HeadState.Dead;
         if (animator) animator.SetTrigger("Die");
@@ -241,7 +264,11 @@ public class CerberusHead : MonoBehaviour
         State = HeadState.Attacking;
         if (animator) animator.SetTrigger("Slam");
 
+        soundTriggerHead.PlaySound(slamDownWoosh, startTime: 0.5f, duration: 1.5f, volume: 0.7f);
+
         yield return new WaitForSeconds(slamStartDelay);
+
+        soundTriggerSlam.PlaySound(slamImpactSound, duration: 1f);
 
         float end = Time.time + slamHitWindow;
         while (Time.time < end)
@@ -255,6 +282,8 @@ public class CerberusHead : MonoBehaviour
         //Debug.Log("Recover");
         State = HeadState.Recover;
         if (slamIndicator) slamIndicator.SetActive(false);
+        soundTriggerHead.PlaySound(slamRecoverSound, startTime: 0.3f, volume: 0.3f);
+        soundTriggerBody.PlaySound(slamRecoverSound, startTime: 0.3f, volume: 0.3f);
         yield return new WaitForSeconds(recoverTime);
     }
 
@@ -297,6 +326,8 @@ public class CerberusHead : MonoBehaviour
             FacePlayer();
             yield return null;
         }
+
+        soundTriggerHead.PlaySound(grabSound, volume: 0.7f);
 
         State = HeadState.Attacking;
         if (animator) animator.SetTrigger("Grab");
@@ -346,6 +377,7 @@ public class CerberusHead : MonoBehaviour
         //Debug.Log("LAVA PUKE ATTACK");
 
         if (lavaSpray) lavaSpray.Play();
+        soundTriggerHead.PlaySound(lavaSound, startTime: 2f);
 
         float nextPatch = 0f;
         int spawned = 0;

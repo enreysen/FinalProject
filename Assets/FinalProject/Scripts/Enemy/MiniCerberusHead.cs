@@ -21,6 +21,19 @@ public class MiniCerberusHead : MonoBehaviour
     public float pitchOffset = 0f;
     public float maxPitch = 30f;
     public bool aimDown = true;
+    [Header("Sound Effects")]
+    public SoundTrigger soundTriggerHead;
+    public SoundTrigger soundTriggerSlam;
+    public SoundTrigger soundTriggerDeath;
+    public SoundTrigger soundTriggerBody;
+    public AudioClip roarSound;
+    public AudioClip grabSound;
+    public AudioClip slamRecoverSound;
+    public AudioClip slamDownWoosh;
+    public AudioClip slamImpactSound;
+    public AudioClip shieldHitSound;
+    public AudioClip healthHitSound;
+    public AudioClip deathSound;
 
     [Header("Health & Shield")]
     public System.Action<MiniCerberusHead> onDied;
@@ -75,6 +88,7 @@ public class MiniCerberusHead : MonoBehaviour
         if (puzzle3 == null) puzzle3 = FindAnyObjectByType<Puzzle3>();
         StartCoroutine(MoveHeight(targetStartHeight, riseSpeed));
         FacePlayer();
+        soundTriggerHead.PlaySound(roarSound, startTime: 0.1f);
     }
 
     private void Update()
@@ -122,6 +136,8 @@ public class MiniCerberusHead : MonoBehaviour
 
         Shield = Mathf.Max(0f, Shield - amount);
 
+        if (amount > 0) soundTriggerBody.PlaySound(shieldHitSound, volume: 0.2f);
+
         if (Shield <= 0f) BreakShield();
     }
 
@@ -130,6 +146,8 @@ public class MiniCerberusHead : MonoBehaviour
         if (IsDead || !ShieldBroken) return;
 
         Debug.Log("Taking health damage");
+
+        if (amount > 0) soundTriggerHead.PlaySound(healthHitSound, volume: 0.6f);
 
         Health = Mathf.Max(0f, Health - amount);
 
@@ -162,10 +180,16 @@ public class MiniCerberusHead : MonoBehaviour
 
     IEnumerator FreezeOnGround(float delay, float unStun)
     {
-
+        soundTriggerHead.PlaySound(slamDownWoosh, startTime: 0.5f, duration: 1.5f, volume: 0.3f);
         yield return new WaitForSeconds(delay);
+
+        soundTriggerSlam.PlaySound(slamImpactSound, startTime: 0.5f, duration: 1f, volume: 0.5f);
         if (State == MiniHeadState.Stunned) animator.speed = 0f;
+
         yield return new WaitForSeconds(unStun);
+
+        soundTriggerHead.PlaySound(slamRecoverSound, startTime: 0.3f, volume: 0.3f);
+        soundTriggerBody.PlaySound(slamRecoverSound, startTime: 0.3f, volume: 0.3f);
 
         animator.speed = 1f;
         Shield = Health;
@@ -181,6 +205,7 @@ public class MiniCerberusHead : MonoBehaviour
         animator.speed = 1f;
         Debug.Log("Death");
         //body.position = new Vector3(body.position.x, -1.5f, body.position.z);
+        soundTriggerDeath.PlaySound(deathSound, volume: 0.5f);
 
         StopAllCoroutines();
         State = MiniHeadState.Dead;
@@ -197,6 +222,8 @@ public class MiniCerberusHead : MonoBehaviour
             FacePlayer();
             yield return null;
         }
+
+        soundTriggerHead.PlaySound(grabSound, volume: 0.3f);
 
         if (animator) animator.SetTrigger("Grab");
 

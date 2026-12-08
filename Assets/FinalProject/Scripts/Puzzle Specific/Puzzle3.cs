@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Puzzle3 : MonoBehaviour
@@ -9,6 +10,7 @@ public class Puzzle3 : MonoBehaviour
     public GameObject pedestal;
     public Door door;
     public Gate gate;
+    public ShootPickup shootPickup;
 
     int deadCount = 0;
     bool raisedPedestal = false;
@@ -21,6 +23,8 @@ public class Puzzle3 : MonoBehaviour
 
         door.unlocked = false;
         gate.Close();
+
+        shootPickup.canCollect = false;
     }
 
     void Update()
@@ -39,13 +43,22 @@ public class Puzzle3 : MonoBehaviour
             pedestal.SetActive(true);
             helper.RaisePedestal();
             raisedPedestal = true;
+            StartCoroutine(WaitPedestalRaised());
 
             // continue spawning, but at slower interval
             wormSpawner.spawning = true;
             wormSpawner.killedStopAmount = false;
             wormSpawner.stopAfterTotal = false;
+            wormSpawner.maxAlive = 1;
             wormSpawner.spawnInterval = new Vector2(5f, 7f);
         }
+    }
+
+    private IEnumerator WaitPedestalRaised()
+    {
+
+        yield return new WaitForSeconds(3f);
+        shootPickup.canCollect = true;
     }
 
     public void OnHeadDied()

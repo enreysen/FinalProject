@@ -24,6 +24,10 @@ public class PigHealth : MonoBehaviour
     public float knockbackDistance = 2f;
     public float knockbackTime = 0.15f;
 
+    [Header("SoundEffects")]
+    public SoundTrigger soundTrigger;
+    public AudioClip damageTakenSound;
+
     private void Awake()
     {
         Current = maxHealth;
@@ -71,6 +75,7 @@ public class PigHealth : MonoBehaviour
         Current = Mathf.Max(0f, Current - amount);
         onDamaged?.Invoke();
 
+        soundTrigger.PlaySound(damageTakenSound, startTime: 0f, volume: 0.3f);
         if (Current <= 0f) NoHealth();
 
         Debug.Log("Damage taken: " + amount);

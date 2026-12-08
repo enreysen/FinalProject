@@ -96,7 +96,7 @@ public class PigHeadbutt : MonoBehaviour
             hasHit = true;
         }
 
-        if (!hasHit) soundTrigger.PlaySound(headbutt, startTime: .2f, duration: 0.5f);
+        if (!hasHit) soundTrigger.PlaySound(headbutt, startTime: .2f, duration: 0.5f, volume: 0.5f);
 
     }
 

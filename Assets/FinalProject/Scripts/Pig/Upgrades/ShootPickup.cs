@@ -8,6 +8,7 @@ public class ShootPickup : MonoBehaviour
     public GameObject miniPrefab;
     public CollectUpgrade helper;
     public MiniCerberusSpawner miniSpawner;
+    public bool canCollect = false;
 
     void Start()
     {
@@ -17,18 +18,21 @@ public class ShootPickup : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("POWER UP: FOOD THROW");
-
-        var shoot = other.GetComponentInParent<PigFoodShoot>();
-        if (shoot == null) return;
-
-        shoot.Unlock();
-
-        for (int i = 0; i < spawnPoints.Length; i++)
+        if (canCollect)
         {
-            miniSpawner.Spawn(spawnPoints[i], miniPrefab, player);
+            Debug.Log("POWER UP: FOOD THROW");
+
+            var shoot = other.GetComponentInParent<PigFoodShoot>();
+            if (shoot == null) return;
+
+            shoot.Unlock();
+
+            for (int i = 0; i < spawnPoints.Length; i++)
+            {
+                miniSpawner.Spawn(spawnPoints[i], miniPrefab, player);
+            }
+            helper.LowerPedestal();
+            Destroy(gameObject);
         }
-        helper.LowerPedestal();
-        Destroy(gameObject);
     }
 }

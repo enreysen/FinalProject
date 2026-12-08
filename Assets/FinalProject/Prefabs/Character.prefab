@@ -4120,7 +4120,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4012007131646494300}
   m_HandleRect: {fileID: 8318194967021977675}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0.9999999
   m_Size: 0.49471965
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -8223,6 +8223,14 @@ PrefabInstance:
       propertyPath: regenRate
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 494726199845333095, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      propertyPath: soundTrigger
+      value: 
+      objectReference: {fileID: 3827064887101049495}
+    - target: {fileID: 494726199845333095, guid: 463ba420e482f2947a029620db0c8745, type: 3}
+      propertyPath: damageTakenSound
+      value: 
+      objectReference: {fileID: 8300000, guid: dec81d015705fc648826017428aae905, type: 3}
     - target: {fileID: 1095071256060879038, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: unlocked
       value: 0
@@ -8253,15 +8261,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.7006414
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.849
+      value: 0.44313002
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.3925304
+      value: -19.084713
       objectReference: {fileID: 0}
     - target: {fileID: 3643319148186689569, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8321,7 +8329,7 @@ PrefabInstance:
       objectReference: {fileID: 7738794870555906212}
     - target: {fileID: 5286346272696233557, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.3925304
+      value: -7.9900007
       objectReference: {fileID: 0}
     - target: {fileID: 6172774604118642556, guid: 463ba420e482f2947a029620db0c8745, type: 3}
       propertyPath: hintUI
