@@ -89,6 +89,8 @@ public class Tutorial : MonoBehaviour
 
     void Update()
     {
+        if (wormSpawner.killedStopAmount) wormSpawner.StopSpawning();
+
         if (wormSpawner.killedStopAmount && !afterFightStarted && wormSpawner.alive == 0)
         {
             afterFightStarted = true;
